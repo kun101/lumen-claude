@@ -12,6 +12,12 @@ import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast } from '../lib/image.js';
 import Picture from '../components/Picture.jsx';
 
+// Whether any part of an element is within the window.
+function inView(el) {
+  const r = el.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+}
+
 // Memoized (like ReviewItem): choosing a size or quantity doesn't re-render the chart or the reviews.
 const PriceHistory = memo(function PriceHistory({ history }) {
   const canvas = useRef(null);
@@ -43,6 +49,10 @@ const PriceHistory = memo(function PriceHistory({ history }) {
             x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: '#6f6a63' } },
             y: { ticks: { callback: (v) => `$${v}`, color: '#6f6a63' }, grid: { color: '#ece6dc' } },
           },
+          // Chart.js's entry animation redraws the chart ~60 times in its first second. It only plays
+          // if the chart is on screen; out of view (e.g. below the fold on phones) the chart is drawn
+          // finished right away, as visitors find it when they scroll to it.
+          ...(!inView(canvas.current) && { animation: false }),
         },
       });
     });
