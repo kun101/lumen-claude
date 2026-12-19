@@ -1,4 +1,4 @@
-// Derives smaller WebP versions of the master images in public/images/ (which stay untouched).
+// Derives smaller WebP (and a few AVIF) versions of the master images in public/images/ (which stay untouched).
 //
 //   node scripts/derive-images.mjs
 //
@@ -27,7 +27,10 @@ const RULES = [
   // (2127x1152 px), quality 15 is within 50.4 dB PSNR of the master (max. difference 13/255, the
   // same as at quality 40: 51.2 dB). At 13.7 kB it fits in a new connection's first TCP window
   // (~14 kB), so the home page's largest element arrives one round trip sooner.
-  { match: /^images\/hero\.png$/, widths: [], variants: { overlay: { width: 2400, quality: 15 } } },
+  // "overlayAvif" is the same copy as AVIF, for browsers that support it: at quality 20 it is 6.5 kB
+  // instead of 14 kB and, composited the same way, even closer to the master (51.4 dB PSNR, max.
+  // difference 14/255).
+  { match: /^images\/hero\.png$/, widths: [], variants: { overlay: { width: 2400, quality: 15 }, overlayAvif: { width: 2400, quality: 20, format: 'avif' } } },
   { match: /^images\/room\.png$/, widths: [1200, 2000] },
 ];
 const QUALITY = 82;
@@ -66,10 +69,11 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     after += buf.length;
   }
   const variants = {};
-  for (const [variant, { width: w, quality }] of Object.entries(rule.variants || {})) {
-    const buf = await sharp(file).resize({ width: Math.min(w, width), kernel: 'lanczos3' }).webp({ quality, effort: 6, smartSubsample: true }).toBuffer();
+  for (const [variant, { width: w, quality, format = 'webp' }] of Object.entries(rule.variants || {})) {
+    const resized = sharp(file).resize({ width: Math.min(w, width), kernel: 'lanczos3' });
+    const buf = await (format === 'avif' ? resized.avif({ quality, effort: 6 }) : resized.webp({ quality, effort: 6, smartSubsample: true })).toBuffer();
     const hash = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
-    const name = `${prefix}${base}-${variant}-${Math.min(w, width)}.${hash}.webp`;
+    const name = `${prefix}${base}-${variant.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}-${Math.min(w, width)}.${hash}.${format}`;
     fs.writeFileSync(path.join(OUT, name), buf);
     variants[variant] = `/assets/img/${name}`;
     after += buf.length;

@@ -1089,6 +1089,16 @@ a {
     background-image: var(--hero-image-overlay, var(--hero-image));
   }
 
+  /* The same copy as AVIF (less than half the size) where the browser supports it. */
+  @supports (background-image: image-set(url('x.avif') type('image/avif'))) {
+    .hero {
+      background-image: image-set(
+        var(--hero-image-overlay-avif, var(--hero-image-overlay, var(--hero-image))) type('image/avif'),
+        var(--hero-image-overlay, var(--hero-image)) type('image/webp')
+      );
+    }
+  }
+
   .results-bar {
     flex-direction: column;
     align-items: flex-start;

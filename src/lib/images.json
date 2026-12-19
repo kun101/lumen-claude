@@ -117,7 +117,8 @@
    ]
   ],
   "variants": {
-   "overlay": "/assets/img/hero-overlay-2400.b794dc48.webp"
+   "overlay": "/assets/img/hero-overlay-2400.b794dc48.webp",
+   "overlayAvif": "/assets/img/hero-overlay-avif-2400.89bf410f.avif"
   }
  },
  "/images/logo.png": {

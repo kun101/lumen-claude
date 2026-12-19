@@ -27,9 +27,10 @@ export function head(url, data) {
   const { pathname } = new URL(url, 'http://localhost');
   if (pathname === '/' && data.config?.hero?.image) {
     const { image } = data.config.hero;
-    // The same media query as the hero's styles: phones get the copy shown under the overlay.
+    // The same media query as the hero's styles: phones get the copy shown under the overlay, as AVIF
+    // (browsers without AVIF support skip this preload and load the WebP copy from the stylesheet).
     return (
-      `<link rel="preload" as="image" href="${variant(image, 'overlay')}" media="(max-width: 767px)" fetchpriority="high" />` +
+      `<link rel="preload" as="image" href="${variant(image, 'overlayAvif')}" type="image/avif" media="(max-width: 767px)" fetchpriority="high" />` +
       `<link rel="preload" as="image" href="${largest(image)}" media="(min-width: 768px)" fetchpriority="high" />`
     );
   }
