@@ -6,7 +6,7 @@ import { StaticRouter } from 'react-router-dom';
 
 import App from './App.jsx';
 import { AppProvider } from './context/AppContext.jsx';
-import { largest } from './lib/image.js';
+import { largest, variant } from './lib/image.js';
 
 // `data` is the store's startup data ({ config, products, testimonials }) plus, on a product page,
 // `productSlug` and `product` (null if there is no such product).
@@ -26,7 +26,12 @@ export function render(url, data) {
 export function head(url, data) {
   const { pathname } = new URL(url, 'http://localhost');
   if (pathname === '/' && data.config?.hero?.image) {
-    return `<link rel="preload" as="image" href="${largest(data.config.hero.image)}" fetchpriority="high" />`;
+    const { image } = data.config.hero;
+    // The same media query as the hero's styles: phones get the copy shown under the overlay.
+    return (
+      `<link rel="preload" as="image" href="${variant(image, 'overlay')}" media="(max-width: 767px)" fetchpriority="high" />` +
+      `<link rel="preload" as="image" href="${largest(image)}" media="(min-width: 768px)" fetchpriority="high" />`
+    );
   }
   return '';
 }

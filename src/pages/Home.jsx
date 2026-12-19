@@ -5,13 +5,17 @@ import { useApp } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS, formatPrice } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
-import { SIZES, imgAttrs, largest } from '../lib/image.js';
+import { SIZES, imgAttrs, largest, variant } from '../lib/image.js';
 
 function Hero({ hero }) {
   // Part of the server-rendered HTML, so the browser starts loading the artwork right away; the
   // headline doesn't wait for it.
   return (
-    <section className="hero" style={{ backgroundImage: `url(${largest(hero.image)})` }} data-testid="hero">
+    <section
+      className="hero"
+      style={{ '--hero-image': `url(${largest(hero.image)})`, '--hero-image-overlay': `url(${variant(hero.image, 'overlay')})` }}
+      data-testid="hero"
+    >
       <div className="container">
         <div className="hero-copy">
           <h1>{hero.title}</h1>
