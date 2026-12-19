@@ -98,7 +98,10 @@ function send(req, res, entry, cacheControl) {
 
   let body = entry.body;
   if (entry.br) {
-    const encoding = req.acceptsEncodings('br', 'gzip', 'identity');
+    // Brotli whenever the browser accepts it: `acceptsEncodings('br', 'gzip')` would follow the
+    // browser's own order ("gzip, deflate, br, zstd" in Chrome) and always pick the larger gzip.
+    const accepted = req.acceptsEncodings();
+    const encoding = accepted.includes('br') || accepted.includes('*') ? 'br' : accepted.includes('gzip') ? 'gzip' : 'identity';
     if (encoding === 'br') body = entry.br;
     else if (encoding === 'gzip') body = entry.gzip;
     if (body !== entry.body) res.set('Content-Encoding', encoding);
