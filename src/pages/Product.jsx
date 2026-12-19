@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import moment from 'moment';
 import { groupBy } from '../lib/collections.js';
@@ -83,6 +83,9 @@ export default function Product() {
   const [size, setSize] = useState('A4');
   const [quantity, setQuantity] = useState(1);
   const [showAll, setShowAll] = useState(false);
+  // "Show all reviews" first renders the next few reviews (more than fit on screen), so the page
+  // responds right away, then the rest of the list in the background a moment later.
+  const showAllDeferred = useDeferredValue(showAll);
   useReveal();
 
   useEffect(() => {
@@ -111,7 +114,7 @@ export default function Product() {
   if (product === null) return <NotFound />;
 
   const histogram = groupBy(product.reviews, 'rating');
-  const reviews = showAll ? product.reviews : product.reviews.slice(0, 5);
+  const reviews = showAll ? (showAllDeferred ? product.reviews : product.reviews.slice(0, 20)) : product.reviews.slice(0, 5);
   const soldPct = Math.round((product.edition.sold / product.edition.size) * 100);
 
   return (
