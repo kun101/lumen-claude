@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import _ from 'lodash';
 import { track } from '../lib/analytics.js';
 import { preloadCurrentProduct } from '../lib/productRequest.js';
 
@@ -68,7 +67,7 @@ export function AppProvider({ children }) {
 
   const addToCart = (product, size, quantity) => {
     setCart((current) => {
-      const next = _.cloneDeep(current);
+      const next = current.map((l) => ({ ...l }));
       const line = next.find((l) => l.productId === product.id && l.size === size);
       if (line) line.quantity = Math.min(10, line.quantity + quantity);
       else next.push({ productId: product.id, slug: product.slug, title: product.title, image: product.image, size, price: product.prices[size], quantity });

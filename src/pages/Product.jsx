@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import Chart from 'chart.js/auto';
 import moment from 'moment';
-import _ from 'lodash';
+import { groupBy } from '../lib/collections.js';
 import { useApp } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
@@ -15,31 +14,40 @@ import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
 function PriceHistory({ history }) {
   const canvas = useRef(null);
   useEffect(() => {
-    const chart = new Chart(canvas.current, {
-      type: 'line',
-      data: {
-        labels: history.map((h) => moment(h.date).format('MMM D')),
-        datasets: [{
-          data: history.map((h) => h.price),
-          borderColor: '#c2502b',
-          backgroundColor: 'rgba(194, 80, 43, 0.08)',
-          fill: true,
-          tension: 0.3,
-          pointRadius: 0,
-          borderWidth: 2,
-        }],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: '#6f6a63' } },
-          y: { ticks: { callback: (v) => `$${v}`, color: '#6f6a63' }, grid: { color: '#ece6dc' } },
+    // Chart.js is only needed here, so it's loaded on demand instead of with the rest of the store.
+    let chart;
+    let cancelled = false;
+    import('chart.js/auto').then(({ default: Chart }) => {
+      if (cancelled) return;
+      chart = new Chart(canvas.current, {
+        type: 'line',
+        data: {
+          labels: history.map((h) => moment(h.date).format('MMM D')),
+          datasets: [{
+            data: history.map((h) => h.price),
+            borderColor: '#c2502b',
+            backgroundColor: 'rgba(194, 80, 43, 0.08)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 0,
+            borderWidth: 2,
+          }],
         },
-      },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 6, color: '#6f6a63' } },
+            y: { ticks: { callback: (v) => `$${v}`, color: '#6f6a63' }, grid: { color: '#ece6dc' } },
+          },
+        },
+      });
     });
-    return () => chart.destroy();
+    return () => {
+      cancelled = true;
+      chart?.destroy();
+    };
   }, [history]);
   return (
     <div className="price-chart" data-testid="price-chart">
@@ -102,7 +110,7 @@ export default function Product() {
   }
   if (product === null) return <NotFound />;
 
-  const histogram = _.groupBy(product.reviews, 'rating');
+  const histogram = groupBy(product.reviews, 'rating');
   const reviews = showAll ? product.reviews : product.reviews.slice(0, 5);
   const soldPct = Math.round((product.edition.sold / product.edition.size) * 100);
 

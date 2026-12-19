@@ -5,9 +5,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    // Readable output makes production issues easier to debug.
-    minify: false,
-    cssMinify: false,
+    // Minified for visitors; source maps keep production issues debuggable (browsers only fetch
+    // them when the developer tools are open).
+    minify: true,
+    cssMinify: true,
+    sourcemap: true,
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 10000,
   },

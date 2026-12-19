@@ -1,5 +1,5 @@
 import moment from 'moment';
-import _ from 'lodash';
+import { orderBy } from './collections.js';
 
 export function formatPrice(value) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -25,7 +25,12 @@ export const CATEGORY_LABELS = {
   landscape: 'Landscape',
 };
 
-// The six most recently added prints get a "New" badge.
+// The six most recently added prints get a "New" badge (computed once per catalogue).
+const newArrivals = new WeakMap();
+
 export function isNewArrival(product, products) {
-  return _.orderBy(products, ['createdAt', 'id'], ['desc', 'asc']).slice(0, 6).some((p) => p.id === product.id);
+  if (!newArrivals.has(products)) {
+    newArrivals.set(products, new Set(orderBy(products, ['createdAt', 'id'], ['desc', 'asc']).slice(0, 6).map((p) => p.id)));
+  }
+  return newArrivals.get(products).has(product.id);
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import _ from 'lodash';
+import { sumBy } from '../lib/collections.js';
 import { track } from '../lib/analytics.js';
 import { useApp } from '../context/AppContext.jsx';
 import { SIZE_LABELS, formatPrice } from '../lib/format.js';
@@ -16,7 +16,7 @@ export default function Cart() {
     document.title = 'Your cart — Lumen Prints';
   }, []);
 
-  const subtotal = _.sumBy(cart, (l) => l.price * l.quantity);
+  const subtotal = sumBy(cart, (l) => l.price * l.quantity);
   const shipping = subtotal >= config.freeShippingThreshold || subtotal === 0 ? 0 : config.shippingFlatRate;
 
   const checkout = async () => {
