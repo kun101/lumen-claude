@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import _ from 'lodash';
+import { sumBy } from '../lib/collections.js';
 import { useApp } from '../context/AppContext.jsx';
 import { SIZES, imgAttrs } from '../lib/image.js';
 
 export default function Header() {
   const { cart, scrollY } = useApp();
-  const count = _.sumBy(cart, 'quantity');
+  const count = sumBy(cart, 'quantity');
   return (
     <header className={`site-header ${scrollY > 40 ? 'is-scrolled' : ''}`}>
       <div className="container d-flex align-items-center justify-content-between">

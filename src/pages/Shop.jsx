@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import _ from 'lodash';
 import { useApp } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS } from '../lib/format.js';
@@ -35,8 +34,8 @@ export default function Shop() {
     update({ cat: next.join(',') });
   };
 
-  // Work on a copy so sorting never mutates the shared catalogue.
-  const all = _.cloneDeep(products);
+  // Filtering and sorting return new arrays; the shared catalogue is never mutated.
+  const all = products;
   const results = sortProducts(
     all.filter((p) => matchesQuery(p, query) && (!categories.length || categories.includes(p.category)) && PRICE_RANGES[price].test(p)),
     sort,
