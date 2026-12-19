@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import webfonts from './build/webfonts.js';
+import purgeCss from './build/purge-css.js';
 
 export default defineConfig({
-  plugins: [react(), webfonts()],
+  plugins: [react(), webfonts(), purgeCss()],
   build: {
     outDir: 'dist',
     // Minified for visitors; source maps keep production issues debuggable (browsers only fetch
