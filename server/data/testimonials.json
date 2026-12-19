@@ -1,0 +1,56 @@
+[
+  {
+    "id": "t1",
+    "name": "Hannah Okafor",
+    "location": "Leeds, UK",
+    "quote": "The print quality genuinely surprised me. It looks like an original.",
+    "palette": "terracotta",
+    "seed": 5000,
+    "avatar": "/images/avatars/t1.png"
+  },
+  {
+    "id": "t2",
+    "name": "Diego Marín",
+    "location": "Valencia, ES",
+    "quote": "Fast delivery, beautiful packaging, and the colours are spot on.",
+    "palette": "ocean",
+    "seed": 5031,
+    "avatar": "/images/avatars/t2.png"
+  },
+  {
+    "id": "t3",
+    "name": "Yuki Tanabe",
+    "location": "Osaka, JP",
+    "quote": "I bought one print for my studio and came back for three more.",
+    "palette": "sage",
+    "seed": 5062,
+    "avatar": "/images/avatars/t3.png"
+  },
+  {
+    "id": "t4",
+    "name": "Grace Whitfield",
+    "location": "Austin, US",
+    "quote": "Our gallery wall finally feels finished. Thank you, Lumen!",
+    "palette": "sunrise",
+    "seed": 5093,
+    "avatar": "/images/avatars/t4.png"
+  },
+  {
+    "id": "t5",
+    "name": "Arjun Mehta",
+    "location": "Pune, IN",
+    "quote": "Thoughtful art, archival paper, and a team that actually cares.",
+    "palette": "citrus",
+    "seed": 5124,
+    "avatar": "/images/avatars/t5.png"
+  },
+  {
+    "id": "t6",
+    "name": "Lena Fischer",
+    "location": "Hamburg, DE",
+    "quote": "The A2 print we ordered is the best thing in our flat.",
+    "palette": "lagoon",
+    "seed": 5155,
+    "avatar": "/images/avatars/t6.png"
+  }
+]

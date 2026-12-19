@@ -1,0 +1,5402 @@
+[
+  {
+    "id": "p01",
+    "slug": "amber-bloom",
+    "title": "Amber Bloom",
+    "artist": "Mara Ilves",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "noir",
+    "seed": 8919,
+    "colors": [
+      "#e0e1dd",
+      "#0d1b2a",
+      "#1b263b",
+      "#415a77",
+      "#778da9"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "midnight",
+      "retro",
+      "bold"
+    ],
+    "description": "A retro piece built from layered midnight hues, Amber Bloom feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 24,
+      "A3": 36,
+      "A2": 53
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 45
+    },
+    "featured": true,
+    "createdAt": "2026-10-24",
+    "image": "/images/products/amber-bloom.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 24
+      },
+      {
+        "date": "2026-06-08",
+        "price": 24
+      },
+      {
+        "date": "2026-06-15",
+        "price": 24
+      },
+      {
+        "date": "2026-06-22",
+        "price": 24
+      },
+      {
+        "date": "2026-06-29",
+        "price": 24
+      },
+      {
+        "date": "2026-07-06",
+        "price": 24
+      },
+      {
+        "date": "2026-07-13",
+        "price": 24
+      },
+      {
+        "date": "2026-07-20",
+        "price": 29
+      },
+      {
+        "date": "2026-07-27",
+        "price": 29
+      },
+      {
+        "date": "2026-08-03",
+        "price": 34
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 34
+      },
+      {
+        "date": "2026-09-28",
+        "price": 34
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 39
+      },
+      {
+        "date": "2026-10-26",
+        "price": 34
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 29
+      },
+      {
+        "date": "2026-11-16",
+        "price": 24
+      },
+      {
+        "date": "2026-11-23",
+        "price": 24
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "slug": "low-echo",
+    "title": "Low Echo",
+    "artist": "Tomasz Reyna",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "slate",
+    "seed": 16838,
+    "colors": [
+      "#e0fbfc",
+      "#c2dfe3",
+      "#9db4c0",
+      "#5c6b73",
+      "#253237"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "slate",
+      "bold",
+      "serene"
+    ],
+    "description": "A bold piece built from layered slate hues, Low Echo feels different in morning and evening light.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 64,
+      "A3": 96,
+      "A2": 141
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 147
+    },
+    "featured": false,
+    "createdAt": "2026-02-05",
+    "image": "/images/products/low-echo.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 54
+      },
+      {
+        "date": "2026-06-15",
+        "price": 54
+      },
+      {
+        "date": "2026-06-22",
+        "price": 54
+      },
+      {
+        "date": "2026-06-29",
+        "price": 54
+      },
+      {
+        "date": "2026-07-06",
+        "price": 59
+      },
+      {
+        "date": "2026-07-13",
+        "price": 59
+      },
+      {
+        "date": "2026-07-20",
+        "price": 59
+      },
+      {
+        "date": "2026-07-27",
+        "price": 59
+      },
+      {
+        "date": "2026-08-03",
+        "price": 59
+      },
+      {
+        "date": "2026-08-10",
+        "price": 64
+      },
+      {
+        "date": "2026-08-17",
+        "price": 64
+      },
+      {
+        "date": "2026-08-24",
+        "price": 64
+      },
+      {
+        "date": "2026-08-31",
+        "price": 59
+      },
+      {
+        "date": "2026-09-07",
+        "price": 59
+      },
+      {
+        "date": "2026-09-14",
+        "price": 59
+      },
+      {
+        "date": "2026-09-21",
+        "price": 59
+      },
+      {
+        "date": "2026-09-28",
+        "price": 59
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 64
+      },
+      {
+        "date": "2026-10-26",
+        "price": 64
+      },
+      {
+        "date": "2026-11-02",
+        "price": 64
+      },
+      {
+        "date": "2026-11-09",
+        "price": 69
+      },
+      {
+        "date": "2026-11-16",
+        "price": 69
+      },
+      {
+        "date": "2026-11-23",
+        "price": 64
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "slug": "lunar-pulse",
+    "title": "Lunar Pulse",
+    "artist": "Tomasz Reyna",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "sage",
+    "seed": 24757,
+    "colors": [
+      "#f4f1de",
+      "#a3b18a",
+      "#588157",
+      "#3a5a40",
+      "#dad7cd"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "sage",
+      "retro",
+      "minimal"
+    ],
+    "description": "Lunar Pulse is part of Tomasz Reyna's ongoing series exploring how retro palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 44,
+      "A3": 66,
+      "A2": 97
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 62
+    },
+    "featured": true,
+    "createdAt": "2026-04-30",
+    "image": "/images/products/lunar-pulse.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 44
+      },
+      {
+        "date": "2026-06-08",
+        "price": 44
+      },
+      {
+        "date": "2026-06-15",
+        "price": 44
+      },
+      {
+        "date": "2026-06-22",
+        "price": 44
+      },
+      {
+        "date": "2026-06-29",
+        "price": 44
+      },
+      {
+        "date": "2026-07-06",
+        "price": 44
+      },
+      {
+        "date": "2026-07-13",
+        "price": 44
+      },
+      {
+        "date": "2026-07-20",
+        "price": 44
+      },
+      {
+        "date": "2026-07-27",
+        "price": 44
+      },
+      {
+        "date": "2026-08-03",
+        "price": 44
+      },
+      {
+        "date": "2026-08-10",
+        "price": 49
+      },
+      {
+        "date": "2026-08-17",
+        "price": 49
+      },
+      {
+        "date": "2026-08-24",
+        "price": 49
+      },
+      {
+        "date": "2026-08-31",
+        "price": 49
+      },
+      {
+        "date": "2026-09-07",
+        "price": 44
+      },
+      {
+        "date": "2026-09-14",
+        "price": 44
+      },
+      {
+        "date": "2026-09-21",
+        "price": 44
+      },
+      {
+        "date": "2026-09-28",
+        "price": 44
+      },
+      {
+        "date": "2026-10-05",
+        "price": 44
+      },
+      {
+        "date": "2026-10-12",
+        "price": 44
+      },
+      {
+        "date": "2026-10-19",
+        "price": 44
+      },
+      {
+        "date": "2026-10-26",
+        "price": 44
+      },
+      {
+        "date": "2026-11-02",
+        "price": 44
+      },
+      {
+        "date": "2026-11-09",
+        "price": 44
+      },
+      {
+        "date": "2026-11-16",
+        "price": 44
+      },
+      {
+        "date": "2026-11-23",
+        "price": 44
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "slug": "soft-tide",
+    "title": "Soft Tide",
+    "artist": "Aiko Brandt",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "lagoon",
+    "seed": 32676,
+    "colors": [
+      "#edf6f9",
+      "#83c5be",
+      "#006d77",
+      "#ffddd2",
+      "#e29578"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "lagoon",
+      "minimal",
+      "retro"
+    ],
+    "description": "In Soft Tide, Aiko Brandt lets lagoon tones settle into a composition that rewards a second look.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 39,
+      "A3": 59,
+      "A2": 86
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 91
+    },
+    "featured": false,
+    "createdAt": "2026-02-08",
+    "image": "/images/products/soft-tide.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 39
+      },
+      {
+        "date": "2026-06-08",
+        "price": 39
+      },
+      {
+        "date": "2026-06-15",
+        "price": 39
+      },
+      {
+        "date": "2026-06-22",
+        "price": 39
+      },
+      {
+        "date": "2026-06-29",
+        "price": 39
+      },
+      {
+        "date": "2026-07-06",
+        "price": 39
+      },
+      {
+        "date": "2026-07-13",
+        "price": 39
+      },
+      {
+        "date": "2026-07-20",
+        "price": 34
+      },
+      {
+        "date": "2026-07-27",
+        "price": 34
+      },
+      {
+        "date": "2026-08-03",
+        "price": 34
+      },
+      {
+        "date": "2026-08-10",
+        "price": 29
+      },
+      {
+        "date": "2026-08-17",
+        "price": 29
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 39
+      },
+      {
+        "date": "2026-09-07",
+        "price": 39
+      },
+      {
+        "date": "2026-09-14",
+        "price": 39
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 39
+      },
+      {
+        "date": "2026-10-26",
+        "price": 39
+      },
+      {
+        "date": "2026-11-02",
+        "price": 39
+      },
+      {
+        "date": "2026-11-09",
+        "price": 44
+      },
+      {
+        "date": "2026-11-16",
+        "price": 39
+      },
+      {
+        "date": "2026-11-23",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "slug": "golden-murmur",
+    "title": "Golden Murmur",
+    "artist": "Lucía Varga",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "ocean",
+    "seed": 40595,
+    "colors": [
+      "#e9f1f2",
+      "#0b3954",
+      "#087e8b",
+      "#bfd7ea",
+      "#ff5a5f"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "ocean",
+      "calm",
+      "moody"
+    ],
+    "description": "Golden Murmur began as a study in calm colour and slowly became something more patient.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 69,
+      "A3": 104,
+      "A2": 152
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 28
+    },
+    "featured": false,
+    "createdAt": "2026-01-25",
+    "image": "/images/products/golden-murmur.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 49
+      },
+      {
+        "date": "2026-06-15",
+        "price": 49
+      },
+      {
+        "date": "2026-06-22",
+        "price": 49
+      },
+      {
+        "date": "2026-06-29",
+        "price": 49
+      },
+      {
+        "date": "2026-07-06",
+        "price": 49
+      },
+      {
+        "date": "2026-07-13",
+        "price": 49
+      },
+      {
+        "date": "2026-07-20",
+        "price": 49
+      },
+      {
+        "date": "2026-07-27",
+        "price": 49
+      },
+      {
+        "date": "2026-08-03",
+        "price": 54
+      },
+      {
+        "date": "2026-08-10",
+        "price": 54
+      },
+      {
+        "date": "2026-08-17",
+        "price": 59
+      },
+      {
+        "date": "2026-08-24",
+        "price": 59
+      },
+      {
+        "date": "2026-08-31",
+        "price": 59
+      },
+      {
+        "date": "2026-09-07",
+        "price": 64
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 59
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 69
+      },
+      {
+        "date": "2026-10-26",
+        "price": 69
+      },
+      {
+        "date": "2026-11-02",
+        "price": 69
+      },
+      {
+        "date": "2026-11-09",
+        "price": 69
+      },
+      {
+        "date": "2026-11-16",
+        "price": 69
+      },
+      {
+        "date": "2026-11-23",
+        "price": 69
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "slug": "golden-orbit",
+    "title": "Golden Orbit",
+    "artist": "Tomasz Reyna",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "citrus",
+    "seed": 48514,
+    "colors": [
+      "#fefae0",
+      "#ffb703",
+      "#fb8500",
+      "#219ebc",
+      "#023047"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "citrus",
+      "retro",
+      "minimal"
+    ],
+    "description": "Golden Orbit began as a study in retro colour and slowly became something more patient.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 49,
+      "A3": 74,
+      "A2": 108
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 71
+    },
+    "featured": false,
+    "createdAt": "2026-06-03",
+    "image": "/images/products/golden-orbit.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 34
+      },
+      {
+        "date": "2026-06-08",
+        "price": 34
+      },
+      {
+        "date": "2026-06-15",
+        "price": 34
+      },
+      {
+        "date": "2026-06-22",
+        "price": 34
+      },
+      {
+        "date": "2026-06-29",
+        "price": 34
+      },
+      {
+        "date": "2026-07-06",
+        "price": 34
+      },
+      {
+        "date": "2026-07-13",
+        "price": 34
+      },
+      {
+        "date": "2026-07-20",
+        "price": 39
+      },
+      {
+        "date": "2026-07-27",
+        "price": 34
+      },
+      {
+        "date": "2026-08-03",
+        "price": 34
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 39
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 39
+      },
+      {
+        "date": "2026-10-26",
+        "price": 39
+      },
+      {
+        "date": "2026-11-02",
+        "price": 44
+      },
+      {
+        "date": "2026-11-09",
+        "price": 44
+      },
+      {
+        "date": "2026-11-16",
+        "price": 49
+      },
+      {
+        "date": "2026-11-23",
+        "price": 49
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "slug": "soft-halo",
+    "title": "Soft Halo",
+    "artist": "Kofi Mensah-Lund",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "ember",
+    "seed": 56433,
+    "colors": [
+      "#fff8f0",
+      "#9e2a2b",
+      "#e09f3e",
+      "#540b0e",
+      "#335c67"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "ember",
+      "retro",
+      "bold"
+    ],
+    "description": "A retro piece built from layered ember hues, Soft Halo feels different in morning and evening light.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 59,
+      "A3": 89,
+      "A2": 130
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 425
+    },
+    "featured": true,
+    "createdAt": "2026-06-29",
+    "image": "/images/products/soft-halo.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 54
+      },
+      {
+        "date": "2026-06-15",
+        "price": 54
+      },
+      {
+        "date": "2026-06-22",
+        "price": 54
+      },
+      {
+        "date": "2026-06-29",
+        "price": 54
+      },
+      {
+        "date": "2026-07-06",
+        "price": 59
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 64
+      },
+      {
+        "date": "2026-07-27",
+        "price": 64
+      },
+      {
+        "date": "2026-08-03",
+        "price": 64
+      },
+      {
+        "date": "2026-08-10",
+        "price": 64
+      },
+      {
+        "date": "2026-08-17",
+        "price": 64
+      },
+      {
+        "date": "2026-08-24",
+        "price": 59
+      },
+      {
+        "date": "2026-08-31",
+        "price": 59
+      },
+      {
+        "date": "2026-09-07",
+        "price": 64
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 64
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 64
+      },
+      {
+        "date": "2026-10-26",
+        "price": 64
+      },
+      {
+        "date": "2026-11-02",
+        "price": 64
+      },
+      {
+        "date": "2026-11-09",
+        "price": 59
+      },
+      {
+        "date": "2026-11-16",
+        "price": 59
+      },
+      {
+        "date": "2026-11-23",
+        "price": 59
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "slug": "silver-whisper",
+    "title": "Silver Whisper",
+    "artist": "Ines Calder",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "sunrise",
+    "seed": 64352,
+    "colors": [
+      "#fff1e6",
+      "#ffb4a2",
+      "#e5989b",
+      "#b5838d",
+      "#6d6875"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "blush",
+      "warm",
+      "playful"
+    ],
+    "description": "Silver Whisper is part of Ines Calder's ongoing series exploring how warm palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 34,
+      "A3": 51,
+      "A2": 75
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 188
+    },
+    "featured": true,
+    "createdAt": "2026-04-05",
+    "image": "/images/products/silver-whisper.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 29
+      },
+      {
+        "date": "2026-06-08",
+        "price": 29
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 24
+      },
+      {
+        "date": "2026-07-27",
+        "price": 24
+      },
+      {
+        "date": "2026-08-03",
+        "price": 24
+      },
+      {
+        "date": "2026-08-10",
+        "price": 29
+      },
+      {
+        "date": "2026-08-17",
+        "price": 29
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 34
+      },
+      {
+        "date": "2026-09-28",
+        "price": 34
+      },
+      {
+        "date": "2026-10-05",
+        "price": 34
+      },
+      {
+        "date": "2026-10-12",
+        "price": 29
+      },
+      {
+        "date": "2026-10-19",
+        "price": 29
+      },
+      {
+        "date": "2026-10-26",
+        "price": 29
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 34
+      },
+      {
+        "date": "2026-11-16",
+        "price": 34
+      },
+      {
+        "date": "2026-11-23",
+        "price": 34
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "slug": "soft-ember",
+    "title": "Soft Ember",
+    "artist": "Oren Halloway",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "sand",
+    "seed": 72271,
+    "colors": [
+      "#f8f4e3",
+      "#e6ccb2",
+      "#ddb892",
+      "#b08968",
+      "#7f5539"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "sand",
+      "earthy",
+      "bright"
+    ],
+    "description": "Soft Ember is part of Oren Halloway's ongoing series exploring how earthy palettes change across a single day.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 59,
+      "A3": 89,
+      "A2": 130
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 167
+    },
+    "featured": false,
+    "createdAt": "2026-04-19",
+    "image": "/images/products/soft-ember.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 44
+      },
+      {
+        "date": "2026-06-08",
+        "price": 44
+      },
+      {
+        "date": "2026-06-15",
+        "price": 44
+      },
+      {
+        "date": "2026-06-22",
+        "price": 44
+      },
+      {
+        "date": "2026-06-29",
+        "price": 44
+      },
+      {
+        "date": "2026-07-06",
+        "price": 49
+      },
+      {
+        "date": "2026-07-13",
+        "price": 49
+      },
+      {
+        "date": "2026-07-20",
+        "price": 49
+      },
+      {
+        "date": "2026-07-27",
+        "price": 49
+      },
+      {
+        "date": "2026-08-03",
+        "price": 49
+      },
+      {
+        "date": "2026-08-10",
+        "price": 49
+      },
+      {
+        "date": "2026-08-17",
+        "price": 49
+      },
+      {
+        "date": "2026-08-24",
+        "price": 49
+      },
+      {
+        "date": "2026-08-31",
+        "price": 49
+      },
+      {
+        "date": "2026-09-07",
+        "price": 49
+      },
+      {
+        "date": "2026-09-14",
+        "price": 49
+      },
+      {
+        "date": "2026-09-21",
+        "price": 49
+      },
+      {
+        "date": "2026-09-28",
+        "price": 49
+      },
+      {
+        "date": "2026-10-05",
+        "price": 49
+      },
+      {
+        "date": "2026-10-12",
+        "price": 49
+      },
+      {
+        "date": "2026-10-19",
+        "price": 49
+      },
+      {
+        "date": "2026-10-26",
+        "price": 54
+      },
+      {
+        "date": "2026-11-02",
+        "price": 54
+      },
+      {
+        "date": "2026-11-09",
+        "price": 59
+      },
+      {
+        "date": "2026-11-16",
+        "price": 59
+      },
+      {
+        "date": "2026-11-23",
+        "price": 59
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "slug": "faded-reverie",
+    "title": "Faded Reverie",
+    "artist": "Aiko Brandt",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "dusk",
+    "seed": 80190,
+    "colors": [
+      "#edf2f4",
+      "#2b2d42",
+      "#8d99ae",
+      "#ef233c",
+      "#d90429"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "dusk",
+      "playful",
+      "bold"
+    ],
+    "description": "A playful piece built from layered dusk hues, Faded Reverie feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 19,
+      "A3": 29,
+      "A2": 42
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 13
+    },
+    "featured": false,
+    "createdAt": "2026-05-13",
+    "image": "/images/products/faded-reverie.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 19
+      },
+      {
+        "date": "2026-06-08",
+        "price": 19
+      },
+      {
+        "date": "2026-06-15",
+        "price": 19
+      },
+      {
+        "date": "2026-06-22",
+        "price": 19
+      },
+      {
+        "date": "2026-06-29",
+        "price": 19
+      },
+      {
+        "date": "2026-07-06",
+        "price": 19
+      },
+      {
+        "date": "2026-07-13",
+        "price": 19
+      },
+      {
+        "date": "2026-07-20",
+        "price": 19
+      },
+      {
+        "date": "2026-07-27",
+        "price": 19
+      },
+      {
+        "date": "2026-08-03",
+        "price": 19
+      },
+      {
+        "date": "2026-08-10",
+        "price": 19
+      },
+      {
+        "date": "2026-08-17",
+        "price": 19
+      },
+      {
+        "date": "2026-08-24",
+        "price": 19
+      },
+      {
+        "date": "2026-08-31",
+        "price": 19
+      },
+      {
+        "date": "2026-09-07",
+        "price": 19
+      },
+      {
+        "date": "2026-09-14",
+        "price": 19
+      },
+      {
+        "date": "2026-09-21",
+        "price": 19
+      },
+      {
+        "date": "2026-09-28",
+        "price": 19
+      },
+      {
+        "date": "2026-10-05",
+        "price": 19
+      },
+      {
+        "date": "2026-10-12",
+        "price": 19
+      },
+      {
+        "date": "2026-10-19",
+        "price": 19
+      },
+      {
+        "date": "2026-10-26",
+        "price": 19
+      },
+      {
+        "date": "2026-11-02",
+        "price": 19
+      },
+      {
+        "date": "2026-11-09",
+        "price": 19
+      },
+      {
+        "date": "2026-11-16",
+        "price": 19
+      },
+      {
+        "date": "2026-11-23",
+        "price": 19
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "slug": "silver-drift",
+    "title": "Silver Drift",
+    "artist": "Oren Halloway",
+    "category": "abstract",
+    "style": "blobs",
+    "palette": "berry",
+    "seed": 88109,
+    "colors": [
+      "#fff0f3",
+      "#ff4d6d",
+      "#c9184a",
+      "#590d22",
+      "#ffccd5"
+    ],
+    "tags": [
+      "abstract",
+      "blobs",
+      "berry",
+      "moody",
+      "retro"
+    ],
+    "description": "Silver Drift is part of Oren Halloway's ongoing series exploring how moody palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 64,
+      "A3": 96,
+      "A2": 141
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 65
+    },
+    "featured": false,
+    "createdAt": "2026-03-20",
+    "image": "/images/products/silver-drift.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 69
+      },
+      {
+        "date": "2026-06-08",
+        "price": 69
+      },
+      {
+        "date": "2026-06-15",
+        "price": 69
+      },
+      {
+        "date": "2026-06-22",
+        "price": 64
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 64
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 64
+      },
+      {
+        "date": "2026-07-27",
+        "price": 69
+      },
+      {
+        "date": "2026-08-03",
+        "price": 64
+      },
+      {
+        "date": "2026-08-10",
+        "price": 64
+      },
+      {
+        "date": "2026-08-17",
+        "price": 64
+      },
+      {
+        "date": "2026-08-24",
+        "price": 64
+      },
+      {
+        "date": "2026-08-31",
+        "price": 64
+      },
+      {
+        "date": "2026-09-07",
+        "price": 64
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 64
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 64
+      },
+      {
+        "date": "2026-10-26",
+        "price": 64
+      },
+      {
+        "date": "2026-11-02",
+        "price": 69
+      },
+      {
+        "date": "2026-11-09",
+        "price": 64
+      },
+      {
+        "date": "2026-11-16",
+        "price": 64
+      },
+      {
+        "date": "2026-11-23",
+        "price": 64
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "slug": "summer-vapor",
+    "title": "Summer Vapor",
+    "artist": "Kofi Mensah-Lund",
+    "category": "abstract",
+    "style": "rings",
+    "palette": "terracotta",
+    "seed": 96028,
+    "colors": [
+      "#f1e3d3",
+      "#e07a5f",
+      "#3d405b",
+      "#81b29a",
+      "#f2cc8f"
+    ],
+    "tags": [
+      "abstract",
+      "rings",
+      "terracotta",
+      "calm",
+      "playful"
+    ],
+    "description": "In Summer Vapor, Kofi Mensah-Lund lets terracotta tones settle into a composition that rewards a second look.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nHang it alone as a focal point or pair it with other abstract works for a gallery wall.",
+    "prices": {
+      "A4": 59,
+      "A3": 89,
+      "A2": 130
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 388
+    },
+    "featured": true,
+    "createdAt": "2026-04-05",
+    "image": "/images/products/summer-vapor.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 64
+      },
+      {
+        "date": "2026-06-08",
+        "price": 64
+      },
+      {
+        "date": "2026-06-15",
+        "price": 64
+      },
+      {
+        "date": "2026-06-22",
+        "price": 64
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 64
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 64
+      },
+      {
+        "date": "2026-07-27",
+        "price": 64
+      },
+      {
+        "date": "2026-08-03",
+        "price": 64
+      },
+      {
+        "date": "2026-08-10",
+        "price": 64
+      },
+      {
+        "date": "2026-08-17",
+        "price": 64
+      },
+      {
+        "date": "2026-08-24",
+        "price": 64
+      },
+      {
+        "date": "2026-08-31",
+        "price": 64
+      },
+      {
+        "date": "2026-09-07",
+        "price": 64
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 64
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 64
+      },
+      {
+        "date": "2026-10-26",
+        "price": 64
+      },
+      {
+        "date": "2026-11-02",
+        "price": 59
+      },
+      {
+        "date": "2026-11-09",
+        "price": 59
+      },
+      {
+        "date": "2026-11-16",
+        "price": 59
+      },
+      {
+        "date": "2026-11-23",
+        "price": 59
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "slug": "sea-parallel",
+    "title": "Sea Parallel",
+    "artist": "Oren Halloway",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "noir",
+    "seed": 103947,
+    "colors": [
+      "#e0e1dd",
+      "#0d1b2a",
+      "#1b263b",
+      "#415a77",
+      "#778da9"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "midnight",
+      "minimal",
+      "warm"
+    ],
+    "description": "A minimal piece built from layered midnight hues, Sea Parallel feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 34,
+      "A3": 51,
+      "A2": 75
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 11
+    },
+    "featured": false,
+    "createdAt": "2026-09-23",
+    "image": "/images/products/sea-parallel.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 39
+      },
+      {
+        "date": "2026-06-08",
+        "price": 39
+      },
+      {
+        "date": "2026-06-15",
+        "price": 39
+      },
+      {
+        "date": "2026-06-22",
+        "price": 44
+      },
+      {
+        "date": "2026-06-29",
+        "price": 44
+      },
+      {
+        "date": "2026-07-06",
+        "price": 39
+      },
+      {
+        "date": "2026-07-13",
+        "price": 39
+      },
+      {
+        "date": "2026-07-20",
+        "price": 39
+      },
+      {
+        "date": "2026-07-27",
+        "price": 39
+      },
+      {
+        "date": "2026-08-03",
+        "price": 44
+      },
+      {
+        "date": "2026-08-10",
+        "price": 44
+      },
+      {
+        "date": "2026-08-17",
+        "price": 44
+      },
+      {
+        "date": "2026-08-24",
+        "price": 44
+      },
+      {
+        "date": "2026-08-31",
+        "price": 44
+      },
+      {
+        "date": "2026-09-07",
+        "price": 44
+      },
+      {
+        "date": "2026-09-14",
+        "price": 39
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 34
+      },
+      {
+        "date": "2026-10-26",
+        "price": 29
+      },
+      {
+        "date": "2026-11-02",
+        "price": 29
+      },
+      {
+        "date": "2026-11-09",
+        "price": 29
+      },
+      {
+        "date": "2026-11-16",
+        "price": 29
+      },
+      {
+        "date": "2026-11-23",
+        "price": 34
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "slug": "cobalt-lattice",
+    "title": "Cobalt Lattice",
+    "artist": "Aiko Brandt",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "slate",
+    "seed": 111866,
+    "colors": [
+      "#e0fbfc",
+      "#c2dfe3",
+      "#9db4c0",
+      "#5c6b73",
+      "#253237"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "slate",
+      "bold",
+      "retro"
+    ],
+    "description": "A bold piece built from layered slate hues, Cobalt Lattice feels different in morning and evening light.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nHang it alone as a focal point or pair it with other geometric works for a gallery wall.",
+    "prices": {
+      "A4": 34,
+      "A3": 51,
+      "A2": 75
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 242
+    },
+    "featured": false,
+    "createdAt": "2026-10-07",
+    "image": "/images/products/cobalt-lattice.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 24
+      },
+      {
+        "date": "2026-06-08",
+        "price": 24
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 29
+      },
+      {
+        "date": "2026-07-27",
+        "price": 29
+      },
+      {
+        "date": "2026-08-03",
+        "price": 29
+      },
+      {
+        "date": "2026-08-10",
+        "price": 29
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 34
+      },
+      {
+        "date": "2026-09-28",
+        "price": 34
+      },
+      {
+        "date": "2026-10-05",
+        "price": 34
+      },
+      {
+        "date": "2026-10-12",
+        "price": 34
+      },
+      {
+        "date": "2026-10-19",
+        "price": 34
+      },
+      {
+        "date": "2026-10-26",
+        "price": 34
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 34
+      },
+      {
+        "date": "2026-11-16",
+        "price": 34
+      },
+      {
+        "date": "2026-11-23",
+        "price": 34
+      }
+    ]
+  },
+  {
+    "id": "p15",
+    "slug": "dusky-module",
+    "title": "Dusky Module",
+    "artist": "Oren Halloway",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "sage",
+    "seed": 119785,
+    "colors": [
+      "#f4f1de",
+      "#a3b18a",
+      "#588157",
+      "#3a5a40",
+      "#dad7cd"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "sage",
+      "serene",
+      "retro"
+    ],
+    "description": "Dusky Module began as a study in serene colour and slowly became something more patient.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 59,
+      "A3": 89,
+      "A2": 130
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 371
+    },
+    "featured": false,
+    "createdAt": "2026-02-13",
+    "image": "/images/products/dusky-module.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 44
+      },
+      {
+        "date": "2026-06-08",
+        "price": 44
+      },
+      {
+        "date": "2026-06-15",
+        "price": 44
+      },
+      {
+        "date": "2026-06-22",
+        "price": 44
+      },
+      {
+        "date": "2026-06-29",
+        "price": 49
+      },
+      {
+        "date": "2026-07-06",
+        "price": 54
+      },
+      {
+        "date": "2026-07-13",
+        "price": 59
+      },
+      {
+        "date": "2026-07-20",
+        "price": 59
+      },
+      {
+        "date": "2026-07-27",
+        "price": 59
+      },
+      {
+        "date": "2026-08-03",
+        "price": 54
+      },
+      {
+        "date": "2026-08-10",
+        "price": 54
+      },
+      {
+        "date": "2026-08-17",
+        "price": 54
+      },
+      {
+        "date": "2026-08-24",
+        "price": 49
+      },
+      {
+        "date": "2026-08-31",
+        "price": 49
+      },
+      {
+        "date": "2026-09-07",
+        "price": 49
+      },
+      {
+        "date": "2026-09-14",
+        "price": 49
+      },
+      {
+        "date": "2026-09-21",
+        "price": 49
+      },
+      {
+        "date": "2026-09-28",
+        "price": 49
+      },
+      {
+        "date": "2026-10-05",
+        "price": 49
+      },
+      {
+        "date": "2026-10-12",
+        "price": 54
+      },
+      {
+        "date": "2026-10-19",
+        "price": 59
+      },
+      {
+        "date": "2026-10-26",
+        "price": 59
+      },
+      {
+        "date": "2026-11-02",
+        "price": 59
+      },
+      {
+        "date": "2026-11-09",
+        "price": 59
+      },
+      {
+        "date": "2026-11-16",
+        "price": 59
+      },
+      {
+        "date": "2026-11-23",
+        "price": 59
+      }
+    ]
+  },
+  {
+    "id": "p16",
+    "slug": "summer-ledger",
+    "title": "Summer Ledger",
+    "artist": "Ines Calder",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "lagoon",
+    "seed": 127704,
+    "colors": [
+      "#edf6f9",
+      "#83c5be",
+      "#006d77",
+      "#ffddd2",
+      "#e29578"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "lagoon",
+      "earthy",
+      "moody"
+    ],
+    "description": "Summer Ledger began as a study in earthy colour and slowly became something more patient.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 84,
+      "A3": 126,
+      "A2": 185
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 315
+    },
+    "featured": true,
+    "createdAt": "2026-10-23",
+    "image": "/images/products/summer-ledger.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 74
+      },
+      {
+        "date": "2026-06-08",
+        "price": 74
+      },
+      {
+        "date": "2026-06-15",
+        "price": 74
+      },
+      {
+        "date": "2026-06-22",
+        "price": 79
+      },
+      {
+        "date": "2026-06-29",
+        "price": 79
+      },
+      {
+        "date": "2026-07-06",
+        "price": 79
+      },
+      {
+        "date": "2026-07-13",
+        "price": 79
+      },
+      {
+        "date": "2026-07-20",
+        "price": 79
+      },
+      {
+        "date": "2026-07-27",
+        "price": 79
+      },
+      {
+        "date": "2026-08-03",
+        "price": 79
+      },
+      {
+        "date": "2026-08-10",
+        "price": 74
+      },
+      {
+        "date": "2026-08-17",
+        "price": 79
+      },
+      {
+        "date": "2026-08-24",
+        "price": 79
+      },
+      {
+        "date": "2026-08-31",
+        "price": 79
+      },
+      {
+        "date": "2026-09-07",
+        "price": 79
+      },
+      {
+        "date": "2026-09-14",
+        "price": 84
+      },
+      {
+        "date": "2026-09-21",
+        "price": 84
+      },
+      {
+        "date": "2026-09-28",
+        "price": 84
+      },
+      {
+        "date": "2026-10-05",
+        "price": 84
+      },
+      {
+        "date": "2026-10-12",
+        "price": 84
+      },
+      {
+        "date": "2026-10-19",
+        "price": 84
+      },
+      {
+        "date": "2026-10-26",
+        "price": 84
+      },
+      {
+        "date": "2026-11-02",
+        "price": 84
+      },
+      {
+        "date": "2026-11-09",
+        "price": 84
+      },
+      {
+        "date": "2026-11-16",
+        "price": 84
+      },
+      {
+        "date": "2026-11-23",
+        "price": 84
+      }
+    ]
+  },
+  {
+    "id": "p17",
+    "slug": "golden-signal",
+    "title": "Golden Signal",
+    "artist": "Oren Halloway",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "ocean",
+    "seed": 135623,
+    "colors": [
+      "#e9f1f2",
+      "#0b3954",
+      "#087e8b",
+      "#bfd7ea",
+      "#ff5a5f"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "ocean",
+      "minimal",
+      "retro"
+    ],
+    "description": "Golden Signal is part of Oren Halloway's ongoing series exploring how minimal palettes change across a single day.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 59,
+      "A3": 89,
+      "A2": 130
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 12
+    },
+    "featured": false,
+    "createdAt": "2026-06-06",
+    "image": "/images/products/golden-signal.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 64
+      },
+      {
+        "date": "2026-06-08",
+        "price": 64
+      },
+      {
+        "date": "2026-06-15",
+        "price": 64
+      },
+      {
+        "date": "2026-06-22",
+        "price": 64
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 64
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 69
+      },
+      {
+        "date": "2026-07-27",
+        "price": 69
+      },
+      {
+        "date": "2026-08-03",
+        "price": 69
+      },
+      {
+        "date": "2026-08-10",
+        "price": 69
+      },
+      {
+        "date": "2026-08-17",
+        "price": 69
+      },
+      {
+        "date": "2026-08-24",
+        "price": 64
+      },
+      {
+        "date": "2026-08-31",
+        "price": 64
+      },
+      {
+        "date": "2026-09-07",
+        "price": 64
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 59
+      },
+      {
+        "date": "2026-10-05",
+        "price": 64
+      },
+      {
+        "date": "2026-10-12",
+        "price": 64
+      },
+      {
+        "date": "2026-10-19",
+        "price": 64
+      },
+      {
+        "date": "2026-10-26",
+        "price": 59
+      },
+      {
+        "date": "2026-11-02",
+        "price": 59
+      },
+      {
+        "date": "2026-11-09",
+        "price": 59
+      },
+      {
+        "date": "2026-11-16",
+        "price": 59
+      },
+      {
+        "date": "2026-11-23",
+        "price": 59
+      }
+    ]
+  },
+  {
+    "id": "p18",
+    "slug": "sea-cadence",
+    "title": "Sea Cadence",
+    "artist": "Tomasz Reyna",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "citrus",
+    "seed": 143542,
+    "colors": [
+      "#fefae0",
+      "#ffb703",
+      "#fb8500",
+      "#219ebc",
+      "#023047"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "citrus",
+      "serene",
+      "bold"
+    ],
+    "description": "Sea Cadence is part of Tomasz Reyna's ongoing series exploring how serene palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 54,
+      "A3": 81,
+      "A2": 119
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 115
+    },
+    "featured": false,
+    "createdAt": "2026-05-31",
+    "image": "/images/products/sea-cadence.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 29
+      },
+      {
+        "date": "2026-06-08",
+        "price": 29
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 29
+      },
+      {
+        "date": "2026-07-27",
+        "price": 29
+      },
+      {
+        "date": "2026-08-03",
+        "price": 29
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 34
+      },
+      {
+        "date": "2026-09-28",
+        "price": 34
+      },
+      {
+        "date": "2026-10-05",
+        "price": 34
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 44
+      },
+      {
+        "date": "2026-10-26",
+        "price": 49
+      },
+      {
+        "date": "2026-11-02",
+        "price": 49
+      },
+      {
+        "date": "2026-11-09",
+        "price": 54
+      },
+      {
+        "date": "2026-11-16",
+        "price": 54
+      },
+      {
+        "date": "2026-11-23",
+        "price": 54
+      }
+    ]
+  },
+  {
+    "id": "p19",
+    "slug": "northern-quarters",
+    "title": "Northern Quarters",
+    "artist": "Oren Halloway",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "ember",
+    "seed": 151461,
+    "colors": [
+      "#fff8f0",
+      "#9e2a2b",
+      "#e09f3e",
+      "#540b0e",
+      "#335c67"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "ember",
+      "bright",
+      "serene"
+    ],
+    "description": "Northern Quarters began as a study in bright colour and slowly became something more patient.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 79,
+      "A3": 119,
+      "A2": 174
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 168
+    },
+    "featured": false,
+    "createdAt": "2026-09-09",
+    "image": "/images/products/northern-quarters.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 64
+      },
+      {
+        "date": "2026-06-08",
+        "price": 69
+      },
+      {
+        "date": "2026-06-15",
+        "price": 69
+      },
+      {
+        "date": "2026-06-22",
+        "price": 69
+      },
+      {
+        "date": "2026-06-29",
+        "price": 69
+      },
+      {
+        "date": "2026-07-06",
+        "price": 69
+      },
+      {
+        "date": "2026-07-13",
+        "price": 69
+      },
+      {
+        "date": "2026-07-20",
+        "price": 74
+      },
+      {
+        "date": "2026-07-27",
+        "price": 79
+      },
+      {
+        "date": "2026-08-03",
+        "price": 79
+      },
+      {
+        "date": "2026-08-10",
+        "price": 79
+      },
+      {
+        "date": "2026-08-17",
+        "price": 84
+      },
+      {
+        "date": "2026-08-24",
+        "price": 84
+      },
+      {
+        "date": "2026-08-31",
+        "price": 84
+      },
+      {
+        "date": "2026-09-07",
+        "price": 84
+      },
+      {
+        "date": "2026-09-14",
+        "price": 84
+      },
+      {
+        "date": "2026-09-21",
+        "price": 84
+      },
+      {
+        "date": "2026-09-28",
+        "price": 84
+      },
+      {
+        "date": "2026-10-05",
+        "price": 84
+      },
+      {
+        "date": "2026-10-12",
+        "price": 79
+      },
+      {
+        "date": "2026-10-19",
+        "price": 79
+      },
+      {
+        "date": "2026-10-26",
+        "price": 79
+      },
+      {
+        "date": "2026-11-02",
+        "price": 79
+      },
+      {
+        "date": "2026-11-09",
+        "price": 79
+      },
+      {
+        "date": "2026-11-16",
+        "price": 79
+      },
+      {
+        "date": "2026-11-23",
+        "price": 79
+      }
+    ]
+  },
+  {
+    "id": "p20",
+    "slug": "velvet-meridian",
+    "title": "Velvet Meridian",
+    "artist": "Lucía Varga",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "sunrise",
+    "seed": 159380,
+    "colors": [
+      "#fff1e6",
+      "#ffb4a2",
+      "#e5989b",
+      "#b5838d",
+      "#6d6875"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "blush",
+      "bright",
+      "serene"
+    ],
+    "description": "In Velvet Meridian, Lucía Varga lets blush tones settle into a composition that rewards a second look.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 24,
+      "A3": 36,
+      "A2": 53
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 55
+    },
+    "featured": false,
+    "createdAt": "2026-09-07",
+    "image": "/images/products/velvet-meridian.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 29
+      },
+      {
+        "date": "2026-06-08",
+        "price": 29
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 29
+      },
+      {
+        "date": "2026-07-27",
+        "price": 24
+      },
+      {
+        "date": "2026-08-03",
+        "price": 19
+      },
+      {
+        "date": "2026-08-10",
+        "price": 19
+      },
+      {
+        "date": "2026-08-17",
+        "price": 19
+      },
+      {
+        "date": "2026-08-24",
+        "price": 19
+      },
+      {
+        "date": "2026-08-31",
+        "price": 19
+      },
+      {
+        "date": "2026-09-07",
+        "price": 19
+      },
+      {
+        "date": "2026-09-14",
+        "price": 19
+      },
+      {
+        "date": "2026-09-21",
+        "price": 24
+      },
+      {
+        "date": "2026-09-28",
+        "price": 19
+      },
+      {
+        "date": "2026-10-05",
+        "price": 19
+      },
+      {
+        "date": "2026-10-12",
+        "price": 19
+      },
+      {
+        "date": "2026-10-19",
+        "price": 19
+      },
+      {
+        "date": "2026-10-26",
+        "price": 24
+      },
+      {
+        "date": "2026-11-02",
+        "price": 24
+      },
+      {
+        "date": "2026-11-09",
+        "price": 24
+      },
+      {
+        "date": "2026-11-16",
+        "price": 24
+      },
+      {
+        "date": "2026-11-23",
+        "price": 24
+      }
+    ]
+  },
+  {
+    "id": "p21",
+    "slug": "summer-axis",
+    "title": "Summer Axis",
+    "artist": "Priya Nandakumar",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "sand",
+    "seed": 167299,
+    "colors": [
+      "#f8f4e3",
+      "#e6ccb2",
+      "#ddb892",
+      "#b08968",
+      "#7f5539"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "sand",
+      "bold",
+      "earthy"
+    ],
+    "description": "In Summer Axis, Priya Nandakumar lets sand tones settle into a composition that rewards a second look.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 74,
+      "A3": 111,
+      "A2": 163
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 71
+    },
+    "featured": false,
+    "createdAt": "2026-05-21",
+    "image": "/images/products/summer-axis.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 49
+      },
+      {
+        "date": "2026-06-08",
+        "price": 54
+      },
+      {
+        "date": "2026-06-15",
+        "price": 59
+      },
+      {
+        "date": "2026-06-22",
+        "price": 59
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 64
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 69
+      },
+      {
+        "date": "2026-07-27",
+        "price": 69
+      },
+      {
+        "date": "2026-08-03",
+        "price": 69
+      },
+      {
+        "date": "2026-08-10",
+        "price": 69
+      },
+      {
+        "date": "2026-08-17",
+        "price": 74
+      },
+      {
+        "date": "2026-08-24",
+        "price": 74
+      },
+      {
+        "date": "2026-08-31",
+        "price": 74
+      },
+      {
+        "date": "2026-09-07",
+        "price": 74
+      },
+      {
+        "date": "2026-09-14",
+        "price": 74
+      },
+      {
+        "date": "2026-09-21",
+        "price": 74
+      },
+      {
+        "date": "2026-09-28",
+        "price": 74
+      },
+      {
+        "date": "2026-10-05",
+        "price": 74
+      },
+      {
+        "date": "2026-10-12",
+        "price": 74
+      },
+      {
+        "date": "2026-10-19",
+        "price": 74
+      },
+      {
+        "date": "2026-10-26",
+        "price": 74
+      },
+      {
+        "date": "2026-11-02",
+        "price": 74
+      },
+      {
+        "date": "2026-11-09",
+        "price": 74
+      },
+      {
+        "date": "2026-11-16",
+        "price": 74
+      },
+      {
+        "date": "2026-11-23",
+        "price": 74
+      }
+    ]
+  },
+  {
+    "id": "p22",
+    "slug": "faded-arcade",
+    "title": "Faded Arcade",
+    "artist": "Oren Halloway",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "dusk",
+    "seed": 175218,
+    "colors": [
+      "#edf2f4",
+      "#2b2d42",
+      "#8d99ae",
+      "#ef233c",
+      "#d90429"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "dusk",
+      "serene",
+      "bright"
+    ],
+    "description": "Faded Arcade began as a study in serene colour and slowly became something more patient.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 74,
+      "A3": 111,
+      "A2": 163
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 23
+    },
+    "featured": false,
+    "createdAt": "2026-04-16",
+    "image": "/images/products/faded-arcade.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 59
+      },
+      {
+        "date": "2026-06-08",
+        "price": 59
+      },
+      {
+        "date": "2026-06-15",
+        "price": 59
+      },
+      {
+        "date": "2026-06-22",
+        "price": 59
+      },
+      {
+        "date": "2026-06-29",
+        "price": 59
+      },
+      {
+        "date": "2026-07-06",
+        "price": 59
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 64
+      },
+      {
+        "date": "2026-07-27",
+        "price": 64
+      },
+      {
+        "date": "2026-08-03",
+        "price": 64
+      },
+      {
+        "date": "2026-08-10",
+        "price": 64
+      },
+      {
+        "date": "2026-08-17",
+        "price": 64
+      },
+      {
+        "date": "2026-08-24",
+        "price": 69
+      },
+      {
+        "date": "2026-08-31",
+        "price": 69
+      },
+      {
+        "date": "2026-09-07",
+        "price": 69
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 69
+      },
+      {
+        "date": "2026-09-28",
+        "price": 74
+      },
+      {
+        "date": "2026-10-05",
+        "price": 74
+      },
+      {
+        "date": "2026-10-12",
+        "price": 74
+      },
+      {
+        "date": "2026-10-19",
+        "price": 74
+      },
+      {
+        "date": "2026-10-26",
+        "price": 74
+      },
+      {
+        "date": "2026-11-02",
+        "price": 74
+      },
+      {
+        "date": "2026-11-09",
+        "price": 74
+      },
+      {
+        "date": "2026-11-16",
+        "price": 74
+      },
+      {
+        "date": "2026-11-23",
+        "price": 74
+      }
+    ]
+  },
+  {
+    "id": "p23",
+    "slug": "morning-tessellate",
+    "title": "Morning Tessellate",
+    "artist": "Aiko Brandt",
+    "category": "geometric",
+    "style": "grid",
+    "palette": "berry",
+    "seed": 183137,
+    "colors": [
+      "#fff0f3",
+      "#ff4d6d",
+      "#c9184a",
+      "#590d22",
+      "#ffccd5"
+    ],
+    "tags": [
+      "geometric",
+      "grid",
+      "berry",
+      "bright",
+      "calm"
+    ],
+    "description": "A bright piece built from layered berry hues, Morning Tessellate feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nHang it alone as a focal point or pair it with other geometric works for a gallery wall.",
+    "prices": {
+      "A4": 39,
+      "A3": 59,
+      "A2": 86
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 57
+    },
+    "featured": false,
+    "createdAt": "2026-05-30",
+    "image": "/images/products/morning-tessellate.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 34
+      },
+      {
+        "date": "2026-06-08",
+        "price": 34
+      },
+      {
+        "date": "2026-06-15",
+        "price": 34
+      },
+      {
+        "date": "2026-06-22",
+        "price": 34
+      },
+      {
+        "date": "2026-06-29",
+        "price": 34
+      },
+      {
+        "date": "2026-07-06",
+        "price": 34
+      },
+      {
+        "date": "2026-07-13",
+        "price": 34
+      },
+      {
+        "date": "2026-07-20",
+        "price": 34
+      },
+      {
+        "date": "2026-07-27",
+        "price": 34
+      },
+      {
+        "date": "2026-08-03",
+        "price": 34
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 34
+      },
+      {
+        "date": "2026-09-28",
+        "price": 34
+      },
+      {
+        "date": "2026-10-05",
+        "price": 34
+      },
+      {
+        "date": "2026-10-12",
+        "price": 34
+      },
+      {
+        "date": "2026-10-19",
+        "price": 34
+      },
+      {
+        "date": "2026-10-26",
+        "price": 39
+      },
+      {
+        "date": "2026-11-02",
+        "price": 39
+      },
+      {
+        "date": "2026-11-09",
+        "price": 39
+      },
+      {
+        "date": "2026-11-16",
+        "price": 39
+      },
+      {
+        "date": "2026-11-23",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "p24",
+    "slug": "sea-fold",
+    "title": "Sea Fold",
+    "artist": "Lucía Varga",
+    "category": "geometric",
+    "style": "stripes",
+    "palette": "terracotta",
+    "seed": 191056,
+    "colors": [
+      "#f1e3d3",
+      "#e07a5f",
+      "#3d405b",
+      "#81b29a",
+      "#f2cc8f"
+    ],
+    "tags": [
+      "geometric",
+      "stripes",
+      "terracotta",
+      "minimal",
+      "serene"
+    ],
+    "description": "In Sea Fold, Lucía Varga lets terracotta tones settle into a composition that rewards a second look.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 69,
+      "A3": 104,
+      "A2": 152
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 75
+    },
+    "featured": false,
+    "createdAt": "2026-01-19",
+    "image": "/images/products/sea-fold.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 59
+      },
+      {
+        "date": "2026-06-08",
+        "price": 59
+      },
+      {
+        "date": "2026-06-15",
+        "price": 59
+      },
+      {
+        "date": "2026-06-22",
+        "price": 64
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 64
+      },
+      {
+        "date": "2026-07-13",
+        "price": 64
+      },
+      {
+        "date": "2026-07-20",
+        "price": 64
+      },
+      {
+        "date": "2026-07-27",
+        "price": 69
+      },
+      {
+        "date": "2026-08-03",
+        "price": 69
+      },
+      {
+        "date": "2026-08-10",
+        "price": 69
+      },
+      {
+        "date": "2026-08-17",
+        "price": 69
+      },
+      {
+        "date": "2026-08-24",
+        "price": 69
+      },
+      {
+        "date": "2026-08-31",
+        "price": 69
+      },
+      {
+        "date": "2026-09-07",
+        "price": 69
+      },
+      {
+        "date": "2026-09-14",
+        "price": 69
+      },
+      {
+        "date": "2026-09-21",
+        "price": 69
+      },
+      {
+        "date": "2026-09-28",
+        "price": 69
+      },
+      {
+        "date": "2026-10-05",
+        "price": 69
+      },
+      {
+        "date": "2026-10-12",
+        "price": 69
+      },
+      {
+        "date": "2026-10-19",
+        "price": 69
+      },
+      {
+        "date": "2026-10-26",
+        "price": 69
+      },
+      {
+        "date": "2026-11-02",
+        "price": 69
+      },
+      {
+        "date": "2026-11-09",
+        "price": 69
+      },
+      {
+        "date": "2026-11-16",
+        "price": 69
+      },
+      {
+        "date": "2026-11-23",
+        "price": 69
+      }
+    ]
+  },
+  {
+    "id": "p25",
+    "slug": "indigo-fjord",
+    "title": "Indigo Fjord",
+    "artist": "Kofi Mensah-Lund",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "noir",
+    "seed": 198975,
+    "colors": [
+      "#e0e1dd",
+      "#0d1b2a",
+      "#1b263b",
+      "#415a77",
+      "#778da9"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "midnight",
+      "bright",
+      "bold"
+    ],
+    "description": "A bright piece built from layered midnight hues, Indigo Fjord feels different in morning and evening light.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nHang it alone as a focal point or pair it with other landscape works for a gallery wall.",
+    "prices": {
+      "A4": 54,
+      "A3": 81,
+      "A2": 119
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 91
+    },
+    "featured": false,
+    "createdAt": "2026-02-26",
+    "image": "/images/products/indigo-fjord.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 49
+      },
+      {
+        "date": "2026-06-08",
+        "price": 49
+      },
+      {
+        "date": "2026-06-15",
+        "price": 49
+      },
+      {
+        "date": "2026-06-22",
+        "price": 49
+      },
+      {
+        "date": "2026-06-29",
+        "price": 49
+      },
+      {
+        "date": "2026-07-06",
+        "price": 54
+      },
+      {
+        "date": "2026-07-13",
+        "price": 54
+      },
+      {
+        "date": "2026-07-20",
+        "price": 54
+      },
+      {
+        "date": "2026-07-27",
+        "price": 59
+      },
+      {
+        "date": "2026-08-03",
+        "price": 59
+      },
+      {
+        "date": "2026-08-10",
+        "price": 59
+      },
+      {
+        "date": "2026-08-17",
+        "price": 54
+      },
+      {
+        "date": "2026-08-24",
+        "price": 54
+      },
+      {
+        "date": "2026-08-31",
+        "price": 54
+      },
+      {
+        "date": "2026-09-07",
+        "price": 54
+      },
+      {
+        "date": "2026-09-14",
+        "price": 54
+      },
+      {
+        "date": "2026-09-21",
+        "price": 54
+      },
+      {
+        "date": "2026-09-28",
+        "price": 54
+      },
+      {
+        "date": "2026-10-05",
+        "price": 54
+      },
+      {
+        "date": "2026-10-12",
+        "price": 54
+      },
+      {
+        "date": "2026-10-19",
+        "price": 54
+      },
+      {
+        "date": "2026-10-26",
+        "price": 54
+      },
+      {
+        "date": "2026-11-02",
+        "price": 54
+      },
+      {
+        "date": "2026-11-09",
+        "price": 54
+      },
+      {
+        "date": "2026-11-16",
+        "price": 54
+      },
+      {
+        "date": "2026-11-23",
+        "price": 54
+      }
+    ]
+  },
+  {
+    "id": "p26",
+    "slug": "golden-harbor",
+    "title": "Golden Harbor",
+    "artist": "Priya Nandakumar",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "slate",
+    "seed": 206894,
+    "colors": [
+      "#e0fbfc",
+      "#c2dfe3",
+      "#9db4c0",
+      "#5c6b73",
+      "#253237"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "slate",
+      "calm",
+      "earthy"
+    ],
+    "description": "In Golden Harbor, Priya Nandakumar lets slate tones settle into a composition that rewards a second look.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 39,
+      "A3": 59,
+      "A2": 86
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 158
+    },
+    "featured": false,
+    "createdAt": "2026-01-09",
+    "image": "/images/products/golden-harbor.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 24
+      },
+      {
+        "date": "2026-06-08",
+        "price": 24
+      },
+      {
+        "date": "2026-06-15",
+        "price": 24
+      },
+      {
+        "date": "2026-06-22",
+        "price": 24
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 34
+      },
+      {
+        "date": "2026-07-27",
+        "price": 34
+      },
+      {
+        "date": "2026-08-03",
+        "price": 39
+      },
+      {
+        "date": "2026-08-10",
+        "price": 39
+      },
+      {
+        "date": "2026-08-17",
+        "price": 39
+      },
+      {
+        "date": "2026-08-24",
+        "price": 39
+      },
+      {
+        "date": "2026-08-31",
+        "price": 44
+      },
+      {
+        "date": "2026-09-07",
+        "price": 44
+      },
+      {
+        "date": "2026-09-14",
+        "price": 39
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 34
+      },
+      {
+        "date": "2026-10-12",
+        "price": 34
+      },
+      {
+        "date": "2026-10-19",
+        "price": 34
+      },
+      {
+        "date": "2026-10-26",
+        "price": 34
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 34
+      },
+      {
+        "date": "2026-11-16",
+        "price": 34
+      },
+      {
+        "date": "2026-11-23",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "p27",
+    "slug": "golden-dunes",
+    "title": "Golden Dunes",
+    "artist": "Aiko Brandt",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "sage",
+    "seed": 214813,
+    "colors": [
+      "#f4f1de",
+      "#a3b18a",
+      "#588157",
+      "#3a5a40",
+      "#dad7cd"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "sage",
+      "playful",
+      "moody"
+    ],
+    "description": "Golden Dunes is part of Aiko Brandt's ongoing series exploring how playful palettes change across a single day.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nHang it alone as a focal point or pair it with other landscape works for a gallery wall.",
+    "prices": {
+      "A4": 54,
+      "A3": 81,
+      "A2": 119
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 125
+    },
+    "featured": false,
+    "createdAt": "2026-02-22",
+    "image": "/images/products/golden-dunes.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 39
+      },
+      {
+        "date": "2026-06-08",
+        "price": 39
+      },
+      {
+        "date": "2026-06-15",
+        "price": 44
+      },
+      {
+        "date": "2026-06-22",
+        "price": 44
+      },
+      {
+        "date": "2026-06-29",
+        "price": 49
+      },
+      {
+        "date": "2026-07-06",
+        "price": 49
+      },
+      {
+        "date": "2026-07-13",
+        "price": 49
+      },
+      {
+        "date": "2026-07-20",
+        "price": 49
+      },
+      {
+        "date": "2026-07-27",
+        "price": 54
+      },
+      {
+        "date": "2026-08-03",
+        "price": 54
+      },
+      {
+        "date": "2026-08-10",
+        "price": 54
+      },
+      {
+        "date": "2026-08-17",
+        "price": 54
+      },
+      {
+        "date": "2026-08-24",
+        "price": 54
+      },
+      {
+        "date": "2026-08-31",
+        "price": 54
+      },
+      {
+        "date": "2026-09-07",
+        "price": 54
+      },
+      {
+        "date": "2026-09-14",
+        "price": 54
+      },
+      {
+        "date": "2026-09-21",
+        "price": 54
+      },
+      {
+        "date": "2026-09-28",
+        "price": 54
+      },
+      {
+        "date": "2026-10-05",
+        "price": 54
+      },
+      {
+        "date": "2026-10-12",
+        "price": 54
+      },
+      {
+        "date": "2026-10-19",
+        "price": 54
+      },
+      {
+        "date": "2026-10-26",
+        "price": 54
+      },
+      {
+        "date": "2026-11-02",
+        "price": 54
+      },
+      {
+        "date": "2026-11-09",
+        "price": 54
+      },
+      {
+        "date": "2026-11-16",
+        "price": 54
+      },
+      {
+        "date": "2026-11-23",
+        "price": 54
+      }
+    ]
+  },
+  {
+    "id": "p28",
+    "slug": "northern-coast",
+    "title": "Northern Coast",
+    "artist": "Oren Halloway",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "lagoon",
+    "seed": 222732,
+    "colors": [
+      "#edf6f9",
+      "#83c5be",
+      "#006d77",
+      "#ffddd2",
+      "#e29578"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "lagoon",
+      "calm",
+      "serene"
+    ],
+    "description": "Northern Coast is part of Oren Halloway's ongoing series exploring how calm palettes change across a single day.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 39,
+      "A3": 59,
+      "A2": 86
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 92
+    },
+    "featured": false,
+    "createdAt": "2026-09-23",
+    "image": "/images/products/northern-coast.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 29
+      },
+      {
+        "date": "2026-06-08",
+        "price": 29
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 24
+      },
+      {
+        "date": "2026-07-27",
+        "price": 24
+      },
+      {
+        "date": "2026-08-03",
+        "price": 29
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 34
+      },
+      {
+        "date": "2026-08-24",
+        "price": 34
+      },
+      {
+        "date": "2026-08-31",
+        "price": 34
+      },
+      {
+        "date": "2026-09-07",
+        "price": 34
+      },
+      {
+        "date": "2026-09-14",
+        "price": 34
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 34
+      },
+      {
+        "date": "2026-10-26",
+        "price": 34
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 34
+      },
+      {
+        "date": "2026-11-16",
+        "price": 39
+      },
+      {
+        "date": "2026-11-23",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "p29",
+    "slug": "morning-summit",
+    "title": "Morning Summit",
+    "artist": "Priya Nandakumar",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "ocean",
+    "seed": 230651,
+    "colors": [
+      "#e9f1f2",
+      "#0b3954",
+      "#087e8b",
+      "#bfd7ea",
+      "#ff5a5f"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "ocean",
+      "calm",
+      "warm"
+    ],
+    "description": "Morning Summit is part of Priya Nandakumar's ongoing series exploring how calm palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 49,
+      "A3": 74,
+      "A2": 108
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 188
+    },
+    "featured": false,
+    "createdAt": "2026-02-17",
+    "image": "/images/products/morning-summit.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 49
+      },
+      {
+        "date": "2026-06-08",
+        "price": 49
+      },
+      {
+        "date": "2026-06-15",
+        "price": 49
+      },
+      {
+        "date": "2026-06-22",
+        "price": 49
+      },
+      {
+        "date": "2026-06-29",
+        "price": 49
+      },
+      {
+        "date": "2026-07-06",
+        "price": 49
+      },
+      {
+        "date": "2026-07-13",
+        "price": 49
+      },
+      {
+        "date": "2026-07-20",
+        "price": 49
+      },
+      {
+        "date": "2026-07-27",
+        "price": 49
+      },
+      {
+        "date": "2026-08-03",
+        "price": 49
+      },
+      {
+        "date": "2026-08-10",
+        "price": 49
+      },
+      {
+        "date": "2026-08-17",
+        "price": 49
+      },
+      {
+        "date": "2026-08-24",
+        "price": 49
+      },
+      {
+        "date": "2026-08-31",
+        "price": 49
+      },
+      {
+        "date": "2026-09-07",
+        "price": 49
+      },
+      {
+        "date": "2026-09-14",
+        "price": 49
+      },
+      {
+        "date": "2026-09-21",
+        "price": 49
+      },
+      {
+        "date": "2026-09-28",
+        "price": 49
+      },
+      {
+        "date": "2026-10-05",
+        "price": 49
+      },
+      {
+        "date": "2026-10-12",
+        "price": 49
+      },
+      {
+        "date": "2026-10-19",
+        "price": 49
+      },
+      {
+        "date": "2026-10-26",
+        "price": 49
+      },
+      {
+        "date": "2026-11-02",
+        "price": 49
+      },
+      {
+        "date": "2026-11-09",
+        "price": 49
+      },
+      {
+        "date": "2026-11-16",
+        "price": 49
+      },
+      {
+        "date": "2026-11-23",
+        "price": 49
+      }
+    ]
+  },
+  {
+    "id": "p30",
+    "slug": "golden-estuary",
+    "title": "Golden Estuary",
+    "artist": "Ines Calder",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "citrus",
+    "seed": 238570,
+    "colors": [
+      "#fefae0",
+      "#ffb703",
+      "#fb8500",
+      "#219ebc",
+      "#023047"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "citrus",
+      "serene",
+      "minimal"
+    ],
+    "description": "A serene piece built from layered citrus hues, Golden Estuary feels different in morning and evening light.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nHang it alone as a focal point or pair it with other landscape works for a gallery wall.",
+    "prices": {
+      "A4": 34,
+      "A3": 51,
+      "A2": 75
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 85
+    },
+    "featured": false,
+    "createdAt": "2026-07-09",
+    "image": "/images/products/golden-estuary.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 19
+      },
+      {
+        "date": "2026-06-08",
+        "price": 19
+      },
+      {
+        "date": "2026-06-15",
+        "price": 19
+      },
+      {
+        "date": "2026-06-22",
+        "price": 19
+      },
+      {
+        "date": "2026-06-29",
+        "price": 19
+      },
+      {
+        "date": "2026-07-06",
+        "price": 24
+      },
+      {
+        "date": "2026-07-13",
+        "price": 24
+      },
+      {
+        "date": "2026-07-20",
+        "price": 24
+      },
+      {
+        "date": "2026-07-27",
+        "price": 24
+      },
+      {
+        "date": "2026-08-03",
+        "price": 24
+      },
+      {
+        "date": "2026-08-10",
+        "price": 24
+      },
+      {
+        "date": "2026-08-17",
+        "price": 24
+      },
+      {
+        "date": "2026-08-24",
+        "price": 19
+      },
+      {
+        "date": "2026-08-31",
+        "price": 24
+      },
+      {
+        "date": "2026-09-07",
+        "price": 24
+      },
+      {
+        "date": "2026-09-14",
+        "price": 24
+      },
+      {
+        "date": "2026-09-21",
+        "price": 24
+      },
+      {
+        "date": "2026-09-28",
+        "price": 24
+      },
+      {
+        "date": "2026-10-05",
+        "price": 29
+      },
+      {
+        "date": "2026-10-12",
+        "price": 29
+      },
+      {
+        "date": "2026-10-19",
+        "price": 29
+      },
+      {
+        "date": "2026-10-26",
+        "price": 29
+      },
+      {
+        "date": "2026-11-02",
+        "price": 34
+      },
+      {
+        "date": "2026-11-09",
+        "price": 34
+      },
+      {
+        "date": "2026-11-16",
+        "price": 34
+      },
+      {
+        "date": "2026-11-23",
+        "price": 34
+      }
+    ]
+  },
+  {
+    "id": "p31",
+    "slug": "northern-highlands",
+    "title": "Northern Highlands",
+    "artist": "Lucía Varga",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "ember",
+    "seed": 246489,
+    "colors": [
+      "#fff8f0",
+      "#9e2a2b",
+      "#e09f3e",
+      "#540b0e",
+      "#335c67"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "ember",
+      "bright",
+      "retro"
+    ],
+    "description": "Northern Highlands began as a study in bright colour and slowly became something more patient.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 79,
+      "A3": 119,
+      "A2": 174
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 102
+    },
+    "featured": true,
+    "createdAt": "2026-09-28",
+    "image": "/images/products/northern-highlands.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 59
+      },
+      {
+        "date": "2026-06-08",
+        "price": 64
+      },
+      {
+        "date": "2026-06-15",
+        "price": 64
+      },
+      {
+        "date": "2026-06-22",
+        "price": 64
+      },
+      {
+        "date": "2026-06-29",
+        "price": 64
+      },
+      {
+        "date": "2026-07-06",
+        "price": 69
+      },
+      {
+        "date": "2026-07-13",
+        "price": 69
+      },
+      {
+        "date": "2026-07-20",
+        "price": 69
+      },
+      {
+        "date": "2026-07-27",
+        "price": 69
+      },
+      {
+        "date": "2026-08-03",
+        "price": 74
+      },
+      {
+        "date": "2026-08-10",
+        "price": 74
+      },
+      {
+        "date": "2026-08-17",
+        "price": 74
+      },
+      {
+        "date": "2026-08-24",
+        "price": 74
+      },
+      {
+        "date": "2026-08-31",
+        "price": 74
+      },
+      {
+        "date": "2026-09-07",
+        "price": 74
+      },
+      {
+        "date": "2026-09-14",
+        "price": 69
+      },
+      {
+        "date": "2026-09-21",
+        "price": 69
+      },
+      {
+        "date": "2026-09-28",
+        "price": 69
+      },
+      {
+        "date": "2026-10-05",
+        "price": 69
+      },
+      {
+        "date": "2026-10-12",
+        "price": 74
+      },
+      {
+        "date": "2026-10-19",
+        "price": 74
+      },
+      {
+        "date": "2026-10-26",
+        "price": 79
+      },
+      {
+        "date": "2026-11-02",
+        "price": 79
+      },
+      {
+        "date": "2026-11-09",
+        "price": 74
+      },
+      {
+        "date": "2026-11-16",
+        "price": 79
+      },
+      {
+        "date": "2026-11-23",
+        "price": 79
+      }
+    ]
+  },
+  {
+    "id": "p32",
+    "slug": "wild-plateau",
+    "title": "Wild Plateau",
+    "artist": "Kofi Mensah-Lund",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "sunrise",
+    "seed": 254408,
+    "colors": [
+      "#fff1e6",
+      "#ffb4a2",
+      "#e5989b",
+      "#b5838d",
+      "#6d6875"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "blush",
+      "earthy",
+      "serene"
+    ],
+    "description": "A earthy piece built from layered blush hues, Wild Plateau feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 39,
+      "A3": 59,
+      "A2": 86
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 82
+    },
+    "featured": false,
+    "createdAt": "2026-02-28",
+    "image": "/images/products/wild-plateau.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 29
+      },
+      {
+        "date": "2026-06-08",
+        "price": 29
+      },
+      {
+        "date": "2026-06-15",
+        "price": 29
+      },
+      {
+        "date": "2026-06-22",
+        "price": 29
+      },
+      {
+        "date": "2026-06-29",
+        "price": 29
+      },
+      {
+        "date": "2026-07-06",
+        "price": 29
+      },
+      {
+        "date": "2026-07-13",
+        "price": 29
+      },
+      {
+        "date": "2026-07-20",
+        "price": 29
+      },
+      {
+        "date": "2026-07-27",
+        "price": 29
+      },
+      {
+        "date": "2026-08-03",
+        "price": 34
+      },
+      {
+        "date": "2026-08-10",
+        "price": 34
+      },
+      {
+        "date": "2026-08-17",
+        "price": 39
+      },
+      {
+        "date": "2026-08-24",
+        "price": 39
+      },
+      {
+        "date": "2026-08-31",
+        "price": 39
+      },
+      {
+        "date": "2026-09-07",
+        "price": 39
+      },
+      {
+        "date": "2026-09-14",
+        "price": 39
+      },
+      {
+        "date": "2026-09-21",
+        "price": 39
+      },
+      {
+        "date": "2026-09-28",
+        "price": 39
+      },
+      {
+        "date": "2026-10-05",
+        "price": 39
+      },
+      {
+        "date": "2026-10-12",
+        "price": 39
+      },
+      {
+        "date": "2026-10-19",
+        "price": 39
+      },
+      {
+        "date": "2026-10-26",
+        "price": 39
+      },
+      {
+        "date": "2026-11-02",
+        "price": 39
+      },
+      {
+        "date": "2026-11-09",
+        "price": 39
+      },
+      {
+        "date": "2026-11-16",
+        "price": 39
+      },
+      {
+        "date": "2026-11-23",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "p33",
+    "slug": "winter-lagoon",
+    "title": "Winter Lagoon",
+    "artist": "Mara Ilves",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "sand",
+    "seed": 262327,
+    "colors": [
+      "#f8f4e3",
+      "#e6ccb2",
+      "#ddb892",
+      "#b08968",
+      "#7f5539"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "sand",
+      "moody",
+      "bold"
+    ],
+    "description": "In Winter Lagoon, Mara Ilves lets sand tones settle into a composition that rewards a second look.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nHang it alone as a focal point or pair it with other landscape works for a gallery wall.",
+    "prices": {
+      "A4": 54,
+      "A3": 81,
+      "A2": 119
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 459
+    },
+    "featured": false,
+    "createdAt": "2026-01-06",
+    "image": "/images/products/winter-lagoon.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 54
+      },
+      {
+        "date": "2026-06-15",
+        "price": 54
+      },
+      {
+        "date": "2026-06-22",
+        "price": 59
+      },
+      {
+        "date": "2026-06-29",
+        "price": 54
+      },
+      {
+        "date": "2026-07-06",
+        "price": 54
+      },
+      {
+        "date": "2026-07-13",
+        "price": 54
+      },
+      {
+        "date": "2026-07-20",
+        "price": 54
+      },
+      {
+        "date": "2026-07-27",
+        "price": 49
+      },
+      {
+        "date": "2026-08-03",
+        "price": 49
+      },
+      {
+        "date": "2026-08-10",
+        "price": 49
+      },
+      {
+        "date": "2026-08-17",
+        "price": 49
+      },
+      {
+        "date": "2026-08-24",
+        "price": 49
+      },
+      {
+        "date": "2026-08-31",
+        "price": 54
+      },
+      {
+        "date": "2026-09-07",
+        "price": 54
+      },
+      {
+        "date": "2026-09-14",
+        "price": 54
+      },
+      {
+        "date": "2026-09-21",
+        "price": 54
+      },
+      {
+        "date": "2026-09-28",
+        "price": 54
+      },
+      {
+        "date": "2026-10-05",
+        "price": 54
+      },
+      {
+        "date": "2026-10-12",
+        "price": 54
+      },
+      {
+        "date": "2026-10-19",
+        "price": 54
+      },
+      {
+        "date": "2026-10-26",
+        "price": 54
+      },
+      {
+        "date": "2026-11-02",
+        "price": 54
+      },
+      {
+        "date": "2026-11-09",
+        "price": 54
+      },
+      {
+        "date": "2026-11-16",
+        "price": 54
+      },
+      {
+        "date": "2026-11-23",
+        "price": 54
+      }
+    ]
+  },
+  {
+    "id": "p34",
+    "slug": "indigo-ridge",
+    "title": "Indigo Ridge",
+    "artist": "Kofi Mensah-Lund",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "dusk",
+    "seed": 270246,
+    "colors": [
+      "#edf2f4",
+      "#2b2d42",
+      "#8d99ae",
+      "#ef233c",
+      "#d90429"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "dusk",
+      "calm",
+      "serene"
+    ],
+    "description": "Indigo Ridge is part of Kofi Mensah-Lund's ongoing series exploring how calm palettes change across a single day.\n\nEach print is produced on 310gsm cotton rag paper with archival pigment inks, giving deep blacks and a soft, tactile surface.\n\nLimited to a numbered edition — once it is gone, it will not be reprinted.",
+    "prices": {
+      "A4": 49,
+      "A3": 74,
+      "A2": 108
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 100,
+      "sold": 31
+    },
+    "featured": false,
+    "createdAt": "2026-07-11",
+    "image": "/images/products/indigo-ridge.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 39
+      },
+      {
+        "date": "2026-06-08",
+        "price": 39
+      },
+      {
+        "date": "2026-06-15",
+        "price": 39
+      },
+      {
+        "date": "2026-06-22",
+        "price": 39
+      },
+      {
+        "date": "2026-06-29",
+        "price": 39
+      },
+      {
+        "date": "2026-07-06",
+        "price": 39
+      },
+      {
+        "date": "2026-07-13",
+        "price": 39
+      },
+      {
+        "date": "2026-07-20",
+        "price": 39
+      },
+      {
+        "date": "2026-07-27",
+        "price": 39
+      },
+      {
+        "date": "2026-08-03",
+        "price": 39
+      },
+      {
+        "date": "2026-08-10",
+        "price": 39
+      },
+      {
+        "date": "2026-08-17",
+        "price": 39
+      },
+      {
+        "date": "2026-08-24",
+        "price": 39
+      },
+      {
+        "date": "2026-08-31",
+        "price": 39
+      },
+      {
+        "date": "2026-09-07",
+        "price": 44
+      },
+      {
+        "date": "2026-09-14",
+        "price": 49
+      },
+      {
+        "date": "2026-09-21",
+        "price": 49
+      },
+      {
+        "date": "2026-09-28",
+        "price": 49
+      },
+      {
+        "date": "2026-10-05",
+        "price": 49
+      },
+      {
+        "date": "2026-10-12",
+        "price": 49
+      },
+      {
+        "date": "2026-10-19",
+        "price": 49
+      },
+      {
+        "date": "2026-10-26",
+        "price": 49
+      },
+      {
+        "date": "2026-11-02",
+        "price": 49
+      },
+      {
+        "date": "2026-11-09",
+        "price": 49
+      },
+      {
+        "date": "2026-11-16",
+        "price": 49
+      },
+      {
+        "date": "2026-11-23",
+        "price": 49
+      }
+    ]
+  },
+  {
+    "id": "p35",
+    "slug": "low-valley",
+    "title": "Low Valley",
+    "artist": "Tomasz Reyna",
+    "category": "landscape",
+    "style": "horizon",
+    "palette": "berry",
+    "seed": 278165,
+    "colors": [
+      "#fff0f3",
+      "#ff4d6d",
+      "#c9184a",
+      "#590d22",
+      "#ffccd5"
+    ],
+    "tags": [
+      "landscape",
+      "horizon",
+      "berry",
+      "bright",
+      "earthy"
+    ],
+    "description": "A bright piece built from layered berry hues, Low Valley feels different in morning and evening light.\n\nPrinted on museum-grade matte paper with a fine natural texture, rated for over 100 years of colour stability.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 74,
+      "A3": 111,
+      "A2": 163
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 250,
+      "sold": 132
+    },
+    "featured": false,
+    "createdAt": "2026-09-03",
+    "image": "/images/products/low-valley.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 59
+      },
+      {
+        "date": "2026-06-15",
+        "price": 59
+      },
+      {
+        "date": "2026-06-22",
+        "price": 54
+      },
+      {
+        "date": "2026-06-29",
+        "price": 54
+      },
+      {
+        "date": "2026-07-06",
+        "price": 54
+      },
+      {
+        "date": "2026-07-13",
+        "price": 54
+      },
+      {
+        "date": "2026-07-20",
+        "price": 54
+      },
+      {
+        "date": "2026-07-27",
+        "price": 54
+      },
+      {
+        "date": "2026-08-03",
+        "price": 54
+      },
+      {
+        "date": "2026-08-10",
+        "price": 54
+      },
+      {
+        "date": "2026-08-17",
+        "price": 54
+      },
+      {
+        "date": "2026-08-24",
+        "price": 59
+      },
+      {
+        "date": "2026-08-31",
+        "price": 59
+      },
+      {
+        "date": "2026-09-07",
+        "price": 59
+      },
+      {
+        "date": "2026-09-14",
+        "price": 64
+      },
+      {
+        "date": "2026-09-21",
+        "price": 64
+      },
+      {
+        "date": "2026-09-28",
+        "price": 64
+      },
+      {
+        "date": "2026-10-05",
+        "price": 69
+      },
+      {
+        "date": "2026-10-12",
+        "price": 74
+      },
+      {
+        "date": "2026-10-19",
+        "price": 74
+      },
+      {
+        "date": "2026-10-26",
+        "price": 74
+      },
+      {
+        "date": "2026-11-02",
+        "price": 74
+      },
+      {
+        "date": "2026-11-09",
+        "price": 74
+      },
+      {
+        "date": "2026-11-16",
+        "price": 74
+      },
+      {
+        "date": "2026-11-23",
+        "price": 74
+      }
+    ]
+  },
+  {
+    "id": "p36",
+    "slug": "soft-shoreline",
+    "title": "Soft Shoreline",
+    "artist": "Kofi Mensah-Lund",
+    "category": "landscape",
+    "style": "waves",
+    "palette": "terracotta",
+    "seed": 286084,
+    "colors": [
+      "#f1e3d3",
+      "#e07a5f",
+      "#3d405b",
+      "#81b29a",
+      "#f2cc8f"
+    ],
+    "tags": [
+      "landscape",
+      "waves",
+      "terracotta",
+      "serene",
+      "playful"
+    ],
+    "description": "Soft Shoreline began as a study in serene colour and slowly became something more patient.\n\nWe print every piece to order on heavyweight archival paper, then hand-inspect it before it leaves the studio.\n\nIt pairs well with natural wood frames and works beautifully above a sofa, bed or desk.",
+    "prices": {
+      "A4": 49,
+      "A3": 74,
+      "A2": 108
+    },
+    "sizes": [
+      "A4",
+      "A3",
+      "A2"
+    ],
+    "edition": {
+      "size": 500,
+      "sold": 379
+    },
+    "featured": true,
+    "createdAt": "2026-01-07",
+    "image": "/images/products/soft-shoreline.png",
+    "imageWidth": 1200,
+    "imageHeight": 1200,
+    "priceHistory": [
+      {
+        "date": "2026-06-01",
+        "price": 54
+      },
+      {
+        "date": "2026-06-08",
+        "price": 59
+      },
+      {
+        "date": "2026-06-15",
+        "price": 59
+      },
+      {
+        "date": "2026-06-22",
+        "price": 54
+      },
+      {
+        "date": "2026-06-29",
+        "price": 54
+      },
+      {
+        "date": "2026-07-06",
+        "price": 54
+      },
+      {
+        "date": "2026-07-13",
+        "price": 54
+      },
+      {
+        "date": "2026-07-20",
+        "price": 54
+      },
+      {
+        "date": "2026-07-27",
+        "price": 54
+      },
+      {
+        "date": "2026-08-03",
+        "price": 54
+      },
+      {
+        "date": "2026-08-10",
+        "price": 59
+      },
+      {
+        "date": "2026-08-17",
+        "price": 59
+      },
+      {
+        "date": "2026-08-24",
+        "price": 59
+      },
+      {
+        "date": "2026-08-31",
+        "price": 59
+      },
+      {
+        "date": "2026-09-07",
+        "price": 59
+      },
+      {
+        "date": "2026-09-14",
+        "price": 59
+      },
+      {
+        "date": "2026-09-21",
+        "price": 59
+      },
+      {
+        "date": "2026-09-28",
+        "price": 59
+      },
+      {
+        "date": "2026-10-05",
+        "price": 59
+      },
+      {
+        "date": "2026-10-12",
+        "price": 59
+      },
+      {
+        "date": "2026-10-19",
+        "price": 59
+      },
+      {
+        "date": "2026-10-26",
+        "price": 54
+      },
+      {
+        "date": "2026-11-02",
+        "price": 54
+      },
+      {
+        "date": "2026-11-09",
+        "price": 49
+      },
+      {
+        "date": "2026-11-16",
+        "price": 49
+      },
+      {
+        "date": "2026-11-23",
+        "price": 49
+      }
+    ]
+  }
+]
