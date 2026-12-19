@@ -1,14 +1,23 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { sumBy } from '../lib/collections.js';
 import { useApp } from '../context/AppContext.jsx';
 import { SIZES, imgAttrs } from '../lib/image.js';
 
 export default function Header() {
-  const { cart, scrollY } = useApp();
+  const { cart } = useApp();
   const count = sumBy(cart, 'quantity');
+
+  // Header style depends on scroll position. Only crossing the threshold re-renders the header.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className={`site-header ${scrollY > 40 ? 'is-scrolled' : ''}`}>
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container d-flex align-items-center justify-content-between">
         <Link to="/" className="brand" aria-label="Lumen Prints home">
           <img {...imgAttrs('/images/logo.png', SIZES.logo)} alt="" className="brand-logo" />
