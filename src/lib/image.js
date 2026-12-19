@@ -5,7 +5,9 @@ import IMAGES from './images.json';
 export const SIZES = {
   card: '(min-width: 1400px) 330px, (min-width: 992px) 25vw, (min-width: 768px) 33vw, 50vw',
   carousel: '(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw',
-  main: '(min-width: 1400px) 690px, (min-width: 992px) 58vw, 100vw',
+  // The product page's main image sits in a padded box: 104 px narrower than the screen on phones, and
+  // a fixed width at each of Bootstrap's container breakpoints above that.
+  main: '(min-width: 1400px) 656px, (min-width: 1200px) 551px, (min-width: 992px) 446px, (min-width: 768px) 616px, (min-width: 576px) 436px, calc(100vw - 104px)',
   tile: '(min-width: 1400px) 416px, (min-width: 768px) 33vw, 100vw',
   room: '(min-width: 1400px) 290px, 22vw',
   thumb: '96px',

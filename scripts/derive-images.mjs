@@ -18,7 +18,7 @@ const MANIFEST = path.resolve('src/lib/images.json');
 // Widths are chosen so every image is at least 2x its largest displayed CSS size for the layouts
 // that request that version (see the `sizes` attributes in src/lib/image.js).
 const RULES = [
-  { match: /^images\/products\//, widths: [400, 800, 1200] },
+  { match: /^images\/products\//, widths: [400, 640, 800, 1200] },
   { match: /^images\/avatars\//, widths: [112, 168] },
   { match: /^images\/logo\.png$/, widths: [72, 108], png: [64] }, // png: the favicon (index.html)
   // Shown with background-size: cover, so phones need the full size too. Below 768 px the hero sits
