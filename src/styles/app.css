@@ -113,6 +113,10 @@ a {
   padding: 0.6rem 0;
 }
 
+.promo-dismissed .promo-banner {
+  display: none;
+}
+
 .promo-banner strong {
   color: #f2cc8f;
   letter-spacing: 0.05em;

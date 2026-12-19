@@ -7,6 +7,12 @@
     <meta name="description" content="Archival generative art prints from independent artists, printed to order on cotton rag paper." />
     <!-- A 64 px copy of /images/logo.png (scripts/derive-images.mjs); the 800 px master is 320 kB. -->
     <link rel="icon" type="image/png" href="/assets/img/logo-64.c06124a0.png" />
+    <script>
+      // Visitors who dismissed the promotion banner never see it, not even before the app has loaded.
+      try {
+        if (localStorage.getItem('lumen-promo-dismissed') === '1') document.documentElement.classList.add('promo-dismissed');
+      } catch (e) {}
+    </script>
     <!-- Third-party services (served from the vendors' CDNs in production). Loaded without blocking
          rendering: analytics right away (async), the chat widget once the page has loaded. -->
     <script>

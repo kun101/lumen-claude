@@ -3,15 +3,23 @@ import { useApp } from '../context/AppContext.jsx';
 
 const DISMISSED_KEY = 'lumen-promo-dismissed';
 
+function wasDismissed() {
+  try {
+    return localStorage.getItem(DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+// Shown from the first paint, so it never pushes the page down after it has appeared. It's part of
+// the server-rendered HTML; for visitors who dismissed it, an inline script in index.html hides it
+// (the `promo-dismissed` class) before the page is shown, and it's removed once the app has loaded.
 export default function PromoBanner() {
   const { config } = useApp();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (localStorage.getItem(DISMISSED_KEY) === '1') return undefined;
-    // Wait for the page to settle before showing the promotion.
-    const timer = setTimeout(() => setVisible(true), 600);
-    return () => clearTimeout(timer);
+    if (wasDismissed()) setVisible(false);
   }, []);
 
   if (!visible) return null;
