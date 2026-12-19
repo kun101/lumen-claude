@@ -7,7 +7,7 @@ import Stars from '../components/Stars.jsx';
 import NotFound from './NotFound.jsx';
 import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '../lib/format.js';
 import { formatMonthDay } from '../lib/dates.js';
-import { useReveal } from '../lib/useReveal.js';
+import { revealInView, useReveal } from '../lib/useReveal.js';
 import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
 
@@ -76,6 +76,34 @@ const ReviewItem = memo(function ReviewItem({ review }) {
   );
 });
 
+// The review list keeps its own "Show all" state, so showing more reviews re-renders only the list,
+// not the rest of the product page.
+const ReviewList = memo(function ReviewList({ allReviews, reviewCount }) {
+  const [showAll, setShowAll] = useState(false);
+  // "Show all reviews" first renders the next few reviews (more than fit on screen), so the page
+  // responds right away, then the rest of the list in the background a moment later.
+  const showAllDeferred = useDeferredValue(showAll);
+  const reviews = showAll ? (showAllDeferred ? allReviews : allReviews.slice(0, 10)) : allReviews.slice(0, 5);
+  // Fade in the reviews that are now on screen (useReveal only runs when the whole page renders).
+  useEffect(() => {
+    if (showAll) revealInView();
+  }, [showAll, showAllDeferred]);
+  return (
+    <>
+      <ul className="review-list" data-testid="review-list">
+        {reviews.map((r) => (
+          <ReviewItem key={r.id} review={r} />
+        ))}
+      </ul>
+      {!showAll && allReviews.length > 5 && (
+        <button type="button" className="btn btn-outline-dark" onClick={() => setShowAll(true)} data-testid="show-all-reviews">
+          Show all {reviewCount} reviews
+        </button>
+      )}
+    </>
+  );
+});
+
 export default function Product() {
   const { slug } = useParams();
   const { addToCart } = useCartActions();
@@ -84,10 +112,6 @@ export default function Product() {
   const shownSlug = useRef(product === undefined ? null : slug);
   const [size, setSize] = useState('A4');
   const [quantity, setQuantity] = useState(1);
-  const [showAll, setShowAll] = useState(false);
-  // "Show all reviews" first renders the next few reviews (more than fit on screen), so the page
-  // responds right away, then the rest of the list in the background a moment later.
-  const showAllDeferred = useDeferredValue(showAll);
   useReveal();
 
   useEffect(() => {
@@ -97,7 +121,6 @@ export default function Product() {
     setProduct(undefined);
     setSize('A4');
     setQuantity(1);
-    setShowAll(false);
     loadProduct(slug).then(setProduct);
   }, [slug]);
 
@@ -116,7 +139,6 @@ export default function Product() {
   if (product === null) return <NotFound />;
 
   const histogram = groupBy(product.reviews, 'rating');
-  const reviews = showAll ? (showAllDeferred ? product.reviews : product.reviews.slice(0, 20)) : product.reviews.slice(0, 5);
   const soldPct = Math.round((product.edition.sold / product.edition.size) * 100);
 
   return (
@@ -237,16 +259,7 @@ export default function Product() {
             </div>
           </div>
           <div className="col-lg-8">
-            <ul className="review-list" data-testid="review-list">
-              {reviews.map((r) => (
-                <ReviewItem key={r.id} review={r} />
-              ))}
-            </ul>
-            {!showAll && product.reviews.length > 5 && (
-              <button type="button" className="btn btn-outline-dark" onClick={() => setShowAll(true)} data-testid="show-all-reviews">
-                Show all {product.reviewCount} reviews
-              </button>
-            )}
+            <ReviewList key={product.id} allReviews={product.reviews} reviewCount={product.reviewCount} />
           </div>
         </div>
       </section>
