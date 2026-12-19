@@ -6,7 +6,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import api from './api.js';
-import { renderPage } from './render.js';
+import { pageDataFor, renderPage } from './render.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
@@ -135,6 +135,30 @@ app.use((req, res, next) => {
   if (!stat) return next();
   const cacheControl = pathname.startsWith('/assets/') ? IMMUTABLE : REVALIDATE;
   return send(req, res, load(file, stat), cacheControl);
+});
+
+// The startup data of a server-rendered page, which the page fetches to hand over to the app (see
+// render.js). `path` is the page's path; `v` the version the page was rendered with. A response to the
+// current version never changes, so it is cached for good; anything else is revalidated.
+const dataEntries = new Map();
+app.get('/page-data.json', (req, res) => {
+  const pagePath = typeof req.query.path === 'string' ? req.query.path : '';
+  if (!pagePath.startsWith('/') || pagePath.startsWith('//')) return res.status(400).json({ error: 'Invalid path' });
+  const { json, version } = pageDataFor(pagePath);
+  let entry = dataEntries.get(version);
+  if (!entry) {
+    const body = Buffer.from(json);
+    entry = {
+      type: TYPES['.json'],
+      etag: `"${version}"`,
+      body,
+      br: zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: body.length } }),
+      gzip: zlib.gzipSync(body, { level: 6 }),
+    };
+    if (dataEntries.size >= 300) dataEntries.delete(dataEntries.keys().next().value);
+    dataEntries.set(version, entry);
+  }
+  return send(req, res, entry, req.query.v === version ? IMMUTABLE : REVALIDATE);
 });
 
 // Every other route is a page of the single-page app: rendered on the server (see render.js) and then
