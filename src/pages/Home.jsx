@@ -13,7 +13,11 @@ function Hero({ hero }) {
   return (
     <section
       className="hero"
-      style={{ '--hero-image': `url(${largest(hero.image)})`, '--hero-image-overlay': `url(${variant(hero.image, 'overlay')})` }}
+      style={{
+        '--hero-image': `url(${largest(hero.image)})`,
+        '--hero-image-overlay': `url(${variant(hero.image, 'overlay')})`,
+        '--hero-image-overlay-avif': `url(${variant(hero.image, 'overlayAvif')})`,
+      }}
       data-testid="hero"
     >
       <div className="container">
