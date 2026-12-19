@@ -20,7 +20,7 @@ const MANIFEST = path.resolve('src/lib/images.json');
 const RULES = [
   { match: /^images\/products\//, widths: [400, 800, 1200] },
   { match: /^images\/avatars\//, widths: [112, 168] },
-  { match: /^images\/logo\.png$/, widths: [72, 108] },
+  { match: /^images\/logo\.png$/, widths: [72, 108], png: [64] }, // png: the favicon (index.html)
   { match: /^images\/hero\.png$/, widths: [] }, // shown with background-size: cover, needs full size on phones too
   { match: /^images\/room\.png$/, widths: [1200, 2000] },
 ];
@@ -59,8 +59,17 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     versions.push([w, `/assets/img/${name}`]);
     after += buf.length;
   }
+  const pngs = [];
+  for (const w of rule.png || []) {
+    const buf = await sharp(file).resize({ width: w, kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
+    const hash = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+    const name = `${prefix}${base}-${w}.${hash}.png`;
+    fs.writeFileSync(path.join(OUT, name), buf);
+    pngs.push([w, `/assets/img/${name}`]);
+    after += buf.length;
+  }
   before += fs.statSync(file).size;
-  manifest[`/${rel}`] = { width, height, webp: versions };
+  manifest[`/${rel}`] = { width, height, webp: versions, ...(pngs.length && { png: pngs }) };
 }
 
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);

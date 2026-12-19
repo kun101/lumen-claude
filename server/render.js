@@ -65,10 +65,12 @@ export async function renderPage(template, url) {
 
   // The cart page depends entirely on the visitor's cart, so it is rendered in the browser.
   let markup = '';
+  let headTags = '';
   const mod = pathname === '/cart' || pathname === '/cart/' ? null : await loadEntry();
   if (mod) {
     try {
       markup = mod.render(url, data) + CART_SCRIPT + REVEAL_SCRIPT;
+      headTags = mod.head ? mod.head(url, data) : '';
     } catch (err) {
       console.error(`Server rendering failed for ${url}:`, err);
       markup = '';
@@ -76,7 +78,8 @@ export async function renderPage(template, url) {
   }
 
   const root = markup ? `<div id="root" data-ssr="1">${markup}</div>` : '<div id="root"></div>';
-  const html = template.replace('<div id="root"></div>', `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
+  let html = template.replace('<div id="root"></div>', `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
+  if (headTags) html = html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${headTags}`);
 
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value);
   const page = { html };
