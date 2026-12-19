@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import _ from 'lodash';
+import { track } from '../lib/analytics.js';
 import { useApp } from '../context/AppContext.jsx';
 import { SIZE_LABELS, formatPrice } from '../lib/format.js';
 
@@ -28,7 +29,7 @@ export default function Cart() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      window.pulse.track('purchase', { orderId: data.orderId, total: data.total });
+      track('purchase', { orderId: data.orderId, total: data.total });
       setOrder(data);
       clearCart();
     } catch (e) {
