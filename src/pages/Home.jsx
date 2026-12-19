@@ -5,7 +5,8 @@ import { useCatalogue, useSlide } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS, formatPrice } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
-import { SIZES, imgAttrs, largest, variant } from '../lib/image.js';
+import { SIZES, largest, variant } from '../lib/image.js';
+import Picture from '../components/Picture.jsx';
 
 function Hero({ hero }) {
   // Part of the server-rendered HTML, so the browser starts loading the artwork right away; the
@@ -42,7 +43,7 @@ function FeaturedCarousel({ products }) {
         <div key={p.id} className={`carousel-slide ${i === index ? 'active' : ''}`} aria-hidden={i !== index} data-testid="carousel-slide">
           <div className="row align-items-center g-5">
             <div className="col-md-6">
-              <img {...imgAttrs(p.image, SIZES.carousel)} fetchPriority={i === index ? undefined : 'low'} decoding="async" alt={p.title} className="carousel-image" />
+              <Picture src={p.image} sizes={SIZES.carousel} fetchPriority={i === index ? undefined : 'low'} decoding="async" alt={p.title} className="carousel-image" />
             </div>
             <div className="col-md-6">
               <p className="carousel-category">{CATEGORY_LABELS[p.category]}</p>
@@ -112,7 +113,7 @@ export default function Home() {
             {categories.map((c) => (
               <div className="col-md-4" key={c.key}>
                 <Link to={`/shop?cat=${c.key}`} className="category-tile reveal" data-testid={`category-tile-${c.key}`}>
-                  <img {...imgAttrs(c.cover.image, SIZES.tile)} loading="lazy" alt="" />
+                  <Picture src={c.cover.image} sizes={SIZES.tile} loading="lazy" alt="" />
                   <span className="category-label">
                     {c.label} <small>{c.count} prints</small>
                   </span>
@@ -177,7 +178,7 @@ export default function Home() {
                 <figure className="testimonial reveal">
                   <blockquote>“{t.quote}”</blockquote>
                   <figcaption>
-                    <img {...imgAttrs(t.avatar, SIZES.avatar)} loading="lazy" alt="" className="testimonial-avatar" />
+                    <Picture src={t.avatar} sizes={SIZES.avatar} loading="lazy" alt="" className="testimonial-avatar" />
                     <span>
                       <strong>{t.name}</strong>
                       <small>{t.location}</small>

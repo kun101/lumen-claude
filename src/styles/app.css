@@ -36,6 +36,17 @@ a {
   height: auto;
 }
 
+/* A <picture> only chooses the file its <img> shows (components/Picture.jsx); the <img> is laid out
+   as if the <picture> weren't there. <source> isn't hidden by default, and without a box of its own
+   the <picture> would hand it to a grid or flex container as an item. */
+picture {
+  display: contents;
+}
+
+picture > source {
+  display: none;
+}
+
 .btn {
   border-radius: 999px;
   padding: 0.55rem 1.4rem;

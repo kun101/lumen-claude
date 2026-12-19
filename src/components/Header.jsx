@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { sumBy } from '../lib/collections.js';
 import { useCart } from '../context/AppContext.jsx';
-import { SIZES, imgAttrs } from '../lib/image.js';
+import { SIZES } from '../lib/image.js';
+import Picture from './Picture.jsx';
 
 export default function Header() {
   const { cart } = useCart();
@@ -20,7 +21,7 @@ export default function Header() {
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container d-flex align-items-center justify-content-between">
         <Link to="/" className="brand" aria-label="Lumen Prints home">
-          <img {...imgAttrs('/images/logo.png', SIZES.logo)} alt="" className="brand-logo" />
+          <Picture src="/images/logo.png" sizes={SIZES.logo} alt="" className="brand-logo" />
           <span>Lumen Prints</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
