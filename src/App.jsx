@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './context/AppContext.jsx';
 import Header from './components/Header.jsx';
@@ -16,7 +16,13 @@ export default function App() {
   const { loading } = useApp();
   const { pathname } = useLocation();
 
+  // Start each page at the top. A server-rendered page was already readable (and maybe scrolled)
+  // before the app took over, so the first one is left where the visitor is.
+  const firstRender = useRef(true);
   useEffect(() => {
+    const first = firstRender.current;
+    firstRender.current = false;
+    if (first && document.getElementById('root').dataset.ssr) return;
     window.scrollTo(0, 0);
   }, [pathname]);
 

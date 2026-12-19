@@ -77,8 +77,8 @@ function ReviewItem({ review }) {
 
 export default function Product() {
   const { slug } = useParams();
-  const { addToCart } = useApp();
-  const [product, setProduct] = useState(() => takeLoadedProduct(slug));
+  const { addToCart, ssrProduct } = useApp();
+  const [product, setProduct] = useState(() => (ssrProduct && ssrProduct.slug === slug ? ssrProduct.product : takeLoadedProduct(slug)));
   const shownSlug = useRef(product === undefined ? null : slug);
   const [size, setSize] = useState('A4');
   const [quantity, setQuantity] = useState(1);

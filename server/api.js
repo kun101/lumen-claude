@@ -31,6 +31,14 @@ function load(name) {
 
 const readJSON = (name) => load(name).data;
 
+// Changes whenever one of the catalogue files changes on disk.
+export function dataVersion() {
+  return ['products.json', 'reviews.json', 'testimonials.json'].map((name) => {
+    const stat = fs.statSync(path.join(DATA, name));
+    return `${stat.mtimeMs}:${stat.size}`;
+  }).join('|');
+}
+
 function derive(name, key, compute) {
   const entry = load(name);
   if (!entry.derived.has(key)) entry.derived.set(key, compute(entry.data));
@@ -128,8 +136,10 @@ function related(product, all) {
     .map(({ p }) => _.pick(p, ['id', 'slug', 'title', 'artist', 'category', 'prices', 'image', 'imageWidth', 'imageHeight', 'rating', 'reviewCount', 'createdAt', 'featured']));
 }
 
-router.get('/config', (req, res) => {
-  res.json({
+// The catalogue responses, also used to render pages on the server (see server/render.js).
+
+export function getConfig() {
+  return {
     currency: 'USD',
     freeShippingThreshold: 100,
     shippingFlatRate: 8,
@@ -140,13 +150,12 @@ router.get('/config', (req, res) => {
       cta: 'Shop the collection',
     },
     promo: { text: 'Free shipping on orders over $100. New customers save 10% with code', code: 'LUMEN10' },
-  });
-});
+  };
+}
 
-// Optional `summary=1`: leave out each product's `reviews` and `priceHistory` (the storefront's
+// Optional `summary`: leave out each product's `reviews` and `priceHistory` (the storefront's
 // catalogue views don't need them); every other field is the same.
-router.get('/products', (req, res) => {
-  const { q, category, sort = 'featured', minPrice, maxPrice, summary } = req.query;
+export function listProducts({ q, category, sort = 'featured', minPrice, maxPrice, summary } = {}) {
   let list = readJSON('products.json').map(withRatings);
   if (q) list = list.filter((p) => matches(p, String(q)));
   if (category) {
@@ -157,19 +166,37 @@ router.get('/products', (req, res) => {
   if (maxPrice) list = list.filter((p) => p.prices.A4 <= Number(maxPrice));
   list = (SORTS[sort] || SORTS.featured)(list);
   if (summary === '1' || summary === 'true') list = list.map(({ reviews, priceHistory, ...rest }) => rest);
-  res.json({ total: list.length, products: list });
+  return { total: list.length, products: list };
+}
+
+// A product with its reviews and related prints, or null.
+export function getProduct(slug) {
+  const products = readJSON('products.json').map(withRatings);
+  const product = products.find((p) => p.slug === slug);
+  return product ? { ...product, related: related(product, products) } : null;
+}
+
+export function getTestimonials() {
+  const testimonials = readJSON('testimonials.json').map(({ id, name, location, quote, avatar }) => ({ id, name, location, quote, avatar }));
+  return { testimonials };
+}
+
+router.get('/config', (req, res) => {
+  res.json(getConfig());
+});
+
+router.get('/products', (req, res) => {
+  res.json(listProducts(req.query));
 });
 
 router.get('/products/:slug', (req, res) => {
-  const products = readJSON('products.json').map(withRatings);
-  const product = products.find((p) => p.slug === req.params.slug);
+  const product = getProduct(req.params.slug);
   if (!product) return res.status(404).json({ error: 'Product not found' });
-  res.json({ ...product, related: related(product, products) });
+  res.json(product);
 });
 
 router.get('/testimonials', (req, res) => {
-  const testimonials = readJSON('testimonials.json').map(({ id, name, location, quote, avatar }) => ({ id, name, location, quote, avatar }));
-  res.json({ testimonials });
+  res.json(getTestimonials());
 });
 
 // ---------------------------------------------------------------------------

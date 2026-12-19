@@ -15,12 +15,16 @@ function readCart() {
   }
 }
 
-export function AppProvider({ children }) {
-  const [config, setConfig] = useState(null);
-  const [products, setProducts] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [cart, setCart] = useState(readCart);
+// `initialData` ({ config, products, testimonials }) is provided when the server inlined it into the
+// page; `ssrProduct` only while rendering a product page on the server.
+export function AppProvider({ children, initialData, ssrProduct = null }) {
+  const [config, setConfig] = useState(initialData ? initialData.config : null);
+  const [products, setProducts] = useState(initialData ? initialData.products : []);
+  const [testimonials, setTestimonials] = useState(initialData ? initialData.testimonials : []);
+  const [loading, setLoading] = useState(!initialData);
+  // The server can't see the visitor's cart: it renders an empty one (and an inline script puts the
+  // real count into the header before the page is shown).
+  const [cart, setCart] = useState(() => (typeof window === 'undefined' ? [] : readCart()));
   const [scrollY, setScrollY] = useState(0);
   const [slide, setSlide] = useState(0);
   const [toast, setToast] = useState(null);
@@ -28,6 +32,7 @@ export function AppProvider({ children }) {
   // Load everything the store needs up front so pages never show partial data. The requests run in
   // parallel; the catalogue views don't need each product's reviews, so they're left out (summary=1).
   useEffect(() => {
+    if (initialData) return;
     async function load() {
       const product = preloadCurrentProduct();
       const [cfg, catalogue, t] = await Promise.all(
@@ -90,7 +95,7 @@ export function AppProvider({ children }) {
   const value = {
     config, products, testimonials, loading,
     cart, addToCart, updateQuantity, removeLine, clearCart,
-    scrollY, slide, setSlide, toast, showToast,
+    scrollY, slide, setSlide, toast, showToast, ssrProduct,
   };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

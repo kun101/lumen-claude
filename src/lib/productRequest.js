@@ -18,6 +18,11 @@ export function preloadCurrentProduct() {
   return entry.promise;
 }
 
+// A result the server already provided (inlined into the page).
+export function seedProduct(slug, value) {
+  pending.set(slug, { promise: Promise.resolve(value), value });
+}
+
 // A preloaded result, if one has arrived for this slug (used once, so later visits fetch fresh data).
 export function takeLoadedProduct(slug) {
   const entry = pending.get(slug);

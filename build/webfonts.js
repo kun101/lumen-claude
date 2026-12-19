@@ -93,7 +93,7 @@ export default function webfonts({ publicDir = 'public', placeholder = '<link re
   let html = '';
   return {
     name: 'lumen-webfonts',
-    apply: 'build',
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     async buildStart() {
       const subsetFont = require('subset-font');
       const faces = [];

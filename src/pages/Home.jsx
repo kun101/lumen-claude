@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { orderBy } from '../lib/collections.js';
 import { useApp } from '../context/AppContext.jsx';
@@ -8,13 +8,10 @@ import { useReveal } from '../lib/useReveal.js';
 import { SIZES, imgAttrs, largest } from '../lib/image.js';
 
 function Hero({ hero }) {
-  const ref = useRef(null);
-  // Set the artwork after mount so the headline paints first.
-  useEffect(() => {
-    ref.current.style.backgroundImage = `url(${largest(hero.image)})`;
-  }, [hero.image]);
+  // Part of the server-rendered HTML, so the browser starts loading the artwork right away; the
+  // headline doesn't wait for it.
   return (
-    <section className="hero" ref={ref} data-testid="hero">
+    <section className="hero" style={{ backgroundImage: `url(${largest(hero.image)})` }} data-testid="hero">
       <div className="container">
         <div className="hero-copy">
           <h1>{hero.title}</h1>
