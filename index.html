@@ -14,7 +14,8 @@
       } catch (e) {}
     </script>
     <!-- Third-party services (served from the vendors' CDNs in production). Loaded without blocking
-         rendering: analytics right away (async), the chat widget once the page has loaded. -->
+         rendering: analytics right away, in a Web Worker (see public/analytics-worker.js), the chat
+         widget once the page has loaded. -->
     <script>
       (function (d) {
         function load(src, parent) {
@@ -23,7 +24,41 @@
           s.async = true;
           parent.appendChild(s);
         }
-        load('/vendor/analytics.js', d.head);
+        // Analytics: the page's calls (pulse.track, the pulseQueue used by src/lib/analytics.js) and
+        // navigations are forwarded to the SDK running in the worker, with the current location.
+        var w = window, worker = null;
+        try {
+          worker = new Worker('/analytics-worker.js');
+        } catch (e) {}
+        if (worker) {
+          var where = function () {
+            return { pathname: location.pathname, search: location.search };
+          };
+          var queued = w.pulseQueue || [];
+          worker.postMessage({
+            type: 'init',
+            src: new URL('/vendor/analytics.js', location.href).href,
+            env: { userAgent: navigator.userAgent, language: navigator.language, screen: { width: screen.width, height: screen.height }, referrer: d.referrer, location: where() },
+            queue: queued
+          });
+          var track = function (name, props) {
+            // The SDK sends props as JSON, so a JSON copy carries exactly what it would have sent.
+            worker.postMessage({ type: 'track', name: String(name), props: props === undefined ? undefined : JSON.parse(JSON.stringify(props)), location: where() });
+          };
+          w.pulse = { track: track };
+          w.pulseQueue = { push: function (args) { track(args[0], args[1]); return 0; } };
+          var pushState = history.pushState;
+          history.pushState = function () {
+            var result = pushState.apply(this, arguments);
+            worker.postMessage({ type: 'pushState', location: where() });
+            return result;
+          };
+          addEventListener('popstate', function () {
+            worker.postMessage({ type: 'popstate', location: where() });
+          });
+        } else {
+          load('/vendor/analytics.js', d.head);
+        }
         addEventListener('load', function () {
           setTimeout(function () { load('/vendor/chat-widget.js', d.body); }, 0);
         });
