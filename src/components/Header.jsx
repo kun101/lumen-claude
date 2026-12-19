@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import _ from 'lodash';
 import { useApp } from '../context/AppContext.jsx';
+import { SIZES, imgAttrs } from '../lib/image.js';
 
 export default function Header() {
   const { cart, scrollY } = useApp();
@@ -10,7 +11,7 @@ export default function Header() {
     <header className={`site-header ${scrollY > 40 ? 'is-scrolled' : ''}`}>
       <div className="container d-flex align-items-center justify-content-between">
         <Link to="/" className="brand" aria-label="Lumen Prints home">
-          <img src="/images/logo.png" alt="" className="brand-logo" />
+          <img {...imgAttrs('/images/logo.png', SIZES.logo)} alt="" className="brand-logo" />
           <span>Lumen Prints</span>
         </Link>
         <nav className="site-nav" aria-label="Main">

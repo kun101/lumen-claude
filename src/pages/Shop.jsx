@@ -133,9 +133,9 @@ export default function Shop() {
             </div>
           ) : (
             <div className="row g-4" data-testid="product-grid">
-              {results.map((p) => (
+              {results.map((p, i) => (
                 <div className="col-6 col-md-4" key={p.id}>
-                  <ProductCard product={p} />
+                  <ProductCard product={p} lazy={i >= 6} />
                 </div>
               ))}
             </div>

@@ -30,6 +30,12 @@ a {
   color: var(--ink);
 }
 
+/* Images carry width/height attributes so their space is reserved before they load; keep the
+   rendered size driven by CSS. Zero specificity, so any class rule still wins. */
+:where(img[width][height]) {
+  height: auto;
+}
+
 .btn {
   border-radius: 999px;
   padding: 0.55rem 1.4rem;
@@ -742,7 +748,13 @@ a {
   aspect-ratio: 20 / 13;
   border-radius: var(--radius);
   overflow: hidden;
-  background: url('/images/room.png') center / cover no-repeat;
+  background: var(--room-lg, url('/images/room.png')) center / cover no-repeat;
+}
+
+@media (max-width: 767px) {
+  .room-preview {
+    background-image: var(--room-sm, url('/images/room.png'));
+  }
 }
 
 .room-frame {
