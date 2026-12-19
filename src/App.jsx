@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { useApp } from './context/AppContext.jsx';
+import { useCatalogue } from './context/AppContext.jsx';
 import Header from './components/Header.jsx';
 import PromoBanner from './components/PromoBanner.jsx';
 import Footer from './components/Footer.jsx';
@@ -13,7 +13,7 @@ import Cart from './pages/Cart.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
-  const { loading } = useApp();
+  const { loading } = useCatalogue();
   const { pathname } = useLocation();
 
   // Start each page at the top. A server-rendered page was already readable (and maybe scrolled)

@@ -1,7 +1,7 @@
-import React, { useDeferredValue, useEffect, useRef, useState } from 'react';
+import React, { memo, useDeferredValue, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { groupBy } from '../lib/collections.js';
-import { useApp } from '../context/AppContext.jsx';
+import { useCartActions, useCatalogue } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import NotFound from './NotFound.jsx';
@@ -11,7 +11,8 @@ import { useReveal } from '../lib/useReveal.js';
 import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
 
-function PriceHistory({ history }) {
+// Memoized (like ReviewItem): choosing a size or quantity doesn't re-render the chart or the reviews.
+const PriceHistory = memo(function PriceHistory({ history }) {
   const canvas = useRef(null);
   useEffect(() => {
     // Chart.js is only needed here, so it's loaded on demand instead of with the rest of the store.
@@ -54,9 +55,9 @@ function PriceHistory({ history }) {
       <canvas ref={canvas} aria-label="A4 price over the last six months" role="img" />
     </div>
   );
-}
+});
 
-function ReviewItem({ review }) {
+const ReviewItem = memo(function ReviewItem({ review }) {
   return (
     <li className="review reveal" data-testid="review-item">
       <div className="review-head">
@@ -73,11 +74,12 @@ function ReviewItem({ review }) {
       </p>
     </li>
   );
-}
+});
 
 export default function Product() {
   const { slug } = useParams();
-  const { addToCart, ssrProduct } = useApp();
+  const { addToCart } = useCartActions();
+  const { ssrProduct } = useCatalogue();
   const [product, setProduct] = useState(() => (ssrProduct && ssrProduct.slug === slug ? ssrProduct.product : takeLoadedProduct(slug)));
   const shownSlug = useRef(product === undefined ? null : slug);
   const [size, setSize] = useState('A4');

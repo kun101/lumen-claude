@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useApp } from '../context/AppContext.jsx';
+import { useCatalogue } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS } from '../lib/format.js';
 import { PRICE_RANGES, SORT_OPTIONS, matchesQuery, sortProducts, suggestTerm } from '../lib/search.js';
 import { useReveal } from '../lib/useReveal.js';
 
 export default function Shop() {
-  const { products } = useApp();
+  const { products } = useCatalogue();
   const [params, setParams] = useSearchParams();
   useReveal();
 

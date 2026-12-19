@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
-import { useApp } from '../context/AppContext.jsx';
+import { useCatalogue } from '../context/AppContext.jsx';
 import { formatPrice, isNewArrival } from '../lib/format.js';
 import Stars from './Stars.jsx';
 import { SIZES, imgAttrs } from '../lib/image.js';
 
-export default function ProductCard({ product, lazy = true }) {
-  const { products } = useApp();
+// Memoized: cards only re-render when their product (or the catalogue) changes.
+export default memo(function ProductCard({ product, lazy = true }) {
+  const { products } = useCatalogue();
   const isNew = isNewArrival(product, products);
   return (
     <article className="product-card reveal" data-testid="product-card" data-slug={product.slug}>
@@ -27,4 +28,4 @@ export default function ProductCard({ product, lazy = true }) {
       </Link>
     </article>
   );
-}
+});

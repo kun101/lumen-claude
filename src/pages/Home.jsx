@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { orderBy } from '../lib/collections.js';
-import { useApp, useSlide } from '../context/AppContext.jsx';
+import { useCatalogue, useSlide } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS, formatPrice } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
@@ -69,7 +69,7 @@ function FeaturedCarousel({ products }) {
 }
 
 export default function Home() {
-  const { config, products, testimonials } = useApp();
+  const { config, products, testimonials } = useCatalogue();
   useReveal();
 
   useEffect(() => {
