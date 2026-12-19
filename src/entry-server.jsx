@@ -6,6 +6,7 @@ import { StaticRouter } from 'react-router-dom';
 
 import App from './App.jsx';
 import { AppProvider } from './context/AppContext.jsx';
+import { largest } from './lib/image.js';
 
 // `data` is the store's startup data ({ config, products, testimonials }) plus, on a product page,
 // `productSlug` and `product` (null if there is no such product).
@@ -18,4 +19,14 @@ export function render(url, data) {
       </AppProvider>
     </StaticRouter>,
   );
+}
+
+// Extra <head> tags for a page. The home page's largest element is the hero artwork, a CSS background
+// the browser would only discover once the stylesheet has loaded; preloading it starts it with the HTML.
+export function head(url, data) {
+  const { pathname } = new URL(url, 'http://localhost');
+  if (pathname === '/' && data.config?.hero?.image) {
+    return `<link rel="preload" as="image" href="${largest(data.config.hero.image)}" fetchpriority="high" />`;
+  }
+  return '';
 }
