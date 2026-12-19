@@ -1,6 +1,9 @@
 import express from 'express';
+import compression from 'compression';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import api from './api.js';
 
@@ -8,23 +11,132 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
 
 const app = express();
-
-// Customers were seeing stale carts and prices after deploys, so caching is
-// switched off for every response until we have time to look into it properly.
 app.disable('etag');
-app.use((req, res, next) => {
+app.disable('x-powered-by');
+
+// ---------------------------------------------------------------------------
+// Caching
+//
+// Customers used to see stale carts and prices after deploys, so nothing that can change between
+// deploys may be served from a cache without asking the server first:
+//  - API responses (prices, stock, cart totals) are never stored.
+//  - HTML and other files with stable names are revalidated on every use (ETag, 304 when unchanged).
+//  - Only build output under /assets/, whose file names contain a content hash, is cached for good.
+// ---------------------------------------------------------------------------
+
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+const REVALIDATE = 'no-cache';
+
+// Responses with dynamic bodies (API JSON) are compressed on the fly.
+app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   next();
+}, compression({ threshold: 1024 }), api);
+
+// ---------------------------------------------------------------------------
+// Static files: compressed once with Brotli/gzip and kept in memory.
+// ---------------------------------------------------------------------------
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json',
+};
+const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.ttf', '.otf', '.webmanifest']);
+
+const cache = new Map(); // absolute path -> { mtimeMs, size, entry }
+
+// A precompressed copy is used only if it was written after the file itself.
+function readIfFresh(file, original) {
+  const stat = statFile(file);
+  return stat && stat.mtimeMs >= original.mtimeMs ? fs.readFileSync(file) : null;
+}
+
+function load(file, stat) {
+  const hit = cache.get(file);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.entry;
+  const ext = path.extname(file).toLowerCase();
+  const body = fs.readFileSync(file);
+  const entry = {
+    type: TYPES[ext] || 'application/octet-stream',
+    etag: `"${crypto.createHash('sha1').update(body).digest('base64url').slice(0, 27)}"`,
+    body,
+  };
+  if (COMPRESSIBLE.has(ext) && body.length > 1024) {
+    // `npm run build` writes Brotli and gzip versions next to the files (scripts/compress-dist.mjs).
+    // Anything without them is compressed here, at a lower Brotli level that is fast enough per request.
+    entry.br = readIfFresh(`${file}.br`, stat) || zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+    entry.gzip = readIfFresh(`${file}.gz`, stat) || zlib.gzipSync(body, { level: 6 });
+  }
+  cache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, entry });
+  return entry;
+}
+
+function send(req, res, entry, cacheControl) {
+  res.set('Cache-Control', cacheControl);
+  res.set('Content-Type', entry.type);
+  res.set('ETag', entry.etag);
+  if (entry.br) res.vary('Accept-Encoding');
+  if (req.fresh) return res.status(304).end();
+
+  let body = entry.body;
+  if (entry.br) {
+    const encoding = req.acceptsEncodings('br', 'gzip', 'identity');
+    if (encoding === 'br') body = entry.br;
+    else if (encoding === 'gzip') body = entry.gzip;
+    if (body !== entry.body) res.set('Content-Encoding', encoding);
+  }
+  res.set('Content-Length', String(body.length));
+  if (req.method === 'HEAD') return res.end();
+  return res.end(body);
+}
+
+function statFile(file) {
+  try {
+    const stat = fs.statSync(file);
+    return stat.isFile() ? stat : null;
+  } catch {
+    return null;
+  }
+}
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  let pathname;
+  try {
+    pathname = decodeURIComponent(req.path);
+  } catch {
+    return next();
+  }
+  if (pathname.includes('\0')) return next();
+  const file = path.join(DIST, path.normalize(pathname));
+  if (!file.startsWith(DIST + path.sep) || path.basename(file).startsWith('.') || /\.(br|gz)$/.test(file)) return next();
+  const stat = statFile(file);
+  if (!stat) return next();
+  const cacheControl = pathname.startsWith('/assets/') ? IMMUTABLE : REVALIDATE;
+  return send(req, res, load(file, stat), cacheControl);
 });
-
-app.use('/api', api);
-
-app.use(express.static(DIST, { etag: false, lastModified: false, cacheControl: false, index: false }));
 
 // Single-page app: every other route is rendered in the browser.
 app.get('/{*path}', (req, res) => {
-  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-  res.type('html').send(html);
+  const file = path.join(DIST, 'index.html');
+  send(req, res, load(file, fs.statSync(file)), REVALIDATE);
 });
 
 export default app;
