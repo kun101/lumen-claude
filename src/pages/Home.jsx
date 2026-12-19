@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { orderBy } from '../lib/collections.js';
-import { useApp } from '../context/AppContext.jsx';
+import { useApp, useSlide } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS, formatPrice } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
@@ -30,7 +30,7 @@ function Hero({ hero }) {
 }
 
 function FeaturedCarousel({ products }) {
-  const { slide, setSlide } = useApp();
+  const { slide, setSlide } = useSlide();
   const index = ((slide % products.length) + products.length) % products.length;
   return (
     <div className="featured-carousel" data-testid="featured-carousel">
@@ -38,7 +38,7 @@ function FeaturedCarousel({ products }) {
         <div key={p.id} className={`carousel-slide ${i === index ? 'active' : ''}`} aria-hidden={i !== index} data-testid="carousel-slide">
           <div className="row align-items-center g-5">
             <div className="col-md-6">
-              <img {...imgAttrs(p.image, SIZES.carousel)} fetchPriority={i === index ? undefined : 'low'} alt={p.title} className="carousel-image" />
+              <img {...imgAttrs(p.image, SIZES.carousel)} fetchPriority={i === index ? undefined : 'low'} decoding="async" alt={p.title} className="carousel-image" />
             </div>
             <div className="col-md-6">
               <p className="carousel-category">{CATEGORY_LABELS[p.category]}</p>

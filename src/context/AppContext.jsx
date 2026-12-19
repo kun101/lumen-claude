@@ -1,9 +1,27 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { track } from '../lib/analytics.js';
 import { preloadCurrentProduct } from '../lib/productRequest.js';
 
 const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
+
+// The featured carousel's position has a context of its own, so changing slides (every 5 seconds, or
+// on a click) only re-renders the carousel instead of everything that uses the store's context.
+const SlideContext = createContext(null);
+export const useSlide = () => useContext(SlideContext);
+
+function SlideProvider({ children }) {
+  const [slide, setSlide] = useState(0);
+
+  // Featured carousel autoplay.
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => s + 1), 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  const value = useMemo(() => ({ slide, setSlide }), [slide]);
+  return <SlideContext.Provider value={value}>{children}</SlideContext.Provider>;
+}
 
 const CART_KEY = 'lumen-cart';
 
@@ -25,8 +43,6 @@ export function AppProvider({ children, initialData, ssrProduct = null }) {
   // The server can't see the visitor's cart: it renders an empty one (and an inline script puts the
   // real count into the header before the page is shown).
   const [cart, setCart] = useState(() => (typeof window === 'undefined' ? [] : readCart()));
-  const [scrollY, setScrollY] = useState(0);
-  const [slide, setSlide] = useState(0);
   const [toast, setToast] = useState(null);
 
   // Load everything the store needs up front so pages never show partial data. The requests run in
@@ -46,19 +62,6 @@ export function AppProvider({ children, initialData, ssrProduct = null }) {
       setLoading(false);
     }
     load();
-  }, []);
-
-  // Header style depends on scroll position.
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Featured carousel autoplay.
-  useEffect(() => {
-    const id = setInterval(() => setSlide((s) => s + 1), 5000);
-    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -95,7 +98,11 @@ export function AppProvider({ children, initialData, ssrProduct = null }) {
   const value = {
     config, products, testimonials, loading,
     cart, addToCart, updateQuantity, removeLine, clearCart,
-    scrollY, slide, setSlide, toast, showToast, ssrProduct,
+    toast, showToast, ssrProduct,
   };
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <AppContext.Provider value={value}>
+      <SlideProvider>{children}</SlideProvider>
+    </AppContext.Provider>
+  );
 }
