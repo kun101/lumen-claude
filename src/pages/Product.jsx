@@ -9,6 +9,7 @@ import Stars from '../components/Stars.jsx';
 import NotFound from './NotFound.jsx';
 import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
+import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
 
 function PriceHistory({ history }) {
   const canvas = useRef(null);
@@ -113,7 +114,7 @@ export default function Product() {
       <div className="row g-5">
         <div className="col-lg-7">
           <div className="product-media">
-            <img src={product.image} alt={product.title} className="product-main-image" data-testid="product-image" />
+            <img {...imgAttrs(product.image, SIZES.main)} fetchPriority="high" alt={product.title} className="product-main-image" data-testid="product-image" />
           </div>
         </div>
         <div className="col-lg-5">
@@ -192,9 +193,9 @@ export default function Product() {
 
       <section className="product-section">
         <h2>See it on a wall</h2>
-        <div className="room-preview" data-testid="room-preview">
+        <div className="room-preview" data-testid="room-preview" style={{ '--room-sm': `url(${atLeast('/images/room.png', 1200)})`, '--room-lg': `url(${atLeast('/images/room.png', 2000)})` }}>
           <div className="room-frame">
-            <img src={product.image} alt={`${product.title} framed on a living room wall`} />
+            <img {...imgAttrs(product.image, SIZES.room)} loading="lazy" alt={`${product.title} framed on a living room wall`} />
           </div>
         </div>
       </section>

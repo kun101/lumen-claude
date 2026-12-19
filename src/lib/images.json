@@ -1,0 +1,800 @@
+{
+ "/images/avatars/t1.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t1-112.9ccbe44d.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t1-168.0e860658.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t1-480.7afcea7a.webp"
+   ]
+  ]
+ },
+ "/images/avatars/t2.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t2-112.b98403d7.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t2-168.abfd7737.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t2-480.7f844137.webp"
+   ]
+  ]
+ },
+ "/images/avatars/t3.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t3-112.463e996c.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t3-168.8f3e580b.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t3-480.f1efb8a2.webp"
+   ]
+  ]
+ },
+ "/images/avatars/t4.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t4-112.b007892f.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t4-168.eb4888aa.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t4-480.1d155d27.webp"
+   ]
+  ]
+ },
+ "/images/avatars/t5.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t5-112.30401dbf.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t5-168.752ce7fe.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t5-480.64f98359.webp"
+   ]
+  ]
+ },
+ "/images/avatars/t6.png": {
+  "width": 480,
+  "height": 480,
+  "webp": [
+   [
+    112,
+    "/assets/img/avatar-t6-112.057d18b6.webp"
+   ],
+   [
+    168,
+    "/assets/img/avatar-t6-168.ad274be8.webp"
+   ],
+   [
+    480,
+    "/assets/img/avatar-t6-480.481a7c3b.webp"
+   ]
+  ]
+ },
+ "/images/hero.png": {
+  "width": 2400,
+  "height": 1300,
+  "webp": [
+   [
+    2400,
+    "/assets/img/hero-2400.b6a7e183.webp"
+   ]
+  ]
+ },
+ "/images/logo.png": {
+  "width": 800,
+  "height": 800,
+  "webp": [
+   [
+    72,
+    "/assets/img/logo-72.755d04a4.webp"
+   ],
+   [
+    108,
+    "/assets/img/logo-108.03988ce7.webp"
+   ],
+   [
+    800,
+    "/assets/img/logo-800.75b3f2b5.webp"
+   ]
+  ]
+ },
+ "/images/products/amber-bloom.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/amber-bloom-400.369f0d3e.webp"
+   ],
+   [
+    800,
+    "/assets/img/amber-bloom-800.c0b807e6.webp"
+   ],
+   [
+    1200,
+    "/assets/img/amber-bloom-1200.62a51e3c.webp"
+   ]
+  ]
+ },
+ "/images/products/cobalt-lattice.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/cobalt-lattice-400.217b46fb.webp"
+   ],
+   [
+    800,
+    "/assets/img/cobalt-lattice-800.ee24eb6b.webp"
+   ],
+   [
+    1200,
+    "/assets/img/cobalt-lattice-1200.800d5718.webp"
+   ]
+  ]
+ },
+ "/images/products/dusky-module.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/dusky-module-400.d07ece9f.webp"
+   ],
+   [
+    800,
+    "/assets/img/dusky-module-800.85e343fc.webp"
+   ],
+   [
+    1200,
+    "/assets/img/dusky-module-1200.2e20551c.webp"
+   ]
+  ]
+ },
+ "/images/products/faded-arcade.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/faded-arcade-400.e2b4c224.webp"
+   ],
+   [
+    800,
+    "/assets/img/faded-arcade-800.2e541369.webp"
+   ],
+   [
+    1200,
+    "/assets/img/faded-arcade-1200.4b13ca86.webp"
+   ]
+  ]
+ },
+ "/images/products/faded-reverie.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/faded-reverie-400.af6d2b2e.webp"
+   ],
+   [
+    800,
+    "/assets/img/faded-reverie-800.9eb05487.webp"
+   ],
+   [
+    1200,
+    "/assets/img/faded-reverie-1200.9da568c3.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-dunes.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-dunes-400.1a366bfd.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-dunes-800.5226fdea.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-dunes-1200.45ea813d.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-estuary.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-estuary-400.0d52a5ca.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-estuary-800.39606afa.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-estuary-1200.1eb5bcc6.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-harbor.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-harbor-400.fe115f35.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-harbor-800.15f15b27.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-harbor-1200.b9bc8ecc.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-murmur.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-murmur-400.b0fceeb8.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-murmur-800.9c05bae5.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-murmur-1200.4e5edcb8.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-orbit.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-orbit-400.ca6157cc.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-orbit-800.7a1dbb19.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-orbit-1200.b2ad9907.webp"
+   ]
+  ]
+ },
+ "/images/products/golden-signal.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/golden-signal-400.36ea2ea2.webp"
+   ],
+   [
+    800,
+    "/assets/img/golden-signal-800.25a755b7.webp"
+   ],
+   [
+    1200,
+    "/assets/img/golden-signal-1200.1c6fce01.webp"
+   ]
+  ]
+ },
+ "/images/products/indigo-fjord.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/indigo-fjord-400.c47d890d.webp"
+   ],
+   [
+    800,
+    "/assets/img/indigo-fjord-800.512061f9.webp"
+   ],
+   [
+    1200,
+    "/assets/img/indigo-fjord-1200.64f68d78.webp"
+   ]
+  ]
+ },
+ "/images/products/indigo-ridge.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/indigo-ridge-400.3a236f70.webp"
+   ],
+   [
+    800,
+    "/assets/img/indigo-ridge-800.d830a1fd.webp"
+   ],
+   [
+    1200,
+    "/assets/img/indigo-ridge-1200.ab9ea2f4.webp"
+   ]
+  ]
+ },
+ "/images/products/low-echo.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/low-echo-400.f77c78ef.webp"
+   ],
+   [
+    800,
+    "/assets/img/low-echo-800.de9a6c45.webp"
+   ],
+   [
+    1200,
+    "/assets/img/low-echo-1200.89bd3c2b.webp"
+   ]
+  ]
+ },
+ "/images/products/low-valley.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/low-valley-400.82977474.webp"
+   ],
+   [
+    800,
+    "/assets/img/low-valley-800.2aa3ccb7.webp"
+   ],
+   [
+    1200,
+    "/assets/img/low-valley-1200.29f08e8b.webp"
+   ]
+  ]
+ },
+ "/images/products/lunar-pulse.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/lunar-pulse-400.ce9ec958.webp"
+   ],
+   [
+    800,
+    "/assets/img/lunar-pulse-800.eed8581a.webp"
+   ],
+   [
+    1200,
+    "/assets/img/lunar-pulse-1200.454c57c0.webp"
+   ]
+  ]
+ },
+ "/images/products/morning-summit.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/morning-summit-400.e71a96ae.webp"
+   ],
+   [
+    800,
+    "/assets/img/morning-summit-800.82f8d81d.webp"
+   ],
+   [
+    1200,
+    "/assets/img/morning-summit-1200.51fcd7c0.webp"
+   ]
+  ]
+ },
+ "/images/products/morning-tessellate.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/morning-tessellate-400.671b9ee2.webp"
+   ],
+   [
+    800,
+    "/assets/img/morning-tessellate-800.0c3d9ecb.webp"
+   ],
+   [
+    1200,
+    "/assets/img/morning-tessellate-1200.72bc98ca.webp"
+   ]
+  ]
+ },
+ "/images/products/northern-coast.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/northern-coast-400.229a071d.webp"
+   ],
+   [
+    800,
+    "/assets/img/northern-coast-800.7fa7799c.webp"
+   ],
+   [
+    1200,
+    "/assets/img/northern-coast-1200.bc5006e1.webp"
+   ]
+  ]
+ },
+ "/images/products/northern-highlands.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/northern-highlands-400.42258852.webp"
+   ],
+   [
+    800,
+    "/assets/img/northern-highlands-800.096b3568.webp"
+   ],
+   [
+    1200,
+    "/assets/img/northern-highlands-1200.ed919678.webp"
+   ]
+  ]
+ },
+ "/images/products/northern-quarters.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/northern-quarters-400.f149a319.webp"
+   ],
+   [
+    800,
+    "/assets/img/northern-quarters-800.ee1d9a54.webp"
+   ],
+   [
+    1200,
+    "/assets/img/northern-quarters-1200.8c491568.webp"
+   ]
+  ]
+ },
+ "/images/products/sea-cadence.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/sea-cadence-400.f1087d62.webp"
+   ],
+   [
+    800,
+    "/assets/img/sea-cadence-800.3052affd.webp"
+   ],
+   [
+    1200,
+    "/assets/img/sea-cadence-1200.7a8f9f86.webp"
+   ]
+  ]
+ },
+ "/images/products/sea-fold.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/sea-fold-400.65ba179b.webp"
+   ],
+   [
+    800,
+    "/assets/img/sea-fold-800.d680351a.webp"
+   ],
+   [
+    1200,
+    "/assets/img/sea-fold-1200.d258ae68.webp"
+   ]
+  ]
+ },
+ "/images/products/sea-parallel.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/sea-parallel-400.d6835ebd.webp"
+   ],
+   [
+    800,
+    "/assets/img/sea-parallel-800.b5f1e323.webp"
+   ],
+   [
+    1200,
+    "/assets/img/sea-parallel-1200.d853ed57.webp"
+   ]
+  ]
+ },
+ "/images/products/silver-drift.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/silver-drift-400.f3c04ee9.webp"
+   ],
+   [
+    800,
+    "/assets/img/silver-drift-800.54fc4344.webp"
+   ],
+   [
+    1200,
+    "/assets/img/silver-drift-1200.d720e733.webp"
+   ]
+  ]
+ },
+ "/images/products/silver-whisper.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/silver-whisper-400.919297fb.webp"
+   ],
+   [
+    800,
+    "/assets/img/silver-whisper-800.28919132.webp"
+   ],
+   [
+    1200,
+    "/assets/img/silver-whisper-1200.0013cf8d.webp"
+   ]
+  ]
+ },
+ "/images/products/soft-ember.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/soft-ember-400.3b54f1fe.webp"
+   ],
+   [
+    800,
+    "/assets/img/soft-ember-800.dfdfa020.webp"
+   ],
+   [
+    1200,
+    "/assets/img/soft-ember-1200.d6ede70e.webp"
+   ]
+  ]
+ },
+ "/images/products/soft-halo.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/soft-halo-400.e99fb351.webp"
+   ],
+   [
+    800,
+    "/assets/img/soft-halo-800.9aee51bc.webp"
+   ],
+   [
+    1200,
+    "/assets/img/soft-halo-1200.e9790059.webp"
+   ]
+  ]
+ },
+ "/images/products/soft-shoreline.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/soft-shoreline-400.bea15fa8.webp"
+   ],
+   [
+    800,
+    "/assets/img/soft-shoreline-800.86afcb7d.webp"
+   ],
+   [
+    1200,
+    "/assets/img/soft-shoreline-1200.550dd23a.webp"
+   ]
+  ]
+ },
+ "/images/products/soft-tide.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/soft-tide-400.34b09d08.webp"
+   ],
+   [
+    800,
+    "/assets/img/soft-tide-800.187cc1c4.webp"
+   ],
+   [
+    1200,
+    "/assets/img/soft-tide-1200.d7daf5f8.webp"
+   ]
+  ]
+ },
+ "/images/products/summer-axis.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/summer-axis-400.292015e7.webp"
+   ],
+   [
+    800,
+    "/assets/img/summer-axis-800.c073acd8.webp"
+   ],
+   [
+    1200,
+    "/assets/img/summer-axis-1200.2c19b058.webp"
+   ]
+  ]
+ },
+ "/images/products/summer-ledger.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/summer-ledger-400.8c90cd5b.webp"
+   ],
+   [
+    800,
+    "/assets/img/summer-ledger-800.a3caa0a9.webp"
+   ],
+   [
+    1200,
+    "/assets/img/summer-ledger-1200.ffd28531.webp"
+   ]
+  ]
+ },
+ "/images/products/summer-vapor.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/summer-vapor-400.da5436d2.webp"
+   ],
+   [
+    800,
+    "/assets/img/summer-vapor-800.e2875294.webp"
+   ],
+   [
+    1200,
+    "/assets/img/summer-vapor-1200.438f6a48.webp"
+   ]
+  ]
+ },
+ "/images/products/velvet-meridian.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/velvet-meridian-400.bd445bb6.webp"
+   ],
+   [
+    800,
+    "/assets/img/velvet-meridian-800.7358d627.webp"
+   ],
+   [
+    1200,
+    "/assets/img/velvet-meridian-1200.01e35f09.webp"
+   ]
+  ]
+ },
+ "/images/products/wild-plateau.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/wild-plateau-400.f379735f.webp"
+   ],
+   [
+    800,
+    "/assets/img/wild-plateau-800.9b0e4300.webp"
+   ],
+   [
+    1200,
+    "/assets/img/wild-plateau-1200.8fd7c470.webp"
+   ]
+  ]
+ },
+ "/images/products/winter-lagoon.png": {
+  "width": 1200,
+  "height": 1200,
+  "webp": [
+   [
+    400,
+    "/assets/img/winter-lagoon-400.c9411c6c.webp"
+   ],
+   [
+    800,
+    "/assets/img/winter-lagoon-800.24843746.webp"
+   ],
+   [
+    1200,
+    "/assets/img/winter-lagoon-1200.76d08588.webp"
+   ]
+  ]
+ },
+ "/images/room.png": {
+  "width": 2000,
+  "height": 1300,
+  "webp": [
+   [
+    1200,
+    "/assets/img/room-1200.248b09b0.webp"
+   ],
+   [
+    2000,
+    "/assets/img/room-2000.5bf12902.webp"
+   ]
+  ]
+ }
+}

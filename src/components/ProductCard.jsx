@@ -3,15 +3,16 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { formatPrice, isNewArrival } from '../lib/format.js';
 import Stars from './Stars.jsx';
+import { SIZES, imgAttrs } from '../lib/image.js';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, lazy = true }) {
   const { products } = useApp();
   const isNew = isNewArrival(product, products);
   return (
     <article className="product-card reveal" data-testid="product-card" data-slug={product.slug}>
       <Link to={`/product/${product.slug}`} className="product-card-link">
         <div className="product-card-media">
-          <img src={product.image} alt={product.title} data-testid="product-image" />
+          <img {...imgAttrs(product.image, SIZES.card)} loading={lazy ? 'lazy' : undefined} alt={product.title} data-testid="product-image" />
           {isNew && <span className="badge-new">New</span>}
         </div>
         <div className="product-card-body">

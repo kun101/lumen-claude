@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import _ from 'lodash';
 import { useApp } from '../context/AppContext.jsx';
 import { SIZE_LABELS, formatPrice } from '../lib/format.js';
+import { SIZES, imgAttrs } from '../lib/image.js';
 
 export default function Cart() {
   const { cart, config, updateQuantity, removeLine, clearCart } = useApp();
@@ -74,7 +75,7 @@ export default function Cart() {
           <ul className="cart-lines">
             {cart.map((line) => (
               <li className="cart-line" key={`${line.productId}-${line.size}`} data-testid="cart-line">
-                <img src={line.image} alt="" className="cart-thumb" />
+                <img {...imgAttrs(line.image, SIZES.thumb)} alt="" className="cart-thumb" />
                 <div className="cart-line-info">
                   <Link to={`/product/${line.slug}`} className="cart-line-title">{line.title}</Link>
                   <p className="text-muted">{line.size} · {SIZE_LABELS[line.size]} · {formatPrice(line.price)}</p>
