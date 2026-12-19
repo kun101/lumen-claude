@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useApp } from '../context/AppContext.jsx';
+import { useCatalogue } from '../context/AppContext.jsx';
 
 const DISMISSED_KEY = 'lumen-promo-dismissed';
 
@@ -15,7 +15,7 @@ function wasDismissed() {
 // the server-rendered HTML; for visitors who dismissed it, an inline script in index.html hides it
 // (the `promo-dismissed` class) before the page is shown, and it's removed once the app has loaded.
 export default function PromoBanner() {
-  const { config } = useApp();
+  const { config } = useCatalogue();
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {

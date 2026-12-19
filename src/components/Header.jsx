@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { sumBy } from '../lib/collections.js';
-import { useApp } from '../context/AppContext.jsx';
+import { useCart } from '../context/AppContext.jsx';
 import { SIZES, imgAttrs } from '../lib/image.js';
 
 export default function Header() {
-  const { cart } = useApp();
+  const { cart } = useCart();
   const count = sumBy(cart, 'quantity');
 
   // Header style depends on scroll position. Only crossing the threshold re-renders the header.
