@@ -23,9 +23,11 @@ const RULES = [
   { match: /^images\/logo\.png$/, widths: [72, 108], png: [64] }, // png: the favicon (index.html)
   // Shown with background-size: cover, so phones need the full size too. Below 768 px the hero sits
   // under an 82 % opaque overlay (src/styles/app.css), so only 18 % of the image shows through and a
-  // more compressed copy ("overlay") looks the same there: composited, it is within 51 dB PSNR of the
-  // master (max. difference 10/255), about as close as the full-quality copy (53 dB).
-  { match: /^images\/hero\.png$/, widths: [], variants: { overlay: { width: 2400, quality: 40 } } },
+  // more compressed copy ("overlay") looks the same there. Composited over the overlay at 2x on a phone
+  // (2127x1152 px), quality 15 is within 50.4 dB PSNR of the master (max. difference 13/255, the
+  // same as at quality 40: 51.2 dB). At 13.7 kB it fits in a new connection's first TCP window
+  // (~14 kB), so the home page's largest element arrives one round trip sooner.
+  { match: /^images\/hero\.png$/, widths: [], variants: { overlay: { width: 2400, quality: 15 } } },
   { match: /^images\/room\.png$/, widths: [1200, 2000] },
 ];
 const QUALITY = 82;
