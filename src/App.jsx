@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './context/AppContext.jsx';
 import Header from './components/Header.jsx';
@@ -33,6 +33,8 @@ export default function App() {
       <PromoBanner />
       <Header />
       <main id="main">
+        {/* Suspense boundaries let React hydrate the page in several short tasks instead of one long one. */}
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
@@ -40,8 +42,11 @@ export default function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
       <Toast />
     </>
   );
