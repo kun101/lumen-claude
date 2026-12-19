@@ -6,6 +6,7 @@ import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import api from './api.js';
+import { renderPage } from './render.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, '..', 'dist');
@@ -133,10 +134,27 @@ app.use((req, res, next) => {
   return send(req, res, load(file, stat), cacheControl);
 });
 
-// Single-page app: every other route is rendered in the browser.
-app.get('/{*path}', (req, res) => {
-  const file = path.join(DIST, 'index.html');
-  send(req, res, load(file, fs.statSync(file)), REVALIDATE);
+// Every other route is a page of the single-page app: rendered on the server (see render.js) and then
+// taken over by the app in the browser. Pages are compressed once per rendered version.
+app.get('/{*path}', async (req, res, next) => {
+  try {
+    const file = path.join(DIST, 'index.html');
+    const template = load(file, fs.statSync(file)).body.toString('utf8');
+    const page = await renderPage(template, req.originalUrl);
+    if (!page.entry) {
+      const body = Buffer.from(page.html);
+      page.entry = {
+        type: TYPES['.html'],
+        etag: `"${crypto.createHash('sha1').update(body).digest('base64url').slice(0, 27)}"`,
+        body,
+        br: zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: body.length } }),
+        gzip: zlib.gzipSync(body, { level: 6 }),
+      };
+    }
+    send(req, res, page.entry, REVALIDATE);
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default app;

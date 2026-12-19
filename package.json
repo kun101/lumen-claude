@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/compress-dist.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/compress-dist.mjs",
     "start": "node server/index.js",
     "test": "playwright test",
     "perf": "node scripts/perf.mjs"

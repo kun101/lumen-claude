@@ -6,7 +6,7 @@
   "outputDirectory": "deploy/vercel-static",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{dist,server/data}/**",
+      "includeFiles": "{dist,dist-ssr,server/data}/**",
       "maxDuration": 30
     }
   },

@@ -25,7 +25,7 @@ const SAFELIST = [];
 export default function purgeCss() {
   return {
     name: 'lumen-purge-css',
-    apply: 'build',
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     enforce: 'post',
     async generateBundle(_options, bundle) {
       const cssAssets = Object.values(bundle).filter((f) => f.type === 'asset' && f.fileName.endsWith('.css'));
