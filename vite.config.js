@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import webfonts from './build/webfonts.js';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), webfonts()],
   build: {
     outDir: 'dist',
     // Minified for visitors; source maps keep production issues debuggable (browsers only fetch
