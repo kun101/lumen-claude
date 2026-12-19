@@ -50,18 +50,11 @@ function templateVersion(template) {
   return lastTemplateHash;
 }
 
-// Rendered pages are reused while the data files, the build and the minute are unchanged (the
-// relative review dates and the footer year depend on the time).
-const cache = new Map();
 const CACHE_LIMIT = 300;
 
-// Returns { html } (the same object while it is cached, so callers can attach derived data to it).
-export async function renderPage(template, url) {
-  const { pathname } = new URL(url, 'http://localhost');
-  const key = `${url}\n${dataVersion()}\n${templateVersion(template)}\n${Math.floor(Date.now() / 60000)}`;
-  const hit = cache.get(url);
-  if (hit && hit.key === key) return hit.page;
-
+// The startup data for a page ({ config, products, testimonials }, plus `productSlug` and `product` on a
+// product page).
+function pageData(pathname) {
   const data = { config: getConfig(), products: listProducts({ summary: '1' }).products, testimonials: getTestimonials().testimonials };
   const productMatch = pathname.match(/^\/product\/([^/]+)\/?$/);
   if (productMatch) {
@@ -74,6 +67,97 @@ export async function renderPage(template, url) {
     data.productSlug = slug;
     data.product = getProduct(slug);
   }
+  return data;
+}
+
+const hashOf = (text) => crypto.createHash('sha1').update(text).digest('base64url').slice(0, 16);
+
+// The startup data as served by GET /page-data.json (see app.js): { json, version }.
+const dataCache = new Map();
+export function pageDataFor(url) {
+  const { pathname } = new URL(url, 'http://localhost');
+  const key = `${pathname}\n${dataVersion()}`;
+  let hit = dataCache.get(pathname);
+  if (!hit || hit.key !== key) {
+    const json = inlineJSON(pageData(pathname));
+    hit = { key, value: { json, version: hashOf(json) } };
+    if (dataCache.size >= CACHE_LIMIT) dataCache.delete(dataCache.keys().next().value);
+    dataCache.set(pathname, hit);
+  }
+  return hit.value;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Critical CSS
+//
+// The build's stylesheet (~10 kB compressed) used to block the first paint: the browser had to fetch it
+// after the HTML, one more round trip on a phone network. A server-rendered page now carries, inline,
+// only the rules that can apply to its own markup (PurgeCSS keeps every rule whose class names, ids,
+// element names and attributes occur in the page, in their original order, including media queries),
+// and the full stylesheet is loaded without blocking rendering. main.jsx starts the app only once the
+// full stylesheet has loaded, so everything the app shows afterwards is styled exactly as before. The
+// full stylesheet repeats the inlined rules in the same order, so the cascade is unchanged.
+// ---------------------------------------------------------------------------------------------------
+
+const STYLESHEET = /<link rel="stylesheet"( crossorigin)? href="(\/assets\/[^"]+\.css)">/;
+// Classes the inline scripts add before the app runs (REVEAL_SCRIPT, the promotion banner in index.html).
+const SAFELIST = ['is-visible', 'promo-dismissed'];
+const WORDS = /[A-Za-z0-9_-]+/g;
+const cssFiles = new Map();
+const criticalCache = new Map();
+
+function readCss(href) {
+  if (!cssFiles.has(href)) {
+    const file = path.join(ROOT, 'dist', href);
+    cssFiles.set(href, fs.readFileSync(file, 'utf8').replace(/\/\*# sourceMappingURL=[^*]*\*\/\s*$/, ''));
+  }
+  return cssFiles.get(href);
+}
+
+// Resolves to the rules of the stylesheet at `href` that can apply to `html`, or null if they can't be
+// determined (the page then loads the stylesheet as a normal, render-blocking one).
+function criticalCss(href, html) {
+  const words = [...new Set(html.match(WORDS))].sort();
+  const key = `${href}\n${hashOf(words.join(' '))}`;
+  let hit = criticalCache.get(key);
+  if (!hit) {
+    hit = (async () => {
+      const css = readCss(href);
+      const { PurgeCSS } = await import('purgecss');
+      const [result] = await new PurgeCSS().purge({
+        content: [{ raw: words.join(' '), extension: 'txt' }],
+        css: [{ raw: css }],
+        defaultExtractor: (content) => content.match(WORDS) || [],
+        safelist: { standard: SAFELIST, variables: [/^--fa/] },
+        // Font Awesome names its fonts through custom properties, which PurgeCSS can't follow, so all
+        // @font-face rules and Font Awesome's custom properties are kept.
+        fontFace: false,
+        keyframes: true,
+        variables: true,
+      });
+      return result.css.replace(/<\/style/gi, '<\\/style');
+    })().catch((err) => {
+      console.error('Critical CSS disabled:', err);
+      return null;
+    });
+    if (criticalCache.size >= CACHE_LIMIT) criticalCache.delete(criticalCache.keys().next().value);
+    criticalCache.set(key, hit);
+  }
+  return hit;
+}
+
+// Rendered pages are reused while the data files, the build and the minute are unchanged (the
+// relative review dates and the footer year depend on the time).
+const cache = new Map();
+
+// Returns { html } (the same object while it is cached, so callers can attach derived data to it).
+export async function renderPage(template, url) {
+  const { pathname } = new URL(url, 'http://localhost');
+  const key = `${url}\n${dataVersion()}\n${templateVersion(template)}\n${Math.floor(Date.now() / 60000)}`;
+  const hit = cache.get(url);
+  if (hit && hit.key === key) return hit.page;
+
+  const data = pageData(pathname);
 
   // The cart page depends entirely on the visitor's cart, so it is rendered in the browser.
   let markup = '';
@@ -89,10 +173,28 @@ export async function renderPage(template, url) {
     }
   }
 
-  const root = markup ? `<div id="root" data-ssr="1">${markup}</div>` : '<div id="root"></div>';
-  let html = template.replace('<div id="root"></div>', `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
+  let html;
+  const stylesheet = markup ? template.match(STYLESHEET) : null;
+  if (stylesheet) {
+    // The page is complete without the data, which the app needs only to take over (hydrate): it is
+    // fetched in parallel (GET /page-data.json), keeping the HTML small enough for the first round trip.
+    const { version } = pageDataFor(url);
+    const dataUrl = `/page-data.json?path=${encodeURIComponent(pathname)}&v=${version}`;
+    const loader = `<script>window.__LUMEN_DATA_P__=fetch(${JSON.stringify(dataUrl)},{priority:'low'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});window.__LUMEN_DATA_P__.catch(function(){})</script>`;
+    headTags = headTags ? `${headTags}\n    ${loader}` : loader;
+    html = template.replace('<div id="root"></div>', () => `<div id="root" data-ssr="1">${markup}</div>`);
+    const critical = await criticalCss(stylesheet[2], html);
+    if (critical !== null) {
+      const [tag, crossorigin = '', href] = stylesheet;
+      const deferred = `<link rel="stylesheet"${crossorigin} href="${href}" media="print" onload="this.media='all'" data-lumen-css>`;
+      html = html.replace(tag, () => `<style>${critical}</style>${deferred}<noscript>${tag}</noscript>`);
+    }
+  } else {
+    const root = markup ? `<div id="root" data-ssr="1">${markup}</div>` : '<div id="root"></div>';
+    html = template.replace('<div id="root"></div>', () => `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
+  }
   // After the viewport <meta>: preloads with a `media` query must see the device's viewport.
-  if (headTags) html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${headTags}`);
+  if (headTags) html = html.replace(/(<meta name="viewport"[^>]*>)/, (m) => `${m}\n    ${headTags}`);
 
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value);
   const page = { html };
