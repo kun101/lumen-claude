@@ -5,7 +5,37 @@ import { fileURLToPath } from 'node:url';
 import _ from 'lodash';
 
 const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
-const readJSON = (name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8'));
+
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const key of Object.keys(value)) deepFreeze(value[key]);
+  }
+  return value;
+}
+
+// Data files are parsed once and reused until they change on disk (checked on every call, so edits
+// show up immediately). The parsed data is frozen: handlers build new objects instead of mutating it.
+// `derive` computes values from a file's contents that are cached for as long as the file is unchanged.
+const files = new Map();
+
+function load(name) {
+  const file = path.join(DATA, name);
+  const stat = fs.statSync(file);
+  const hit = files.get(name);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit;
+  const entry = { mtimeMs: stat.mtimeMs, size: stat.size, data: deepFreeze(JSON.parse(fs.readFileSync(file, 'utf8'))), derived: new Map() };
+  files.set(name, entry);
+  return entry;
+}
+
+const readJSON = (name) => load(name).data;
+
+function derive(name, key, compute) {
+  const entry = load(name);
+  if (!entry.derived.has(key)) entry.derived.set(key, compute(entry.data));
+  return entry.derived.get(key);
+}
 
 const router = Router();
 router.use(express.json({ limit: '1mb' }));
@@ -14,11 +44,21 @@ router.use(express.json({ limit: '1mb' }));
 // Catalogue
 // ---------------------------------------------------------------------------
 
-// The support team edits reviews directly on disk, so always read the latest file.
+// The support team edits reviews directly on disk, so always use the latest file (see load()).
+function reviewsByProduct() {
+  return derive('reviews.json', 'byProduct', (reviews) => {
+    const byProduct = new Map();
+    for (const r of reviews) {
+      if (!byProduct.has(r.productId)) byProduct.set(r.productId, []);
+      byProduct.get(r.productId).push(r);
+    }
+    for (const list of byProduct.values()) list.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+    return byProduct;
+  });
+}
+
 function getReviews(productId) {
-  return readJSON('reviews.json')
-    .filter((r) => r.productId === productId)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+  return (reviewsByProduct().get(productId) || []).slice();
 }
 
 function withRatings(product) {
@@ -53,6 +93,13 @@ function wordVector(reviews) {
   return v;
 }
 
+// Word vectors of each product's reviews, computed once per version of the reviews file.
+function productWordVector(productId) {
+  const vectors = derive('reviews.json', 'wordVectors', () => new Map());
+  if (!vectors.has(productId)) vectors.set(productId, wordVector(getReviews(productId)));
+  return vectors.get(productId);
+}
+
 function cosine(a, b) {
   let dot = 0, na = 0, nb = 0;
   for (const k in a) { na += a[k] * a[k]; if (b[k]) dot += a[k] * b[k]; }
@@ -69,10 +116,11 @@ function jaccard(a, b) {
 // "Customers also liked": tag overlap plus similarity of what reviewers wrote.
 // Scores are rounded to 6 decimals; ties are broken by product id.
 function related(product, all) {
+  const own = productWordVector(product.id);
   return all
     .filter((p) => p.id !== product.id)
     .map((p) => {
-      const score = 0.6 * jaccard(product.tags, p.tags) + 0.4 * cosine(wordVector(getReviews(product.id)), wordVector(getReviews(p.id)));
+      const score = 0.6 * jaccard(product.tags, p.tags) + 0.4 * cosine(own, productWordVector(p.id));
       return { p, score: Math.round(score * 1e6) / 1e6 };
     })
     .sort((a, b) => b.score - a.score || a.p.id.localeCompare(b.p.id))
@@ -95,9 +143,11 @@ router.get('/config', (req, res) => {
   });
 });
 
+// Optional `summary=1`: leave out each product's `reviews` and `priceHistory` (the storefront's
+// catalogue views don't need them); every other field is the same.
 router.get('/products', (req, res) => {
+  const { q, category, sort = 'featured', minPrice, maxPrice, summary } = req.query;
   let list = readJSON('products.json').map(withRatings);
-  const { q, category, sort = 'featured', minPrice, maxPrice } = req.query;
   if (q) list = list.filter((p) => matches(p, String(q)));
   if (category) {
     const cats = String(category).split(',');
@@ -106,6 +156,7 @@ router.get('/products', (req, res) => {
   if (minPrice) list = list.filter((p) => p.prices.A4 >= Number(minPrice));
   if (maxPrice) list = list.filter((p) => p.prices.A4 <= Number(maxPrice));
   list = (SORTS[sort] || SORTS.featured)(list);
+  if (summary === '1' || summary === 'true') list = list.map(({ reviews, priceHistory, ...rest }) => rest);
   res.json({ total: list.length, products: list });
 });
 
