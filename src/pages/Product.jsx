@@ -9,7 +9,8 @@ import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '..
 import { formatMonthDay } from '../lib/dates.js';
 import { revealInView, useReveal } from '../lib/useReveal.js';
 import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
-import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
+import { SIZES, atLeast } from '../lib/image.js';
+import Picture from '../components/Picture.jsx';
 
 // Memoized (like ReviewItem): choosing a size or quantity doesn't re-render the chart or the reviews.
 const PriceHistory = memo(function PriceHistory({ history }) {
@@ -152,7 +153,7 @@ export default function Product() {
       <div className="row g-5">
         <div className="col-lg-7">
           <div className="product-media">
-            <img {...imgAttrs(product.image, SIZES.main)} fetchPriority="high" alt={product.title} className="product-main-image" data-testid="product-image" />
+            <Picture src={product.image} sizes={SIZES.main} fetchPriority="high" alt={product.title} className="product-main-image" data-testid="product-image" />
           </div>
         </div>
         <div className="col-lg-5">
@@ -233,7 +234,7 @@ export default function Product() {
         <h2>See it on a wall</h2>
         <div className="room-preview" data-testid="room-preview" style={{ '--room-sm': `url(${atLeast('/images/room.png', 1200)})`, '--room-lg': `url(${atLeast('/images/room.png', 2000)})` }}>
           <div className="room-frame">
-            <img {...imgAttrs(product.image, SIZES.room)} loading="lazy" alt={`${product.title} framed on a living room wall`} />
+            <Picture src={product.image} sizes={SIZES.room} loading="lazy" alt={`${product.title} framed on a living room wall`} />
           </div>
         </div>
       </section>

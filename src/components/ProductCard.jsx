@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useCatalogue } from '../context/AppContext.jsx';
 import { formatPrice, isNewArrival } from '../lib/format.js';
 import Stars from './Stars.jsx';
-import { SIZES, imgAttrs } from '../lib/image.js';
+import { SIZES } from '../lib/image.js';
+import Picture from './Picture.jsx';
 
 // Memoized: cards only re-render when their product (or the catalogue) changes.
 export default memo(function ProductCard({ product, lazy = true }) {
@@ -13,7 +14,7 @@ export default memo(function ProductCard({ product, lazy = true }) {
     <article className="product-card reveal" data-testid="product-card" data-slug={product.slug}>
       <Link to={`/product/${product.slug}`} className="product-card-link">
         <div className="product-card-media">
-          <img {...imgAttrs(product.image, SIZES.card)} loading={lazy ? 'lazy' : undefined} alt={product.title} data-testid="product-image" />
+          <Picture src={product.image} sizes={SIZES.card} loading={lazy ? 'lazy' : undefined} alt={product.title} data-testid="product-image" />
           {isNew && <span className="badge-new">New</span>}
         </div>
         <div className="product-card-body">

@@ -4,7 +4,8 @@ import { sumBy } from '../lib/collections.js';
 import { track } from '../lib/analytics.js';
 import { useCart, useCatalogue } from '../context/AppContext.jsx';
 import { SIZE_LABELS, formatPrice } from '../lib/format.js';
-import { SIZES, imgAttrs } from '../lib/image.js';
+import { SIZES } from '../lib/image.js';
+import Picture from '../components/Picture.jsx';
 
 export default function Cart() {
   const { cart, updateQuantity, removeLine, clearCart } = useCart();
@@ -77,7 +78,7 @@ export default function Cart() {
           <ul className="cart-lines">
             {cart.map((line) => (
               <li className="cart-line" key={`${line.productId}-${line.size}`} data-testid="cart-line">
-                <img {...imgAttrs(line.image, SIZES.thumb)} alt="" className="cart-thumb" />
+                <Picture src={line.image} sizes={SIZES.thumb} alt="" className="cart-thumb" />
                 <div className="cart-line-info">
                   <Link to={`/product/${line.slug}`} className="cart-line-title">{line.title}</Link>
                   <p className="text-muted">{line.size} · {SIZE_LABELS[line.size]} · {formatPrice(line.price)}</p>
