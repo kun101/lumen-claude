@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lumen Prints — Generative art prints</title>
     <meta name="description" content="Archival generative art prints from independent artists, printed to order on cotton rag paper." />
+    <!-- The app fetches these on startup (src/context/AppContext.jsx); start them while it downloads. -->
+    <link rel="preload" href="/api/config" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/api/products?summary=1" as="fetch" crossorigin="anonymous" />
+    <link rel="preload" href="/api/testimonials" as="fetch" crossorigin="anonymous" />
+    <script>
+      (function (m) {
+        if (!m) return;
+        var l = document.createElement('link');
+        l.rel = 'preload';
+        l.as = 'fetch';
+        l.crossOrigin = 'anonymous';
+        l.href = '/api/products/' + m[1];
+        document.head.appendChild(l);
+      })(location.pathname.match(/^\/product\/([^/]+)\/?$/));
+    </script>
     <link rel="icon" type="image/png" href="/images/logo.png" />
     <!-- Third-party services (served from the vendors' CDNs in production). Loaded without blocking
          rendering: analytics right away (async), the chat widget once the page has loaded. -->

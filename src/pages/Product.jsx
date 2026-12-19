@@ -9,6 +9,7 @@ import Stars from '../components/Stars.jsx';
 import NotFound from './NotFound.jsx';
 import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '../lib/format.js';
 import { useReveal } from '../lib/useReveal.js';
+import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
 
 function PriceHistory({ history }) {
@@ -69,20 +70,22 @@ function ReviewItem({ review }) {
 export default function Product() {
   const { slug } = useParams();
   const { addToCart } = useApp();
-  const [product, setProduct] = useState(undefined);
+  const [product, setProduct] = useState(() => takeLoadedProduct(slug));
+  const shownSlug = useRef(product === undefined ? null : slug);
   const [size, setSize] = useState('A4');
   const [quantity, setQuantity] = useState(1);
   const [showAll, setShowAll] = useState(false);
   useReveal();
 
   useEffect(() => {
+    // Already rendered with preloaded data for this slug (first visit): nothing to fetch.
+    if (shownSlug.current === slug) return;
+    shownSlug.current = null;
     setProduct(undefined);
     setSize('A4');
     setQuantity(1);
     setShowAll(false);
-    fetch(`/api/products/${slug}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then(setProduct);
+    loadProduct(slug).then(setProduct);
   }, [slug]);
 
   useEffect(() => {

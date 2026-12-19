@@ -1,0 +1,36 @@
+// The product page's data. On a first visit straight to /product/:slug, the request is started
+// together with the store's startup requests (see AppContext) so the page can render as soon as the
+// app does, instead of showing a spinner and fetching afterwards.
+const pending = new Map();
+
+function request(slug) {
+  return fetch(`/api/products/${slug}`).then((r) => (r.ok ? r.json() : null));
+}
+
+// Starts loading the product for the current URL, if it is a product page.
+export function preloadCurrentProduct() {
+  const match = window.location.pathname.match(/^\/product\/([^/]+)\/?$/);
+  if (!match) return null;
+  const slug = decodeURIComponent(match[1]);
+  const entry = { promise: request(slug), value: undefined };
+  entry.promise.then((value) => { entry.value = value; }, () => {});
+  pending.set(slug, entry);
+  return entry.promise;
+}
+
+// A preloaded result, if one has arrived for this slug (used once, so later visits fetch fresh data).
+export function takeLoadedProduct(slug) {
+  const entry = pending.get(slug);
+  if (!entry || entry.value === undefined) return undefined;
+  pending.delete(slug);
+  return entry.value;
+}
+
+export function loadProduct(slug) {
+  const entry = pending.get(slug);
+  if (entry) {
+    pending.delete(slug);
+    return entry.promise;
+  }
+  return request(slug);
+}

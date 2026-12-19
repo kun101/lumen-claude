@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import _ from 'lodash';
 import { track } from '../lib/analytics.js';
+import { preloadCurrentProduct } from '../lib/productRequest.js';
 
 const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
@@ -25,14 +26,18 @@ export function AppProvider({ children }) {
   const [slide, setSlide] = useState(0);
   const [toast, setToast] = useState(null);
 
-  // Load everything the store needs up front so pages never show partial data.
+  // Load everything the store needs up front so pages never show partial data. The requests run in
+  // parallel; the catalogue views don't need each product's reviews, so they're left out (summary=1).
   useEffect(() => {
     async function load() {
-      const cfg = await fetch('/api/config').then((r) => r.json());
+      const product = preloadCurrentProduct();
+      const [cfg, catalogue, t] = await Promise.all(
+        ['/api/config', '/api/products?summary=1', '/api/testimonials'].map((url) => fetch(url).then((r) => r.json())),
+      );
+      // On a product page, wait for the product too (it arrives about as fast) so the page renders in one go.
+      if (product) await product.catch(() => {});
       setConfig(cfg);
-      const catalogue = await fetch('/api/products').then((r) => r.json());
       setProducts(catalogue.products);
-      const t = await fetch('/api/testimonials').then((r) => r.json());
       setTestimonials(t.testimonials);
       setLoading(false);
     }
