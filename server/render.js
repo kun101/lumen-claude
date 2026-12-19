@@ -5,6 +5,7 @@
 // so visitors see the page as soon as the HTML and CSS arrive instead of after the JavaScript has
 // downloaded, run and fetched the data. If the server bundle is missing or rendering fails, the plain
 // app shell is sent and the app renders in the browser as before.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,6 +39,17 @@ function inlineJSON(value) {
 const CART_SCRIPT = `<script>(function(){try{var c=JSON.parse(localStorage.getItem('lumen-cart')||'[]'),n=0;for(var i=0;i<c.length;i++)n+=c[i].quantity;var b=document.querySelector('[data-testid="cart-count"]');if(b)b.textContent=n}catch(e){}})()</script>`;
 const REVEAL_SCRIPT = `<script>(function(){function r(){var e=document.querySelectorAll('.reveal'),l=innerHeight-40,t=[],i;for(i=0;i<e.length;i++)t.push(e[i].getBoundingClientRect().top);for(i=0;i<e.length;i++)if(t[i]<l){e[i].classList.add('is-visible');e[i].style.transitionDelay=(i%4)*60+'ms'}}window.__lumenReveal=r;requestAnimationFrame(function(){requestAnimationFrame(r)});addEventListener('scroll',r);addEventListener('resize',r)})()</script>`;
 
+// Identifies the build's index.html (which names the current asset files).
+let lastTemplate = null;
+let lastTemplateHash = '';
+function templateVersion(template) {
+  if (template !== lastTemplate) {
+    lastTemplate = template;
+    lastTemplateHash = crypto.createHash('sha1').update(template).digest('base64url');
+  }
+  return lastTemplateHash;
+}
+
 // Rendered pages are reused while the data files, the build and the minute are unchanged (the
 // relative review dates and the footer year depend on the time).
 const cache = new Map();
@@ -46,7 +58,7 @@ const CACHE_LIMIT = 300;
 // Returns { html } (the same object while it is cached, so callers can attach derived data to it).
 export async function renderPage(template, url) {
   const { pathname } = new URL(url, 'http://localhost');
-  const key = `${url}\n${dataVersion()}\n${template.length}\n${Math.floor(Date.now() / 60000)}`;
+  const key = `${url}\n${dataVersion()}\n${templateVersion(template)}\n${Math.floor(Date.now() / 60000)}`;
   const hit = cache.get(url);
   if (hit && hit.key === key) return hit.page;
 
