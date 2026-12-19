@@ -1,9 +1,10 @@
 // Vite plugin (build only): serves the brand fonts in public/fonts/ as WOFF2 instead of TTF, split into
-// a Latin file (everything the store's copy uses) and a file with the rest of each font's characters.
-// The @font-face rules carry matching `unicode-range`s, so a browser only downloads the second file
-// if a page contains one of those characters, and every character still renders with the same font.
-// The rules are inlined into index.html with preloads for the Latin files, replacing the
-// fonts.css -> typography.css @import chain that delayed the first paint by two round trips.
+// a "core" file and a file with the rest of each font's characters. The core holds ASCII, common
+// punctuation and every other character found in the store's copy (the app's source and the
+// catalogue data in server/data/) at build time. The @font-face rules carry matching
+// `unicode-range`s, so a browser only downloads the second file if a page contains a character
+// outside the core (e.g. from a review added after the build), and every character still renders
+// with the same font. The rules are inlined into index.html with preloads for the core files.
 //
 // Subsetting keeps every glyph outline, the variation axes (weights) and hinting, so text renders
 // exactly as with the TTF. Runs at build time without network access.
@@ -22,6 +23,28 @@ const LATIN = [
   [0xfffd, 0xfffd],
 ];
 const inLatin = (cp) => LATIN.some(([a, b]) => cp >= a && cp <= b);
+
+// Always in the core: printable ASCII, no-break space and common typographic punctuation.
+const CORE_ALWAYS = [[0x20, 0x7e], [0xa0, 0xa0], [0x2010, 0x2027], [0x2030, 0x203a], [0x20ac, 0x20ac], [0x2122, 0x2122]];
+
+// Every non-ASCII character in the store's copy: the app's source, index.html and the catalogue data.
+function copyCharacters(root) {
+  const cps = new Set();
+  const scan = (file) => {
+    for (const ch of fs.readFileSync(file, 'utf8')) if (ch.codePointAt(0) > 0x7e) cps.add(ch.codePointAt(0));
+  };
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(jsx?|json|html)$/.test(entry.name)) scan(full);
+    }
+  };
+  walk(path.join(root, 'src'));
+  walk(path.join(root, 'server', 'data'));
+  scan(path.join(root, 'index.html'));
+  return cps;
+}
 
 const FONTS = [
   // Fraunces' SOFT and WONK axes are never set by the store's CSS, so text always renders at their
@@ -97,21 +120,23 @@ export default function webfonts({ publicDir = 'public', placeholder = '<link re
     async buildStart() {
       const subsetFont = require('subset-font');
       const faces = [];
+      const copy = copyCharacters(process.cwd());
       const preloads = [];
       for (const font of FONTS) {
         const ttf = fs.readFileSync(path.resolve(publicDir, 'fonts', font.file));
         const all = cmapCodepoints(ttf);
-        const latin = [...all].filter(inLatin);
-        const rest = [...all].filter((cp) => !inLatin(cp));
+        const inCore = (cp) => CORE_ALWAYS.some(([a, b]) => cp >= a && cp <= b) || (copy.has(cp) && inLatin(cp)) || (copy.has(cp) && cp > 0x2000);
+        const core = [...all].filter(inCore);
+        const rest = [...all].filter((cp) => !inCore(cp));
         const base = path.basename(font.file, path.extname(font.file));
-        for (const [part, cps] of [['latin', latin], ['ext', rest]]) {
+        for (const [part, cps] of [['core', core], ['rest', rest]]) {
           if (!cps.length) continue;
           const woff2 = await subsetFont(ttf, String.fromCodePoint(...cps), { targetFormat: 'woff2', ...(font.pin && { variationAxes: font.pin }) });
           const hash = crypto.createHash('sha256').update(woff2).digest('hex').slice(0, 8);
           const fileName = `assets/${base}-${part}-${hash}.woff2`;
           this.emitFile({ type: 'asset', fileName, source: woff2 });
           faces.push(`@font-face{font-family:'${font.family}';src:url(/${fileName}) format('woff2');font-weight:${font.weight};font-style:${font.style};unicode-range:${ranges(cps)}}`);
-          if (part === 'latin') preloads.push(`<link rel="preload" href="/${fileName}" as="font" type="font/woff2" crossorigin />`);
+          if (part === 'core') preloads.push(`<link rel="preload" href="/${fileName}" as="font" type="font/woff2" crossorigin />`);
         }
       }
       html = `${preloads.join('\n    ')}\n    <style>${faces.join('')}</style>`;
