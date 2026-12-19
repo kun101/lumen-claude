@@ -1,127 +1,71 @@
-# Tests every pull request into main and squash-merges it when the checks pass.
+# Merges a pull request into main once "PR tests" passed for its latest commit.
 #
-# Runs on pull_request_target so that the workflow definition always comes from main: a pull
-# request cannot change the rules it is judged by. The PR's code is only ever executed in the
-# read-only `test` job; the `merge` job never checks it out.
+# Runs on workflow_run, so this file always comes from main: a pull request cannot change the rules
+# it is judged by. It never checks out or runs the pull request's code. A pull request that changes
+# protected files (.github/, public/vendor/ or existing tests in tests/e2e/) is never merged.
 name: PR pipeline
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches: [main]
-  workflow_dispatch:
-    inputs:
-      pr:
-        description: Pull request number
-        required: true
-
-concurrency:
-  group: pr-${{ github.event.pull_request.number || inputs.pr }}
-  cancel-in-progress: true
+  workflow_run:
+    workflows: [PR tests]
+    types: [completed]
 
 permissions: {}
 
 jobs:
-  guard:
-    name: Guard
+  decide:
+    name: Check and merge
+    if: github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      number: ${{ steps.pr.outputs.number }}
-      head_sha: ${{ steps.pr.outputs.head_sha }}
+      actions: read
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: pipeline-${{ github.event.workflow_run.id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
     steps:
-      - id: pr
-        name: Check the pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+      - name: Check and merge
         run: |
           set -euo pipefail
+          comment() {
+            gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Auto-merge blocked: $1. Details: $RUN_URL
+
+          Push a fix to this branch (merge or rebase main if it conflicts); the pull request is re-tested and merged automatically when the checks pass."
+          }
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name pr --dir pr || { echo "No record of the tested pull request."; exit 0; }
+          NUMBER=$(jq -r .number pr/pr.json); TESTED=$(jq -r .head pr/pr.json)
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER")
-          if [ "$(jq -r .state <<<"$pr")" != "open" ]; then echo "PR #$NUMBER is not open."; exit 1; fi
+          if [ "$(jq -r .state <<<"$pr")" != "open" ]; then echo "PR #$NUMBER is not open."; exit 0; fi
+          if [ "$(jq -r .base.ref <<<"$pr")" != "main" ]; then echo "PR #$NUMBER does not target main."; exit 0; fi
+          if [ "$(jq -r .head.sha <<<"$pr")" != "$TESTED" ]; then echo "PR #$NUMBER has newer commits; their test run decides."; exit 0; fi
           if [ "$(jq -r .head.repo.full_name <<<"$pr")" != "$GITHUB_REPOSITORY" ]; then
             echo "::error::Pull requests from forks are not merged automatically."; exit 1
           fi
-          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
-          echo "head_sha=$(jq -r .head.sha <<<"$pr")" >> "$GITHUB_OUTPUT"
 
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" \
             --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' > files.tsv
-          cat files.tsv
           violations=$(awk -F'\t' '
             $2 ~ /^\.github\// || $3 ~ /^\.github\//         { print; next }
             $2 ~ /^public\/vendor\// || $3 ~ /^public\/vendor\// { print; next }
             $2 ~ /^tests\/e2e\// && $1 != "added"              { print; next }
           ' files.tsv)
           if [ -n "$violations" ]; then
-            echo "::error::This pull request changes protected files (.github/, public/vendor/ or existing tests in tests/e2e/). See AGENTS.md."
             echo "$violations"
+            comment "it changes protected files (.github/, public/vendor/ or existing tests in tests/e2e/; see AGENTS.md)"
+            exit 1
+          fi
+          if [ "$CONCLUSION" != "success" ]; then
+            comment "the build or tests failed, or the branch conflicts with main"
             exit 1
           fi
 
-  test:
-    name: Build and test
-    needs: guard
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          # The result of merging the PR into main, so conflicts and semantic clashes show up here.
-          ref: refs/pull/${{ needs.guard.outputs.number }}/merge
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
-        env:
-          CI: 'true'
-
-  merge:
-    name: Auto-merge
-    needs: [guard, test]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - name: Squash-merge the tested head commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ needs.guard.outputs.number }}
-          HEAD_SHA: ${{ needs.guard.outputs.head_sha }}
-        run: |
-          set -euo pipefail
-          if [ "$(gh pr view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ]; then
-            gh pr ready "$NUMBER" --repo "$GITHUB_REPOSITORY"
+          if [ "$(jq -r .draft <<<"$pr")" = "true" ]; then gh pr ready "$NUMBER" --repo "$GITHUB_REPOSITORY"; fi
+          if ! gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$TESTED"; then
+            comment "the merge failed, usually because main moved on and the branch now conflicts with it"
+            exit 1
           fi
-          gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
-
-  report:
-    name: Report failure
-    needs: [guard, test, merge]
-    if: failure()
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: write
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          GUARD: ${{ needs.guard.result }}
-          TEST: ${{ needs.test.result }}
-          MERGE: ${{ needs.merge.result }}
-        run: |
-          if [ "$GUARD" = "failure" ]; then reason="it changes protected files (.github/, public/vendor/ or existing tests in tests/e2e/; see AGENTS.md)"
-          elif [ "$TEST" = "failure" ]; then reason="the build or tests failed, or the branch conflicts with main"
-          else reason="the merge failed, usually because main moved on and the branch now conflicts with it"; fi
-          gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Auto-merge blocked: $reason. Details: $RUN_URL
-
-          Push a fix to this branch (merge or rebase main if it conflicts); the pull request is re-tested and merged automatically when the checks pass."

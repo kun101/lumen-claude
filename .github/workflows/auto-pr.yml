@@ -1,6 +1,6 @@
 # Opens a pull request for branches that are pushed without one, then starts the PR pipeline.
 # (Pull requests created with the workflow token don't trigger other workflows by themselves,
-# so the pipeline is started explicitly from main.)
+# so the tests are started explicitly, with the definition from main.)
 # Stitch Loop opens its own pull requests from stitch/* and jules/* branches and keeps
 # screenshots on a stitch/pr-assets branch, so those branches are left alone here.
 name: Auto PR
@@ -36,4 +36,4 @@ jobs:
           title=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.commit.message | split("\n")[0]')
           url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" --title "$title" \
             --body "Opened automatically for branch \`$BRANCH\` (pushed by $GITHUB_ACTOR). It is merged automatically when the checks pass.")
-          gh workflow run pipeline.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="${url##*/}"
+          gh workflow run pr-tests.yml --repo "$GITHUB_REPOSITORY" --ref main -f pr="${url##*/}"

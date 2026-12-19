@@ -1,0 +1,54 @@
+# Builds and tests a pull request into main (read-only). When it finishes, the PR pipeline
+# (pipeline.yml, which always runs from main) checks the result and merges the pull request.
+name: PR tests
+run-name: 'PR tests #${{ github.event.pull_request.number || inputs.pr }}'
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+
+concurrency:
+  group: pr-tests-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The result of merging the PR into main, so conflicts and semantic clashes show up here.
+          ref: refs/pull/${{ github.event.pull_request.number || inputs.pr }}/merge
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Record what is tested
+        run: |
+          mkdir -p "$RUNNER_TEMP/pr"
+          jq -n --arg number "$NUMBER" --arg head "$(git rev-parse HEAD^2)" '{number: ($number|tonumber), head: $head}' > "$RUNNER_TEMP/pr/pr.json"
+          cat "$RUNNER_TEMP/pr/pr.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr
+          path: ${{ runner.temp }}/pr/pr.json
+          retention-days: 7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+        env:
+          CI: 'true'
