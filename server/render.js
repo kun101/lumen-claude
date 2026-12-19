@@ -79,7 +79,8 @@ export async function renderPage(template, url) {
 
   const root = markup ? `<div id="root" data-ssr="1">${markup}</div>` : '<div id="root"></div>';
   let html = template.replace('<div id="root"></div>', `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
-  if (headTags) html = html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${headTags}`);
+  // After the viewport <meta>: preloads with a `media` query must see the device's viewport.
+  if (headTags) html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${headTags}`);
 
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value);
   const page = { html };

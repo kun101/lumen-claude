@@ -21,7 +21,11 @@ const RULES = [
   { match: /^images\/products\//, widths: [400, 800, 1200] },
   { match: /^images\/avatars\//, widths: [112, 168] },
   { match: /^images\/logo\.png$/, widths: [72, 108], png: [64] }, // png: the favicon (index.html)
-  { match: /^images\/hero\.png$/, widths: [] }, // shown with background-size: cover, needs full size on phones too
+  // Shown with background-size: cover, so phones need the full size too. Below 768 px the hero sits
+  // under an 82 % opaque overlay (src/styles/app.css), so only 18 % of the image shows through and a
+  // more compressed copy ("overlay") looks the same there: composited, it is within 51 dB PSNR of the
+  // master (max. difference 10/255), about as close as the full-quality copy (53 dB).
+  { match: /^images\/hero\.png$/, widths: [], variants: { overlay: { width: 2400, quality: 40 } } },
   { match: /^images\/room\.png$/, widths: [1200, 2000] },
 ];
 const QUALITY = 82;
@@ -59,6 +63,15 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     versions.push([w, `/assets/img/${name}`]);
     after += buf.length;
   }
+  const variants = {};
+  for (const [variant, { width: w, quality }] of Object.entries(rule.variants || {})) {
+    const buf = await sharp(file).resize({ width: Math.min(w, width), kernel: 'lanczos3' }).webp({ quality, effort: 6, smartSubsample: true }).toBuffer();
+    const hash = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+    const name = `${prefix}${base}-${variant}-${Math.min(w, width)}.${hash}.webp`;
+    fs.writeFileSync(path.join(OUT, name), buf);
+    variants[variant] = `/assets/img/${name}`;
+    after += buf.length;
+  }
   const pngs = [];
   for (const w of rule.png || []) {
     const buf = await sharp(file).resize({ width: w, kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
@@ -69,7 +82,7 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     after += buf.length;
   }
   before += fs.statSync(file).size;
-  manifest[`/${rel}`] = { width, height, webp: versions, ...(pngs.length && { png: pngs }) };
+  manifest[`/${rel}`] = { width, height, webp: versions, ...(pngs.length && { png: pngs }), ...(Object.keys(variants).length && { variants }) };
 }
 
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);

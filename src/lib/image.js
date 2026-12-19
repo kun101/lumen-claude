@@ -34,6 +34,13 @@ export function largest(src) {
   return entry ? entry.webp[entry.webp.length - 1][1] : src;
 }
 
+// A named variant of a master image (see `variants` in scripts/derive-images.mjs), or the largest
+// version if there is none.
+export function variant(src, name) {
+  const entry = IMAGES[src];
+  return (entry && entry.variants && entry.variants[name]) || largest(src);
+}
+
 // The smallest derived version at least `width` pixels wide.
 export function atLeast(src, width) {
   const entry = IMAGES[src];

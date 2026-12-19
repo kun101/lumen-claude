@@ -194,6 +194,7 @@ a {
   display: flex;
   align-items: center;
   background-color: var(--paper-alt);
+  background-image: var(--hero-image);
   background-size: cover;
   background-position: center right;
 }
@@ -1081,6 +1082,11 @@ a {
 
   .hero::before {
     background: rgba(246, 243, 238, 0.82);
+  }
+
+  /* Under the 82 % overlay a lighter copy of the artwork looks the same (see derive-images.mjs). */
+  .hero {
+    background-image: var(--hero-image-overlay, var(--hero-image));
   }
 
   .results-bar {
