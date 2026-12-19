@@ -102,7 +102,6 @@ export function pageDataFor(url) {
 const STYLESHEET = /<link rel="stylesheet"( crossorigin)? href="(\/assets\/[^"]+\.css)">/;
 // Classes the inline scripts add before the app runs (REVEAL_SCRIPT, the promotion banner in index.html).
 const SAFELIST = ['is-visible', 'promo-dismissed'];
-const WORDS = /[A-Za-z0-9_-]+/g;
 const cssFiles = new Map();
 const criticalCache = new Map();
 
@@ -114,28 +113,71 @@ function readCss(href) {
   return cssFiles.get(href);
 }
 
+// What a page's markup can match, for PurgeCSS: element names, class names (from `class` attributes),
+// ids (from `id` attributes) and attribute names and values. Text, scripts and styles can't match a
+// selector, so they don't count (with every word of the page counted as a possible class name, the
+// critical CSS also carried rules for words in its copy, such as `.placeholder` or `code`).
+const TAG = /<([a-zA-Z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+const ATTRIBUTE = /([^\s=/>"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+)))?/g;
+function selectorsIn(html) {
+  const tags = new Set();
+  const classes = new Set(SAFELIST);
+  const ids = new Set();
+  const names = new Set();
+  const values = new Set();
+  const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi, (m, tag) => (tag ? `<${tag.toLowerCase()}>` : ''));
+  for (const [, tag, attributes] of markup.matchAll(TAG)) {
+    tags.add(tag.toLowerCase());
+    for (const [, rawName, v1, v2, v3] of attributes.matchAll(ATTRIBUTE)) {
+      const name = rawName.toLowerCase();
+      const value = v1 ?? v2 ?? v3;
+      names.add(name);
+      if (value === undefined) continue;
+      values.add(value);
+      const tokens = value.split(/\s+/).filter(Boolean);
+      for (const token of tokens) values.add(token);
+      if (name === 'class') for (const token of tokens) classes.add(token);
+      else if (name === 'id') ids.add(value);
+    }
+  }
+  const sorted = (set) => [...set].sort();
+  return { tags: sorted(tags), classes: sorted(classes), ids: sorted(ids), attributes: { names: sorted(names), values: sorted(values) }, undetermined: [] };
+}
+
+// Removes the @font-face rules of font families that no remaining rule names. (PurgeCSS keeps them
+// all, see below; a family that can be used is still named somewhere in the remaining CSS.)
+function dropUnusedFontFaces(css) {
+  const FONT_FACE = /@font-face\{[^}]*\}/g;
+  const rest = css.replace(FONT_FACE, '');
+  return css.replace(FONT_FACE, (rule) => {
+    const family = rule.match(/font-family:\s*(?:"([^"]+)"|'([^']+)'|([^;}]+))/);
+    const name = family && (family[1] || family[2] || family[3]).trim();
+    return !name || rest.includes(name) ? rule : '';
+  });
+}
+
 // Resolves to the rules of the stylesheet at `href` that can apply to `html`, or null if they can't be
 // determined (the page then loads the stylesheet as a normal, render-blocking one).
 function criticalCss(href, html) {
-  const words = [...new Set(html.match(WORDS))].sort();
-  const key = `${href}\n${hashOf(words.join(' '))}`;
+  const selectors = selectorsIn(html);
+  const key = `${href}\n${hashOf(JSON.stringify(selectors))}`;
   let hit = criticalCache.get(key);
   if (!hit) {
     hit = (async () => {
       const css = readCss(href);
       const { PurgeCSS } = await import('purgecss');
       const [result] = await new PurgeCSS().purge({
-        content: [{ raw: words.join(' '), extension: 'txt' }],
+        content: [{ raw: 'page', extension: 'page' }],
+        extractors: [{ extensions: ['page'], extractor: () => selectors }],
         css: [{ raw: css }],
-        defaultExtractor: (content) => content.match(WORDS) || [],
         safelist: { standard: SAFELIST, variables: [/^--fa/] },
-        // Font Awesome names its fonts through custom properties, which PurgeCSS can't follow, so all
-        // @font-face rules and Font Awesome's custom properties are kept.
+        // Font Awesome names its fonts through custom properties, which PurgeCSS can't follow, so its
+        // custom properties and all @font-face rules are kept here (unused ones are removed after).
         fontFace: false,
         keyframes: true,
         variables: true,
       });
-      return result.css.replace(/<\/style/gi, '<\\/style');
+      return dropUnusedFontFaces(result.css).replace(/<\/style/gi, '<\\/style');
     })().catch((err) => {
       console.error('Critical CSS disabled:', err);
       return null;
