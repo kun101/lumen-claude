@@ -1,12 +1,12 @@
 import React, { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import moment from 'moment';
 import { groupBy } from '../lib/collections.js';
 import { useApp } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import NotFound from './NotFound.jsx';
 import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '../lib/format.js';
+import { formatMonthDay } from '../lib/dates.js';
 import { useReveal } from '../lib/useReveal.js';
 import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast, imgAttrs } from '../lib/image.js';
@@ -22,7 +22,7 @@ function PriceHistory({ history }) {
       chart = new Chart(canvas.current, {
         type: 'line',
         data: {
-          labels: history.map((h) => moment(h.date).format('MMM D')),
+          labels: history.map((h) => formatMonthDay(h.date)),
           datasets: [{
             data: history.map((h) => h.price),
             borderColor: '#c2502b',

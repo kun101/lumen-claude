@@ -1,4 +1,4 @@
-import moment from 'moment';
+import { formatLong, fromNow } from './dates.js';
 import { orderBy } from './collections.js';
 
 export function formatPrice(value) {
@@ -6,11 +6,11 @@ export function formatPrice(value) {
 }
 
 export function timeAgo(date) {
-  return moment(date).fromNow();
+  return fromNow(date);
 }
 
 export function longDate(date) {
-  return moment(date).format('LL');
+  return formatLong(date);
 }
 
 export const SIZE_LABELS = {
