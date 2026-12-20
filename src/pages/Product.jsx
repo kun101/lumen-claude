@@ -25,7 +25,7 @@ const PriceHistory = memo(function PriceHistory({ history }) {
     // Chart.js is only needed here, so it's loaded on demand instead of with the rest of the store.
     let chart;
     let cancelled = false;
-    import('chart.js/auto').then(({ default: Chart }) => {
+    import('../lib/chart.js').then(({ default: Chart }) => {
       if (cancelled) return;
       chart = new Chart(canvas.current, {
         type: 'line',
