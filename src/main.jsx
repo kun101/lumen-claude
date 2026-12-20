@@ -2,7 +2,7 @@ import 'bootstrap/dist/css/bootstrap.css';
 import '@fortawesome/fontawesome-free/css/all.css';
 import './styles/app.css';
 
-import React from 'react';
+import React, { startTransition } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
@@ -26,7 +26,12 @@ function start(data) {
   );
 
   if (root.hasChildNodes()) {
-    ReactDOM.hydrateRoot(root, app);
+    // Hydrating as a transition lets React split the work into short tasks and yield to the browser
+    // in between (a default-priority hydration runs as one long task). The page is already visible,
+    // and a click on a part that isn't hydrated yet makes React hydrate that part first.
+    startTransition(() => {
+      ReactDOM.hydrateRoot(root, app);
+    });
     // The inline script that revealed sections before the app loaded hands over to useReveal.
     if (window.__lumenReveal) {
       window.removeEventListener('scroll', window.__lumenReveal);
