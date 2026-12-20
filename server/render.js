@@ -188,6 +188,14 @@ function criticalCss(href, html) {
   return hit;
 }
 
+// The build preloads the icon fonts of each Font Awesome style (build/purge-css.js). A page keeps the
+// preloads of the styles its markup uses (class `fa-solid`, `fa-regular` or `fa-brands`); a page
+// rendered in the browser (the cart) keeps none and loads the fonts it needs from the stylesheet.
+const ICON_PRELOAD = /\s*<link rel="preload"[^>]* data-lumen-icons="([a-z]+)"[^>]*>/g;
+function pruneIconPreloads(html, markup) {
+  return html.replace(ICON_PRELOAD, (tag, style) => (markup && new RegExp(`class="[^"]*\\bfa-${style}\\b`).test(markup) ? tag : ''));
+}
+
 // Rendered pages are reused while the data files, the build and the minute are unchanged (the
 // relative review dates and the footer year depend on the time).
 const cache = new Map();
@@ -235,6 +243,7 @@ export async function renderPage(template, url) {
     const root = markup ? `<div id="root" data-ssr="1">${markup}</div>` : '<div id="root"></div>';
     html = template.replace('<div id="root"></div>', () => `${root}<script>window.__LUMEN_DATA__=${inlineJSON(data)}</script>`);
   }
+  html = pruneIconPreloads(html, markup);
   // After the viewport <meta>: preloads with a `media` query must see the device's viewport.
   if (headTags) html = html.replace(/(<meta name="viewport"[^>]*>)/, (m) => `${m}\n    ${headTags}`);
 
