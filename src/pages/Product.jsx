@@ -205,7 +205,7 @@ export default function Product() {
       <div className="row g-5">
         <div className="col-lg-7">
           <div className="product-media">
-            <Picture src={product.image} sizes={SIZES.main} fetchPriority="high" alt={product.title} className="product-main-image" data-testid="product-image" />
+            <Picture src={product.image} sizes={SIZES.main} avif fetchPriority="high" alt={product.title} className="product-main-image" data-testid="product-image" />
           </div>
         </div>
         <div className="col-lg-5">

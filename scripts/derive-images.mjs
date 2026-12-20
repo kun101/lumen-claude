@@ -18,7 +18,9 @@ const MANIFEST = path.resolve('src/lib/images.json');
 // Widths are chosen so every image is at least 2x its largest displayed CSS size for the layouts
 // that request that version (see the `sizes` attributes in src/lib/image.js).
 const RULES = [
-  { match: /^images\/products\//, widths: [400, 640, 800, 1200] },
+  // Products also get AVIF copies of every width, for the product page's main image (the page's largest
+  // element; see Picture's `avif` prop): see avifLike below.
+  { match: /^images\/products\//, widths: [400, 640, 800, 1200], avif: true },
   { match: /^images\/avatars\//, widths: [112, 168] },
   { match: /^images\/logo\.png$/, widths: [72, 108], png: [64] }, // png: the favicon (index.html)
   // Shown with background-size: cover, so phones need the full size too. Below 768 px the hero sits
@@ -38,6 +40,31 @@ const RULES = [
   { match: /^images\/room\.png$/, widths: [1200, 2000] },
 ];
 const QUALITY = 82;
+
+// Peak signal-to-noise ratio (dB) of an encoded image against the master resized to the same width.
+async function psnr(file, width, buf) {
+  const [a, b] = await Promise.all([
+    sharp(file).resize({ width, kernel: 'lanczos3' }).removeAlpha().raw().toBuffer(),
+    sharp(buf).removeAlpha().raw().toBuffer(),
+  ]);
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) sum += (a[i] - b[i]) ** 2;
+  return 10 * Math.log10((255 * 255) / (sum / a.length));
+}
+
+// An AVIF copy that is at least as close to the master as the WebP copy `webp`: the lowest quality from
+// 50 up (in steps of 5, full-resolution colour) whose PSNR is not below the WebP's. AVIF needs about
+// half the bytes of WebP for that, e.g. 4.0 kB instead of 7.6 kB for a 640 px print, small enough to
+// arrive in the first round trip of data on a busy phone connection.
+async function avifLike(file, width, webp) {
+  const target = await psnr(file, width, webp);
+  let buf;
+  for (let quality = 50; quality <= 90; quality += 5) {
+    buf = await sharp(file).resize({ width, kernel: 'lanczos3' }).avif({ quality, effort: 9, chromaSubsampling: '4:4:4' }).toBuffer();
+    if ((await psnr(file, width, buf)) >= target) break;
+  }
+  return buf;
+}
 
 function* walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -61,6 +88,7 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
   const base = path.basename(rel, path.extname(rel));
   const prefix = rel.startsWith('images/products/') ? '' : rel.startsWith('images/avatars/') ? 'avatar-' : '';
   const versions = [];
+  const avifVersions = [];
   for (const w of rule.widths.filter((x) => x < width).concat(width).filter((x, i, a) => a.indexOf(x) === i)) {
     const buf = await sharp(file)
       .resize({ width: w, kernel: 'lanczos3' })
@@ -71,6 +99,13 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     fs.writeFileSync(path.join(OUT, name), buf);
     versions.push([w, `/assets/img/${name}`]);
     after += buf.length;
+    if (rule.avif) {
+      const avif = await avifLike(file, w, buf);
+      const avifName = `${prefix}${base}-${w}.${crypto.createHash('sha1').update(avif).digest('hex').slice(0, 8)}.avif`;
+      fs.writeFileSync(path.join(OUT, avifName), avif);
+      avifVersions.push([w, `/assets/img/${avifName}`]);
+      after += avif.length;
+    }
   }
   const variants = {};
   for (const [variant, { width: w, quality, effort = 6, format = 'webp' }] of Object.entries(rule.variants || {})) {
@@ -92,8 +127,8 @@ for (const file of walk(path.join(PUBLIC, 'images'))) {
     after += buf.length;
   }
   before += fs.statSync(file).size;
-  manifest[`/${rel}`] = { width, height, webp: versions, ...(pngs.length && { png: pngs }), ...(Object.keys(variants).length && { variants }) };
+  manifest[`/${rel}`] = { width, height, webp: versions, ...(avifVersions.length && { avif: avifVersions }), ...(pngs.length && { png: pngs }), ...(Object.keys(variants).length && { variants }) };
 }
 
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 1)}\n`);
-console.log(`derive-images: ${Object.keys(manifest).length} images, ${(before / 1e6).toFixed(1)} MB of masters -> ${(after / 1e6).toFixed(1)} MB of WebP`);
+console.log(`derive-images: ${Object.keys(manifest).length} images, ${(before / 1e6).toFixed(1)} MB of masters -> ${(after / 1e6).toFixed(1)} MB of WebP and AVIF`);

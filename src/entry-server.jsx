@@ -24,16 +24,23 @@ export function render(url, data) {
 // Preloads for the file a <Picture> (src/components/Picture.jsx) shows at each viewport width: one per
 // <source> (widest viewports first) and one for the <img>, each limited to the viewports where the
 // <picture> picks that file, so the browser preloads exactly the file it then displays.
-function picturePreloads(src, sizes) {
-  const { sources, img } = imageSources(src, sizes);
+//
+// With AVIF copies (`avif`), only those are preloaded, with `type="image/avif"`: browsers that support
+// AVIF show them, and the others skip these preloads and load the WebP shown to them as before.
+// (Preloading the WebP copies too would make AVIF browsers download both.)
+function picturePreloads(src, sizes, avif = false) {
+  const { sources, img } = imageSources(src, sizes, avif);
+  const avifSources = sources.filter((source) => source.type === 'image/avif');
+  const list = avifSources.length ? avifSources : [...sources, { media: null, srcSet: img.src }];
+  const type = avifSources.length ? ' type="image/avif"' : '';
   const tags = [];
   let below = null; // the min-width of the previous (wider) source
-  for (const { media, srcSet } of [...sources, { media: null, srcSet: img.src }]) {
+  for (const { media, srcSet } of list) {
     const parts = [];
     if (media) parts.push(media);
     if (below) parts.push(`(not ${below})`);
     const query = parts.join(' and ');
-    tags.push(`<link rel="preload" as="image" href="${srcSet}"${query ? ` media="${query}"` : ''} fetchpriority="high" />`);
+    tags.push(`<link rel="preload" as="image" href="${srcSet}"${type}${query ? ` media="${query}"` : ''} fetchpriority="high" />`);
     below = media;
   }
   return tags.join('');
@@ -56,7 +63,7 @@ export function head(url, data) {
     );
   }
   if (/^\/product\/[^/]+\/?$/.test(pathname) && data.product?.image) {
-    return picturePreloads(data.product.image, SIZES.main);
+    return picturePreloads(data.product.image, SIZES.main, true);
   }
   return '';
 }
