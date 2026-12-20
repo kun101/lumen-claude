@@ -23,12 +23,17 @@ export function seedProduct(slug, value) {
   pending.set(slug, { promise: Promise.resolve(value), value });
 }
 
-// A preloaded result, if one has arrived for this slug (used once, so later visits fetch fresh data).
-export function takeLoadedProduct(slug) {
+// A preloaded result, if one has arrived for this slug. Reading it doesn't use it up: React may render
+// the page more than once before showing it (e.g. when it restarts an interrupted hydration), and
+// every attempt must see the same data or the server-rendered page is thrown away. The page calls
+// forgetLoadedProduct once it is shown, so later visits fetch fresh data.
+export function peekLoadedProduct(slug) {
   const entry = pending.get(slug);
-  if (!entry || entry.value === undefined) return undefined;
+  return entry ? entry.value : undefined;
+}
+
+export function forgetLoadedProduct(slug) {
   pending.delete(slug);
-  return entry.value;
 }
 
 export function loadProduct(slug) {

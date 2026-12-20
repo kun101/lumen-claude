@@ -8,7 +8,7 @@ import NotFound from './NotFound.jsx';
 import { CATEGORY_LABELS, SIZE_LABELS, formatPrice, longDate, timeAgo } from '../lib/format.js';
 import { formatMonthDay } from '../lib/dates.js';
 import { revealInView, useReveal } from '../lib/useReveal.js';
-import { loadProduct, takeLoadedProduct } from '../lib/productRequest.js';
+import { forgetLoadedProduct, loadProduct, peekLoadedProduct } from '../lib/productRequest.js';
 import { SIZES, atLeast } from '../lib/image.js';
 import Picture from '../components/Picture.jsx';
 
@@ -165,17 +165,30 @@ function BuyBox({ product }) {
 export default function Product() {
   const { slug } = useParams();
   const { ssrProduct } = useCatalogue();
-  const [product, setProduct] = useState(() => (ssrProduct && ssrProduct.slug === slug ? ssrProduct.product : takeLoadedProduct(slug)));
-  const shownSlug = useRef(product === undefined ? null : slug);
+  // The loaded product together with the slug it belongs to. When the URL moves to another print, the
+  // page shows the spinner in the same render instead of first rendering the previous print again
+  // under the new URL (whose elements would then be replaced a moment later).
+  const [loaded, setLoaded] = useState(() => ({
+    slug,
+    product: ssrProduct && ssrProduct.slug === slug ? ssrProduct.product : peekLoadedProduct(slug),
+  }));
+  const product = loaded.slug === slug ? loaded.product : undefined;
   useReveal();
 
   useEffect(() => {
     // Already rendered with preloaded data for this slug (first visit): nothing to fetch.
-    if (shownSlug.current === slug) return;
-    shownSlug.current = null;
-    setProduct(undefined);
-    loadProduct(slug).then(setProduct);
-  }, [slug]);
+    if (product !== undefined) {
+      forgetLoadedProduct(slug);
+      return undefined;
+    }
+    let active = true;
+    loadProduct(slug).then((p) => {
+      if (active) setLoaded({ slug, product: p });
+    });
+    return () => {
+      active = false;
+    };
+  }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (product) document.title = `${product.title} by ${product.artist} — Lumen Prints`;
