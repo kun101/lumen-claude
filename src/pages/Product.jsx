@@ -115,14 +115,58 @@ const ReviewList = memo(function ReviewList({ allReviews, reviewCount }) {
   );
 });
 
+// The price, the size choice, the quantity and "Add to cart" (the size and quantity are its own state,
+// so choosing a size or quantity re-renders only this part of the product page). Keyed by product, so
+// another print starts again at A4 and one.
+function BuyBox({ product }) {
+  const { addToCart } = useCartActions();
+  const [size, setSize] = useState('A4');
+  const [quantity, setQuantity] = useState(1);
+  return (
+    <>
+      <p className="product-price" data-testid="product-price">{formatPrice(product.prices[size])}</p>
+
+      <div className="size-options" role="group" aria-label="Size">
+        {product.sizes.map((s) => (
+          <button
+            key={s}
+            type="button"
+            className={`size-option ${size === s ? 'selected' : ''}`}
+            aria-pressed={size === s}
+            onClick={() => setSize(s)}
+            data-testid={`size-${s}`}
+          >
+            <strong>{s}</strong>
+            <small>{SIZE_LABELS[s]}</small>
+          </button>
+        ))}
+      </div>
+
+      <div className="buy-row">
+        <label className="visually-hidden" htmlFor="quantity">Quantity</label>
+        <input
+          id="quantity"
+          type="number"
+          min="1"
+          max="10"
+          className="form-control quantity-input"
+          value={quantity}
+          onChange={(e) => setQuantity(Math.max(1, Math.min(10, Number(e.target.value) || 1)))}
+          data-testid="quantity-input"
+        />
+        <button type="button" className="btn btn-dark btn-lg flex-grow-1" onClick={() => addToCart(product, size, quantity)} data-testid="add-to-cart">
+          <i className="fa-solid fa-bag-shopping" aria-hidden="true" /> Add to cart
+        </button>
+      </div>
+    </>
+  );
+}
+
 export default function Product() {
   const { slug } = useParams();
-  const { addToCart } = useCartActions();
   const { ssrProduct } = useCatalogue();
   const [product, setProduct] = useState(() => (ssrProduct && ssrProduct.slug === slug ? ssrProduct.product : takeLoadedProduct(slug)));
   const shownSlug = useRef(product === undefined ? null : slug);
-  const [size, setSize] = useState('A4');
-  const [quantity, setQuantity] = useState(1);
   useReveal();
 
   useEffect(() => {
@@ -130,8 +174,6 @@ export default function Product() {
     if (shownSlug.current === slug) return;
     shownSlug.current = null;
     setProduct(undefined);
-    setSize('A4');
-    setQuantity(1);
     loadProduct(slug).then(setProduct);
   }, [slug]);
 
@@ -173,40 +215,7 @@ export default function Product() {
             <a href="#reviews" className="product-rating">
               <Stars rating={product.rating} /> <span>{product.rating.toFixed(1)} · {product.reviewCount} reviews</span>
             </a>
-            <p className="product-price" data-testid="product-price">{formatPrice(product.prices[size])}</p>
-
-            <div className="size-options" role="group" aria-label="Size">
-              {product.sizes.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={`size-option ${size === s ? 'selected' : ''}`}
-                  aria-pressed={size === s}
-                  onClick={() => setSize(s)}
-                  data-testid={`size-${s}`}
-                >
-                  <strong>{s}</strong>
-                  <small>{SIZE_LABELS[s]}</small>
-                </button>
-              ))}
-            </div>
-
-            <div className="buy-row">
-              <label className="visually-hidden" htmlFor="quantity">Quantity</label>
-              <input
-                id="quantity"
-                type="number"
-                min="1"
-                max="10"
-                className="form-control quantity-input"
-                value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, Math.min(10, Number(e.target.value) || 1)))}
-                data-testid="quantity-input"
-              />
-              <button type="button" className="btn btn-dark btn-lg flex-grow-1" onClick={() => addToCart(product, size, quantity)} data-testid="add-to-cart">
-                <i className="fa-solid fa-bag-shopping" aria-hidden="true" /> Add to cart
-              </button>
-            </div>
+            <BuyBox key={product.id} product={product} />
 
             <div className="edition">
               <div className="d-flex justify-content-between">
