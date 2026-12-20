@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { memo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { orderBy } from '../lib/collections.js';
 import { useCatalogue, useSlide } from '../context/AppContext.jsx';
@@ -34,27 +34,35 @@ function Hero({ hero }) {
   );
 }
 
+// One slide of the featured carousel. Memoized: moving to another slide re-renders only the slide
+// that is left and the one that is shown, not every slide's picture and copy.
+const CarouselSlide = memo(function CarouselSlide({ product: p, active }) {
+  return (
+    <div className={`carousel-slide ${active ? 'active' : ''}`} aria-hidden={!active} data-testid="carousel-slide">
+      <div className="row align-items-center g-5">
+        <div className="col-md-6">
+          <Picture src={p.image} sizes={SIZES.carousel} fetchPriority={active ? undefined : 'low'} decoding="async" alt={p.title} className="carousel-image" />
+        </div>
+        <div className="col-md-6">
+          <p className="carousel-category">{CATEGORY_LABELS[p.category]}</p>
+          <h3 className="carousel-title">{p.title}</h3>
+          <p className="carousel-artist">by {p.artist}</p>
+          <p className="carousel-description">{p.description.split('\n\n')[0]}</p>
+          <p className="carousel-price">from {formatPrice(p.prices.A4)}</p>
+          <Link to={`/product/${p.slug}`} className="btn btn-outline-dark" tabIndex={active ? 0 : -1}>View print</Link>
+        </div>
+      </div>
+    </div>
+  );
+});
+
 function FeaturedCarousel({ products }) {
   const { slide, setSlide } = useSlide();
   const index = ((slide % products.length) + products.length) % products.length;
   return (
     <div className="featured-carousel" data-testid="featured-carousel">
       {products.map((p, i) => (
-        <div key={p.id} className={`carousel-slide ${i === index ? 'active' : ''}`} aria-hidden={i !== index} data-testid="carousel-slide">
-          <div className="row align-items-center g-5">
-            <div className="col-md-6">
-              <Picture src={p.image} sizes={SIZES.carousel} fetchPriority={i === index ? undefined : 'low'} decoding="async" alt={p.title} className="carousel-image" />
-            </div>
-            <div className="col-md-6">
-              <p className="carousel-category">{CATEGORY_LABELS[p.category]}</p>
-              <h3 className="carousel-title">{p.title}</h3>
-              <p className="carousel-artist">by {p.artist}</p>
-              <p className="carousel-description">{p.description.split('\n\n')[0]}</p>
-              <p className="carousel-price">from {formatPrice(p.prices.A4)}</p>
-              <Link to={`/product/${p.slug}`} className="btn btn-outline-dark" tabIndex={i === index ? 0 : -1}>View print</Link>
-            </div>
-          </div>
-        </div>
+        <CarouselSlide key={p.id} product={p} active={i === index} />
       ))}
       <div className="carousel-controls">
         <button type="button" className="carousel-btn" aria-label="Previous slide" data-testid="carousel-prev" onClick={() => setSlide((s) => s - 1)}>
