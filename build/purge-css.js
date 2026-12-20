@@ -22,6 +22,24 @@ const CONTENT = ['index.html', 'src/**/*.{js,jsx}', 'public/vendor/**/*.js'];
 // Class names that the source builds from parts at runtime and so can't be found literally.
 const SAFELIST = [];
 
+// Preloads for the icon fonts of the three styles the store uses (`fa-solid`, `fa-regular`, `fa-brands`),
+// after the brand fonts' preloads. The browser requests a font found through CSS at the highest
+// priority, ahead of the page's largest image, which on a phone network then waited for one of the
+// six connections to the server to come free. A preloaded font is requested at the same (high)
+// priority as the image, in document order, so the image (preloaded before them) goes first. Each
+// preload names its style (`data-lumen-icons`): server/render.js keeps only those a page uses.
+const ICON_STYLES = { solid: /^fa-solid-900-/, regular: /^fa-regular-400-/, brands: /^fa-brands-400-/ };
+function preloadIconFonts(html, fileNames) {
+  const tags = Object.entries(ICON_STYLES).flatMap(([style, pattern]) => {
+    const file = fileNames.find((name) => pattern.test(name));
+    return file ? [`<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin data-lumen-icons="${style}" />`] : [];
+  });
+  if (!tags.length) return html;
+  const fontPreloads = [...html.matchAll(/<link rel="preload"[^>]* as="font"[^>]*>/g)];
+  const at = fontPreloads.length ? fontPreloads.at(-1).index + fontPreloads.at(-1)[0].length : html.indexOf('</head>');
+  return `${html.slice(0, at)}\n    ${tags.join('\n    ')}${html.slice(at)}`;
+}
+
 export default function purgeCss() {
   return {
     name: 'lumen-purge-css',
@@ -75,7 +93,7 @@ export default function purgeCss() {
         if (!isHtml && file.type !== 'chunk') continue;
         let text = isHtml ? String(file.source) : file.code;
         for (const [from, to] of renames) text = text.split(from).join(to);
-        if (isHtml) file.source = text;
+        if (isHtml) file.source = preloadIconFonts(text, [...renames.values()]);
         else file.code = text;
       }
       if (!Object.keys(bundle).some((f) => f.endsWith('.html'))) this.error('index.html was not in the bundle yet');
