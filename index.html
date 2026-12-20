@@ -15,7 +15,7 @@
     </script>
     <!-- Third-party services (served from the vendors' CDNs in production). Loaded without blocking
          rendering: analytics right away, in a Web Worker (see public/analytics-worker.js), the chat
-         widget once the page has loaded. -->
+         widget when a visitor reaches for its launcher button (shown once the page has loaded). -->
     <script>
       (function (d) {
         function load(src, parent) {
@@ -59,8 +59,60 @@
         } else {
           load('/vendor/analytics.js', d.head);
         }
+        // Chat widget. Its script takes ~0.1 s of a phone's main thread to start (it builds its emoji
+        // dictionary before it does anything else), which blocked the page every time it loaded. Its
+        // launcher button is now shown first, where and when the widget showed it (once the page has
+        // loaded), built from the widget's own markup and styles, and the widget itself is loaded as
+        // soon as a visitor reaches for the button (pointer over or down, or keyboard focus). When the
+        // widget has started it replaces the button with its own, and a click made in the meantime
+        // opens the chat.
+        var LAUNCHER_CSS =
+          '#chatterly-launcher{position:fixed;right:24px;bottom:24px;z-index:2147483000;width:60px;height:60px;border-radius:50%;border:0;' +
+          'background:#1d1b18;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+          '#chatterly-launcher:hover{transform:scale(1.05)}' +
+          '#chatterly-launcher svg{width:28px;height:28px}';
+        var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+        function chatLauncher() {
+          if (w.Chatterly && w.Chatterly.__loaded) return;
+          var style = d.createElement('style');
+          style.textContent = LAUNCHER_CSS;
+          d.head.appendChild(style);
+          var button = d.createElement('button');
+          button.id = 'chatterly-launcher';
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Open chat');
+          button.setAttribute('aria-expanded', 'false');
+          button.setAttribute('data-testid', 'chat-launcher');
+          button.innerHTML = ICON;
+          d.body.appendChild(button);
+          var requested = false, open = false;
+          function start() {
+            if (requested) return;
+            requested = true;
+            var s = d.createElement('script');
+            s.src = '/vendor/chat-widget.js';
+            s.async = true;
+            // The widget has added its own launcher (and styles) by the time its script has run.
+            s.onload = function () {
+              var focused = d.activeElement === button;
+              button.remove();
+              style.remove();
+              var launcher = d.getElementById('chatterly-launcher');
+              if (focused && launcher) launcher.focus();
+              if (open && w.Chatterly) w.Chatterly.open();
+            };
+            d.body.appendChild(s);
+          }
+          ['pointerover', 'pointerdown', 'touchstart', 'focus'].forEach(function (type) {
+            button.addEventListener(type, start, { passive: true });
+          });
+          button.addEventListener('click', function () {
+            open = !open;
+            start();
+          });
+        }
         addEventListener('load', function () {
-          setTimeout(function () { load('/vendor/chat-widget.js', d.body); }, 0);
+          setTimeout(chatLauncher, 0);
         });
       })(document);
     </script>
