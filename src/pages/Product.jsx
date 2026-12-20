@@ -23,10 +23,14 @@ const PriceHistory = memo(function PriceHistory({ history }) {
   const canvas = useRef(null);
   useEffect(() => {
     // Chart.js is only needed here, so it's loaded on demand instead of with the rest of the store.
+    // Building the chart is a long task on a phone (~120 ms at 4x CPU slowdown), so it is built only
+    // when the chart comes within 300 px of the window (on phones it starts below the fold), not
+    // while the page loads. The code is fetched right away, so the chart is ready by then.
     let chart;
     let cancelled = false;
-    import('../lib/chart.js').then(({ default: Chart }) => {
-      if (cancelled) return;
+    let observer;
+    const chartModule = import('../lib/chart.js');
+    const build = (Chart) => {
       chart = new Chart(canvas.current, {
         type: 'line',
         data: {
@@ -50,14 +54,24 @@ const PriceHistory = memo(function PriceHistory({ history }) {
             y: { ticks: { callback: (v) => `$${v}`, color: '#6f6a63' }, grid: { color: '#ece6dc' } },
           },
           // Chart.js's entry animation redraws the chart ~60 times in its first second. It only plays
-          // if the chart is on screen; out of view (e.g. below the fold on phones) the chart is drawn
-          // finished right away, as visitors find it when they scroll to it.
+          // if the chart is on screen; out of view (still approaching) the chart is drawn finished
+          // right away, as visitors find it when they scroll to it.
           ...(!inView(canvas.current) && { animation: false }),
         },
       });
+    };
+    chartModule.then(({ default: Chart }) => {
+      if (cancelled) return;
+      observer = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        build(Chart);
+      }, { rootMargin: '300px 0px' });
+      observer.observe(canvas.current);
     });
     return () => {
       cancelled = true;
+      observer?.disconnect();
       chart?.destroy();
     };
   }, [history]);
