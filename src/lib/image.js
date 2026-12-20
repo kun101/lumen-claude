@@ -49,8 +49,13 @@ const sourceCache = new Map();
 //
 // One file per viewport range (rather than `srcset` with `w` descriptors and `sizes`) keeps each
 // image's natural size the size of its file, which is what the browser reports to scripts.
-export function imageSources(src, sizes) {
-  const key = `${src}\n${sizes}`;
+//
+// With `avif`, an image that has AVIF copies (product prints, see scripts/derive-images.mjs) gets an
+// AVIF <source> (`type: 'image/avif'`) of the same width ahead of each range's WebP: browsers that
+// support AVIF show it, the others skip it and show the WebP as before. The last AVIF source has no
+// media query and covers the <img>'s (narrowest) range.
+export function imageSources(src, sizes, avif = false) {
+  const key = `${src}\n${sizes}\n${avif}`;
   if (sourceCache.has(key)) return sourceCache.get(key);
   const entry = IMAGES[src];
   let result;
@@ -83,6 +88,13 @@ export function imageSources(src, sizes) {
         .map(([from, [, url]]) => ({ media: `(min-width: ${from}px)`, srcSet: url })),
       img: { src: merged[0][1][1], width: entry.width, height: entry.height },
     };
+    const avifOf = avif && entry.avif && new Map(entry.avif);
+    if (avifOf && merged.every(([, [w]]) => avifOf.has(w))) {
+      const typed = (media, w) => ({ media, srcSet: avifOf.get(w), type: 'image/avif' });
+      result.sources = result.sources
+        .flatMap((source, i) => [typed(source.media, merged[merged.length - 1 - i][1][0]), source])
+        .concat(typed(undefined, merged[0][1][0]));
+    }
   }
   sourceCache.set(key, result);
   return result;
