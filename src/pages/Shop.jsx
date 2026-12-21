@@ -1,10 +1,57 @@
-import React, { useEffect } from 'react';
+import React, { useDeferredValue, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCatalogue } from '../context/AppContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CATEGORY_LABELS } from '../lib/format.js';
 import { PRICE_RANGES, SORT_OPTIONS, matchesQuery, sortProducts, suggestTerm } from '../lib/search.js';
 import { useReveal } from '../lib/useReveal.js';
+
+// The search field. What the visitor types is kept in the field's own state, so a keystroke re-renders
+// only the field and shows in the next frame. The search in the URL (`?q=`), and with it the results,
+// follows right after as a deferred update. Before, each keystroke first updated the URL
+// (history.replaceState) and React then put the field's previous text back until the results had
+// rendered (which forced a layout), all before the browser could show the keystroke.
+function SearchInput({ query, onSearch }) {
+  const [value, setValue] = useState(query);
+  // The searches this field has put in the URL that haven't reached `query` yet, and the last search
+  // the field has sent or found there.
+  const pending = useRef([]);
+  const last = useRef(query);
+  // The URL's search changed. Either one of this field's own searches arrived, or it came from
+  // elsewhere ("Did you mean", back/forward), and the field then shows it.
+  const [shownQuery, setShownQuery] = useState(query);
+  if (query !== shownQuery) {
+    setShownQuery(query);
+    if (!pending.current.includes(query)) setValue(query);
+  }
+  useEffect(() => {
+    const own = pending.current.indexOf(query);
+    if (own >= 0) {
+      pending.current = pending.current.slice(own + 1);
+    } else {
+      pending.current = [];
+      last.current = query;
+    }
+  }, [query]);
+  const deferredValue = useDeferredValue(value);
+  useEffect(() => {
+    if (deferredValue === last.current) return;
+    last.current = deferredValue;
+    pending.current.push(deferredValue);
+    onSearch(deferredValue);
+  }, [deferredValue]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <input
+      id="search"
+      type="search"
+      className="form-control"
+      placeholder="Prints, artists, moods…"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      data-testid="search-input"
+    />
+  );
+}
 
 export default function Shop() {
   const { products } = useCatalogue();
@@ -40,7 +87,9 @@ export default function Shop() {
     all.filter((p) => matchesQuery(p, query) && (!categories.length || categories.includes(p.category)) && PRICE_RANGES[price].test(p)),
     sort,
   );
-  const suggestion = suggestTerm(query, all);
+  // "Did you mean …?" (which compares the search with every word in the catalogue) is only shown
+  // when nothing matches.
+  const suggestion = results.length === 0 ? suggestTerm(query, all) : null;
 
   return (
     <div className="container shop">
@@ -54,15 +103,7 @@ export default function Shop() {
             <label htmlFor="search" className="filter-heading">Search</label>
             <div className="search-box">
               <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-              <input
-                id="search"
-                type="search"
-                className="form-control"
-                placeholder="Prints, artists, moods…"
-                value={query}
-                onChange={(e) => update({ q: e.target.value })}
-                data-testid="search-input"
-              />
+              <SearchInput query={query} onSearch={(q) => update({ q })} />
             </div>
 
             <fieldset>
